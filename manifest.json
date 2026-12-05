@@ -1,7 +1,7 @@
 {
-  "name": "Ponts — Droits, CAF & Entraide",
-  "short_name": "Ponts",
-  "description": "Vos droits sociaux, vos démarches CAF et l'annuaire d'entraide près de chez vous.",
+  "name": "Z.A.R.M.A — Zéro Arnaque, Ressources, Malices & Aides",
+  "short_name": "Z.A.R.M.A",
+  "description": "ZARMA : tes aides, ton budget, zéro galère.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",
@@ -9,9 +9,9 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./Incon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
