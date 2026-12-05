@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
@@ -37,14 +38,20 @@
         <span>Z.A.R.M.A</span>
       </a>
       <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <li><a href="#departement" class="hover:text-brand-600 transition">Département</a></li>
+        <li><a href="#planning" class="hover:text-brand-600 transition">Mon Planning</a></li>
         <li><a href="#droits" class="hover:text-brand-600 transition">Droits</a></li>
-        <li><a href="#caf" class="hover:text-brand-600 transition">CAF</a></li>
         <li><a href="#budget" class="hover:text-brand-600 transition">Budget</a></li>
         <li><a href="#rejoindre" class="hover:text-brand-600 transition">Rejoindre</a></li>
       </ul>
-      <a href="#annuaire" class="bg-brand-600 hover:bg-brand-800 text-white text-sm px-4 py-2 rounded-lg font-semibold transition shadow-sm">
-        Trouver de l'aide
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="#planning" class="bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm px-3 py-2 rounded-lg font-semibold transition shadow-sm">
+          Mon Planning
+        </a>
+        <a href="#annuaire" class="bg-brand-600 hover:bg-brand-800 text-white text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg font-semibold transition shadow-sm">
+          Trouver de l'aide
+        </a>
+      </div>
     </div>
   </nav>
 
@@ -70,6 +77,121 @@
       </form>
     </div>
   </header>
+
+  <!-- SÉLECTEUR DÉPARTEMENT -->
+  <section id="departement" class="py-12 px-4 bg-white border-b border-slate-200">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">1. Ton département</h2>
+        <p class="text-slate-600 text-sm">Sélectionne ton département pour accéder directement aux organismes locaux.</p>
+      </div>
+      <select id="deptSelect" onchange="afficherLiens()" class="w-full p-3.5 border border-slate-300 rounded-xl bg-slate-50 text-sm font-medium focus:outline-none focus:border-brand-600">
+        <option value="">-- Choisir mon département --</option>
+        <option value="01">01 - Ain</option><option value="02">02 - Aisne</option><option value="03">03 - Allier</option>
+        <option value="04">04 - Alpes-de-Haute-Provence</option><option value="05">05 - Hautes-Alpes</option>
+        <option value="06">06 - Alpes-Maritimes</option><option value="07">07 - Ardèche</option><option value="08">08 - Ardennes</option>
+        <option value="09">09 - Ariège</option><option value="10">10 - Aube</option><option value="11">11 - Aude</option>
+        <option value="12">12 - Aveyron</option><option value="13">13 - Bouches-du-Rhône</option><option value="14">14 - Calvados</option>
+        <option value="15">15 - Cantal</option><option value="16">16 - Charente</option><option value="17">17 - Charente-Maritime</option>
+        <option value="18">18 - Cher</option><option value="19">19 - Corrèze</option><option value="21">21 - Côte-d'Or</option>
+        <option value="22">22 - Côtes-d'Armor</option><option value="23">23 - Creuse</option><option value="24">24 - Dordogne</option>
+        <option value="25">25 - Doubs</option><option value="26">26 - Drôme</option><option value="27">27 - Eure</option>
+        <option value="28">28 - Eure-et-Loir</option><option value="29">29 - Finistère</option><option value="2A">2A - Corse-du-Sud</option>
+        <option value="2B">2B - Haute-Corse</option><option value="30">30 - Gard</option><option value="31">31 - Haute-Garonne</option>
+        <option value="32">32 - Gers</option><option value="33">33 - Gironde</option><option value="34">34 - Hérault</option>
+        <option value="35">35 - Ille-et-Vilaine</option><option value="36">36 - Indre</option><option value="37">37 - Indre-et-Loire</option>
+        <option value="38">38 - Isère</option><option value="39">39 - Jura</option><option value="40">40 - Landes</option>
+        <option value="41">41 - Loir-et-Cher</option><option value="42">42 - Loire</option><option value="43">43 - Haute-Loire</option>
+        <option value="44">44 - Loire-Atlantique</option><option value="45">45 - Loiret</option><option value="46">46 - Lot</option>
+        <option value="47">47 - Lot-et-Garonne</option><option value="48">48 - Lozère</option><option value="49">49 - Maine-et-Loire</option>
+        <option value="50">50 - Manche</option><option value="51">51 - Marne</option><option value="52">52 - Haute-Marne</option>
+        <option value="53">53 - Mayenne</option><option value="54">54 - Meurthe-et-Moselle</option><option value="55">55 - Meuse</option>
+        <option value="56">56 - Morbihan</option><option value="57">57 - Moselle</option><option value="58">58 - Nièvre</option>
+        <option value="59">59 - Nord</option><option value="60">60 - Oise</option><option value="61">61 - Orne</option>
+        <option value="62">62 - Pas-de-Calais</option><option value="63">63 - Puy-de-Dôme</option><option value="64">64 - Pyrénées-Atlantiques</option>
+        <option value="65">65 - Hautes-Pyrénées</option><option value="66">66 - Pyrénées-Orientales</option><option value="67">67 - Bas-Rhin</option>
+        <option value="68">68 - Haut-Rhin</option><option value="69">69 - Rhône</option><option value="70">70 - Haute-Saône</option>
+        <option value="71">71 - Saône-et-Loire</option><option value="72">72 - Sarthe</option><option value="73">73 - Savoie</option>
+        <option value="74">74 - Haute-Savoie</option><option value="75">75 - Paris</option><option value="76">76 - Seine-Maritime</option>
+        <option value="77">77 - Seine-et-Marne</option><option value="78">78 - Yvelines</option><option value="79">79 - Deux-Sèvres</option>
+        <option value="80">80 - Somme</option><option value="81">81 - Tarn</option><option value="82">82 - Tarn-et-Garonne</option>
+        <option value="83">83 - Var</option><option value="84">84 - Vaucluse</option><option value="85">85 - Vendée</option>
+        <option value="86">86 - Vienne</option><option value="87">87 - Haute-Vienne</option><option value="88">88 - Vosges</option>
+        <option value="89">89 - Yonne</option><option value="90">90 - Territoire de Belfort</option><option value="91">91 - Essonne</option>
+        <option value="92">92 - Hauts-de-Seine</option><option value="93">93 - Seine-Saint-Denis</option><option value="94">94 - Val-de-Marne</option>
+        <option value="95">95 - Val-d'Oise</option><option value="971">971 - Guadeloupe</option><option value="972">972 - Martinique</option>
+        <option value="973">973 - Guyane</option><option value="974">974 - La Réunion</option><option value="976">976 - Mayotte</option>
+      </select>
+
+      <div id="liensDepartement" class="mt-6 hidden">
+        <p id="deptTitre" class="text-sm font-bold text-brand-800 mb-3 text-center"></p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="listeLiens"></div>
+        <p class="mt-4 text-xs text-slate-500 text-center">Astuce : pour le CCAS ou la Mairie, cherche « CCAS + ta ville » sur Google.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MON PLANNING -->
+  <section id="planning" class="py-12 px-4 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">2. Mon Planning</h2>
+        <p class="text-sm text-slate-600">Organise tes démarches par tranches d'heures et prépare tes rappels SMS ou Email (100 % stocké sur ton téléphone).</p>
+      </div>
+
+      <!-- Choix de couleur -->
+      <div class="flex items-center justify-center gap-3 mb-6">
+        <span class="text-sm font-medium text-slate-700">Couleur :</span>
+        <button type="button" onclick="setColor('#3b82f6')" aria-label="Bleu" class="w-7 h-7 rounded-full bg-blue-500 border-2 border-white shadow cursor-pointer"></button>
+        <button type="button" onclick="setColor('#10b981')" aria-label="Vert" class="w-7 h-7 rounded-full bg-emerald-500 border-2 border-white shadow cursor-pointer"></button>
+        <button type="button" onclick="setColor('#f59e0b')" aria-label="Orange" class="w-7 h-7 rounded-full bg-amber-500 border-2 border-white shadow cursor-pointer"></button>
+        <button type="button" onclick="setColor('#ef4444')" aria-label="Rouge" class="w-7 h-7 rounded-full bg-red-500 border-2 border-white shadow cursor-pointer"></button>
+        <button type="button" onclick="setColor('#8b5cf6')" aria-label="Violet" class="w-7 h-7 rounded-full bg-violet-500 border-2 border-white shadow cursor-pointer"></button>
+      </div>
+
+      <!-- Formulaire ajout -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+          <select id="jour" class="p-2.5 border border-slate-300 rounded-lg text-sm bg-slate-50">
+            <option value="Lundi">Lundi</option>
+            <option value="Mardi">Mardi</option>
+            <option value="Mercredi">Mercredi</option>
+            <option value="Jeudi">Jeudi</option>
+            <option value="Vendredi">Vendredi</option>
+            <option value="Samedi">Samedi</option>
+            <option value="Dimanche">Dimanche</option>
+          </select>
+          <select id="heure" class="p-2.5 border border-slate-300 rounded-lg text-sm bg-slate-50">
+            <option value="08:00 - 09:00">08:00 - 09:00</option>
+            <option value="09:00 - 10:00">09:00 - 10:00</option>
+            <option value="10:00 - 11:00">10:00 - 11:00</option>
+            <option value="11:00 - 12:00">11:00 - 12:00</option>
+            <option value="12:00 - 13:00">12:00 - 13:00</option>
+            <option value="13:00 - 14:00">13:00 - 14:00</option>
+            <option value="14:00 - 15:00">14:00 - 15:00</option>
+            <option value="15:00 - 16:00">15:00 - 16:00</option>
+            <option value="16:00 - 17:00">16:00 - 17:00</option>
+            <option value="17:00 - 18:00">17:00 - 18:00</option>
+            <option value="18:00 - 19:00">18:00 - 19:00</option>
+            <option value="19:00 - 20:00">19:00 - 20:00</option>
+          </select>
+          <select id="rappel" class="p-2.5 border border-slate-300 rounded-lg text-sm bg-slate-50">
+            <option value="La veille + le jour même">Rappel : Veille + Jour J</option>
+            <option value="La veille">Rappel : La veille</option>
+            <option value="1h avant le jour même">Rappel : 1h avant</option>
+            <option value="2h avant le jour même">Rappel : 2h avant</option>
+          </select>
+        </div>
+        <input type="text" id="titre" placeholder="Ex : RDV CAF, Appeler CCAS, Déclaration RSA..." class="w-full p-2.5 border border-slate-300 rounded-lg text-sm mb-3 focus:outline-none focus:border-brand-600">
+        <button type="button" onclick="ajouterRdv()" class="w-full bg-brand-600 hover:bg-brand-800 text-white py-2.5 rounded-lg font-semibold text-sm transition cursor-pointer">
+          + Ajouter au planning
+        </button>
+      </div>
+
+      <!-- Liste des RDV -->
+      <div id="listeRdv" class="space-y-3"></div>
+    </div>
+  </section>
 
   <!-- LES 3 PILIERS -->
   <section id="droits" class="py-14 px-4 max-w-6xl mx-auto">
@@ -113,7 +235,6 @@
         <button data-filter="logement" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Logement & Énergie</button>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="directoryGrid">
-        <!-- Cartes -->
         <article data-category="caf" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Démarches & CAF</span>
@@ -215,7 +336,92 @@
   </footer>
 
   <script>
-    // Filtres annuaire
+    // --- PLANNING ---
+    let couleur = localStorage.getItem('zarmaCouleur') || '#3b82f6';
+    let rdv = JSON.parse(localStorage.getItem('zarmaRdv') || '[]');
+
+    function setColor(c) {
+      couleur = c;
+      localStorage.setItem('zarmaCouleur', c);
+      afficherRdv();
+    }
+
+    function ajouterRdv() {
+      const jour = document.getElementById('jour').value;
+      const heure = document.getElementById('heure').value;
+      const rappel = document.getElementById('rappel').value;
+      const titre = document.getElementById('titre').value.trim();
+      if (!titre) return alert('Écris le nom du rendez-vous');
+
+      rdv.push({ id: Date.now(), jour, heure, rappel, titre, couleur });
+      localStorage.setItem('zarmaRdv', JSON.stringify(rdv));
+      document.getElementById('titre').value = '';
+      afficherRdv();
+    }
+
+    function supprimerRdv(id) {
+      rdv = rdv.filter(r => r.id !== id);
+      localStorage.setItem('zarmaRdv', JSON.stringify(rdv));
+      afficherRdv();
+    }
+
+    function afficherRdv() {
+      const container = document.getElementById('listeRdv');
+      if (rdv.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-400 text-sm py-6 bg-white rounded-xl border border-dashed border-slate-300">Aucun rendez-vous pour le moment</p>`;
+        return;
+      }
+
+      const ordre = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+      rdv.sort((a, b) => ordre.indexOf(a.jour) - ordre.indexOf(b.jour) || a.heure.localeCompare(b.heure));
+
+      container.innerHTML = rdv.map(r => {
+        const rappelTxt = r.rappel || 'La veille + le jour même';
+        const msg = `Rappel ZARMA : ${r.titre} (${r.jour} • ${r.heure}) — Alerte : ${rappelTxt}`;
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm" style="border-left: 6px solid ${r.couleur}">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-bold text-sm text-slate-900">${r.titre}</div>
+                <div class="text-xs text-slate-500 mt-1">${r.jour} • ${r.heure}</div>
+                <div class="text-xs text-teal-700 font-medium mt-1">⏰ ${rappelTxt}</div>
+              </div>
+              <button type="button" onclick="supprimerRdv(${r.id})" class="text-red-500 hover:underline text-xs font-semibold cursor-pointer">Suppr.</button>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <a href="sms:?body=${encodeURIComponent(msg)}" class="flex-1 text-center text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-900 py-2 rounded-lg font-semibold transition">📱 SMS</a>
+              <a href="mailto:?subject=${encodeURIComponent('Rappel ZARMA : ' + r.titre)}&body=${encodeURIComponent(msg)}" class="flex-1 text-center text-xs bg-blue-100 hover:bg-blue-200 text-brand-800 py-2 rounded-lg font-semibold transition">✉️ Email</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- DÉPARTEMENTS ---
+    function afficherLiens() {
+      const select = document.getElementById('deptSelect');
+      const dept = select.value;
+      const container = document.getElementById('liensDepartement');
+      const liste = document.getElementById('listeLiens');
+      const deptTitre = document.getElementById('deptTitre');
+
+      if (!dept) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      const nom = select.options[select.selectedIndex].text;
+      deptTitre.textContent = 'Organismes pour : ' + nom;
+      liste.innerHTML = `
+        <a href="https://www.caf.fr" target="_blank" rel="noopener" class="p-3 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-200 text-center text-sm font-semibold text-brand-800 transition">CAF (${dept})</a>
+        <a href="https://www.ameli.fr" target="_blank" rel="noopener" class="p-3 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-200 text-center text-sm font-semibold text-brand-800 transition">Ameli (${dept})</a>
+        <a href="https://www.france-services.gouv.fr/carte" target="_blank" rel="noopener" class="p-3 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-200 text-center text-sm font-semibold text-brand-800 transition">France Services</a>
+        <a href="https://lannuaire.service-public.fr/navigation/mairie" target="_blank" rel="noopener" class="p-3 bg-slate-50 hover:bg-blue-50 rounded-xl border border-slate-200 text-center text-sm font-semibold text-brand-800 transition">Mairie / CCAS</a>
+      `;
+      container.classList.remove('hidden');
+    }
+
+    // --- FILTRES ANNUAIRE ---
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
@@ -227,22 +433,24 @@
 
         const filter = btn.dataset.filter;
         document.querySelectorAll('.directory-card').forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
         });
       });
     });
 
-    // Recherche simple
+    // --- RECHERCHE ---
     document.getElementById('heroSearchForm').addEventListener('submit', e => {
       e.preventDefault();
-      const query = document.getElementById('heroSearchInput').value.toLowerCase();
+      const query = document.getElementById('heroSearchInput').value.toLowerCase().trim();
+      document.querySelectorAll('.directory-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = (!query || text.includes(query)) ? 'flex' : 'none';
+      });
       document.getElementById('annuaire').scrollIntoView({ behavior: 'smooth' });
-      // Tu pourras améliorer la recherche plus tard
     });
+
+    // Initialisation
+    afficherRdv();
 
     // Service Worker
     if ('serviceWorker' in navigator) {
