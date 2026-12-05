@@ -1,18 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ponts — Droits, CAF & Entraide</title>
+  <title>Z.A.R.M.A — Zéro Arnaque, Ressources, Malices & Aides</title>
 
-  <!-- Configuration Application Mobile (PWA) -->
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" type="image/jpeg" href="Incon.jpg">
+  <link rel="apple-touch-icon" href="Incon.jpg">
   <meta name="theme-color" content="#1d4ed8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Ponts">
+  <meta name="apple-mobile-web-app-title" content="Z.A.R.M.A">
 
   <script src="https://tailwindcss.com"></script>
   <script>
@@ -20,16 +20,8 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              600: '#1d4ed8',
-              800: '#1e3a8a',
-            },
-            teal: {
-              700: '#0f766e',
-              800: '#115e59',
-            }
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 600: '#1d4ed8', 800: '#1e3a8a' },
+            teal: { 700: '#0f766e', 800: '#115e59' }
           }
         }
       }
@@ -40,10 +32,10 @@
 
   <!-- BARRE DU HAUT -->
   <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-      <a href="#" class="text-2xl font-extrabold text-brand-600 tracking-tight flex items-center gap-2">
-        <img src="icon.svg" alt="Logo Ponts" class="w-8 h-8 rounded-lg">
-        <span>Ponts</span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="#" class="text-xl sm:text-2xl font-extrabold text-brand-600 tracking-tight flex items-center gap-2.5">
+        <img src="Incon.jpg" alt="Logo Z.A.R.M.A" class="w-9 h-9 rounded-xl object-cover shadow-xs">
+        <span>Z.A.R.M.A</span>
       </a>
       <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <li><a href="#droits" class="hover:text-brand-600 transition">Droits</a></li>
@@ -58,30 +50,22 @@
   </nav>
 
   <!-- HERO -->
-  <header class="bg-gradient-to-br from-brand-800 via-brand-600 to-teal-700 text-white py-14 sm:py-20 px-4">
+  <header class="bg-gradient-to-br from-brand-800 via-brand-600 to-teal-700 text-white py-12 sm:py-16 px-4">
     <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block bg-white/15 text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
-        Application solidaire & citoyenne
+      <img src="Incon.jpg" alt="Mascotte Z.A.R.M.A" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl mx-auto mb-5 shadow-2xl border-2 border-white/30 object-cover">
+      <span class="inline-block bg-white/15 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+        Zéro Arnaque, Ressources, Malices & Aides
       </span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
-        Des ponts concrets vers vos droits et la solidarité
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
+        ZARMA : tes aides, ton budget, zéro galère.
       </h1>
-      <p class="text-base sm:text-xl text-blue-100 max-w-2xl mx-auto mb-8">
-        Comprenez vos aides sociales en quelques minutes, optimisez votre budget et trouvez des structures d'accompagnement près de chez vous.
+      <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto mb-8">
+        Comprends tes droits sociaux en quelques minutes, évite les pièges et trouve des structures d'entraide près de chez toi.
       </p>
 
       <form id="heroSearchForm" class="max-w-xl mx-auto flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-xl shadow-xl">
-        <input 
-          type="text" 
-          id="heroSearchInput" 
-          placeholder="Ex : APL, RSA, aide alimentaire, impayés..." 
-          aria-label="Rechercher une aide"
-          class="flex-1 px-4 py-3 text-slate-900 placeholder-slate-400 rounded-lg focus:outline-none"
-        >
-        <button 
-          type="submit" 
-          class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-3 rounded-lg transition cursor-pointer"
-        >
+        <input type="text" id="heroSearchInput" placeholder="Ex : APL, RSA, aide alimentaire, impayés..." aria-label="Rechercher une aide" class="flex-1 px-4 py-3 text-slate-900 placeholder-slate-400 rounded-lg focus:outline-none">
+        <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-3 rounded-lg transition cursor-pointer">
           Rechercher
         </button>
       </form>
@@ -94,32 +78,23 @@
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Nos 3 piliers d'accompagnement</h2>
       <p class="text-slate-600 text-sm sm:text-base">Des informations claires, vérifiées et sans jargon administratif.</p>
     </div>
-
     <div class="grid md:grid-cols-3 gap-6">
       <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="text-3xl mb-3">⚖️</div>
         <h3 class="text-xl font-bold text-brand-800 mb-2">Accès aux Droits</h3>
-        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
-          Logement, santé (CSS), énergie (chèque énergie) ou accompagnement juridique : identifiez les dispositifs auxquels vous pouvez prétendre.
-        </p>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Logement, santé (CSS), énergie (chèque énergie) ou accompagnement juridique : identifie les dispositifs auxquels tu peux prétendre.</p>
         <a href="#annuaire" class="text-brand-600 text-sm font-semibold hover:underline">Explorer les dispositifs →</a>
       </article>
-
       <article id="caf" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="text-3xl mb-3">🏛️</div>
         <h3 class="text-xl font-bold text-brand-800 mb-2">Démarches CAF</h3>
-        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
-          Prime d'activité, APL, RSA ou allocations familiales : suivez nos guides pas-à-pas pour déclarer vos ressources sans erreur.
-        </p>
-        <a href="#budget" class="text-brand-600 text-sm font-semibold hover:underline">Voir les conseils pratiques →</a>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Prime d'activité, APL, RSA ou allocations familiales : suis nos guides pas-à-pas pour déclarer tes ressources sans erreur.</p>
+        <a href="#budget" class="text-brand-600 text-sm font-semibold hover:underline">Voir les malices budget →</a>
       </article>
-
       <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <div class="text-3xl mb-3">🤝</div>
-        <h3 class="text-xl font-bold text-brand-800 mb-2">Entraide Locale</h3>
-        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
-          Épiceries solidaires, permanences sociales, associations de quartier et réseaux d'entraide citoyenne proches de vous.
-        </p>
+        <div class="text-3xl mb-3">🛡️</div>
+        <h3 class="text-xl font-bold text-brand-800 mb-2">Zéro Arnaque & Entraide</h3>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Évite les faux sites payants et trouve des épiceries solidaires, permanences sociales et associations proches de toi.</p>
         <a href="#annuaire" class="text-brand-600 text-sm font-semibold hover:underline">Consulter l'annuaire →</a>
       </article>
     </div>
@@ -130,36 +105,23 @@
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-8">
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Annuaire d'entraide</h2>
-        <p class="text-slate-600 text-sm sm:text-base">Filtrez les structures et permanences selon votre besoin.</p>
+        <p class="text-slate-600 text-sm sm:text-base">Filtre les structures et permanences gratuites selon ton besoin.</p>
       </div>
-
-      <!-- Filtres -->
       <div class="flex flex-wrap justify-center gap-2 mb-8" id="filterContainer">
-        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-brand-600 bg-brand-600 text-white transition cursor-pointer">
-          Tout voir
-        </button>
-        <button data-filter="caf" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">
-          Démarches & CAF
-        </button>
-        <button data-filter="alimentation" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">
-          Alimentation
-        </button>
-        <button data-filter="logement" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">
-          Logement & Énergie
-        </button>
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-brand-600 bg-brand-600 text-white transition cursor-pointer">Tout voir</button>
+        <button data-filter="caf" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Démarches & CAF</button>
+        <button data-filter="alimentation" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Alimentation</button>
+        <button data-filter="logement" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Logement & Énergie</button>
       </div>
-
-      <!-- Cartes -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="directoryGrid">
         <article data-category="caf" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Démarches & CAF</span>
             <h3 class="text-lg font-bold text-slate-900 mb-2">France Services — Permanence numérique</h3>
-            <p class="text-sm text-slate-600 mb-4">Accompagnement gratuit pour remplir vos dossiers CAF, Ameli, retraite ou impôts avec un conseiller.</p>
+            <p class="text-sm text-slate-600 mb-4">Accompagnement 100 % gratuit pour remplir tes dossiers CAF, Ameli, retraite ou impôts avec un conseiller.</p>
           </div>
           <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Sans rendez-vous • Gratuit</div>
         </article>
-
         <article data-category="alimentation" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 mb-3">Alimentation</span>
@@ -168,7 +130,6 @@
           </div>
           <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Ouvert du mardi au samedi</div>
         </article>
-
         <article data-category="logement" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-amber-100 text-amber-900 mb-3">Logement & Énergie</span>
@@ -177,7 +138,7 @@
           </div>
           <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Permanence téléphonique & physique</div>
         </article>
-
         <article data-category="caf" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Démarches & CAF</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">CCAS — Centre Communal d'Action Sociale</h3>
