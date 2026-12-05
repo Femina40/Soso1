@@ -1,8 +1,9 @@
-const CACHE_NAME = 'ponts-app-v2';
+const CACHE_NAME = 'zarma-v1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './Incon.jpg',
   './icon.svg'
 ];
 
