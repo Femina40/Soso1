@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
@@ -37,217 +36,175 @@
         <img src="Incon.jpg" alt="Logo Z.A.R.M.A" class="w-9 h-9 rounded-xl object-cover shadow-sm">
         <span>Z.A.R.M.A</span>
       </a>
-      <a href="#departement" class="bg-brand-600 hover:bg-brand-800 text-white text-sm px-4 py-2 rounded-lg font-semibold transition shadow-sm">
-        Choisir mon département
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <li><a href="#droits" class="hover:text-brand-600 transition">Droits</a></li>
+        <li><a href="#caf" class="hover:text-brand-600 transition">CAF</a></li>
+        <li><a href="#budget" class="hover:text-brand-600 transition">Budget</a></li>
+        <li><a href="#rejoindre" class="hover:text-brand-600 transition">Rejoindre</a></li>
+      </ul>
+      <a href="#annuaire" class="bg-brand-600 hover:bg-brand-800 text-white text-sm px-4 py-2 rounded-lg font-semibold transition shadow-sm">
+        Trouver de l'aide
       </a>
     </div>
   </nav>
 
   <!-- HERO -->
-  <header class="bg-gradient-to-br from-brand-800 via-brand-600 to-teal-700 text-white py-10 sm:py-14 px-4">
+  <header class="bg-gradient-to-br from-brand-800 via-brand-600 to-teal-700 text-white py-12 sm:py-16 px-4">
     <div class="max-w-4xl mx-auto text-center">
-      <img src="Incon.jpg" alt="Mascotte Z.A.R.M.A" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl mx-auto mb-4 shadow-2xl border-2 border-white/30 object-cover">
+      <img src="Incon.jpg" alt="Mascotte Z.A.R.M.A" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl mx-auto mb-5 shadow-2xl border-2 border-white/30 object-cover">
       <span class="inline-block bg-white/15 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
         Zéro Arnaque, Ressources, Malices & Aides
       </span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
         ZARMA : tes aides, ton budget, zéro galère.
       </h1>
-      <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto mb-6">
-        Choisis ton département pour accéder directement aux bons sites et structures.
+      <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto mb-8">
+        Comprends tes droits sociaux en quelques minutes, évite les pièges et trouve des structures d'entraide près de chez toi.
       </p>
 
-      <!-- BARRE DE RECHERCHE -->
-      <div class="max-w-xl mx-auto flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-xl shadow-xl">
-        <input type="text" id="searchInput" placeholder="Ex : APL, RSA, chèque énergie, CCAS..." 
-               class="flex-1 px-4 py-3 text-slate-900 placeholder-slate-400 rounded-lg focus:outline-none text-sm">
-        <button onclick="rechercher()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-3 rounded-lg transition">
+      <form id="heroSearchForm" class="max-w-xl mx-auto flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-xl shadow-xl">
+        <input type="text" id="heroSearchInput" placeholder="Ex : APL, RSA, aide alimentaire, impayés..." aria-label="Rechercher une aide" class="flex-1 px-4 py-3 text-slate-900 placeholder-slate-400 rounded-lg focus:outline-none">
+        <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-3 rounded-lg transition cursor-pointer">
           Rechercher
         </button>
-      </div>
+      </form>
     </div>
   </header>
 
-  <!-- SÉLECTEUR DÉPARTEMENT -->
-  <section id="departement" class="py-10 px-4 bg-white border-b border-slate-200">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 text-center">1. Choisis ton département</h2>
-      
-      <select id="deptSelect" onchange="afficherLiens()" 
-              class="w-full p-4 text-base border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 bg-slate-50">
-        <option value="">-- Sélectionne ton département --</option>
-        <option value="01">01 - Ain</option>
-        <option value="02">02 - Aisne</option>
-        <option value="03">03 - Allier</option>
-        <option value="04">04 - Alpes-de-Haute-Provence</option>
-        <option value="05">05 - Hautes-Alpes</option>
-        <option value="06">06 - Alpes-Maritimes</option>
-        <option value="07">07 - Ardèche</option>
-        <option value="08">08 - Ardennes</option>
-        <option value="09">09 - Ariège</option>
-        <option value="10">10 - Aube</option>
-        <option value="11">11 - Aude</option>
-        <option value="12">12 - Aveyron</option>
-        <option value="13">13 - Bouches-du-Rhône</option>
-        <option value="14">14 - Calvados</option>
-        <option value="15">15 - Cantal</option>
-        <option value="16">16 - Charente</option>
-        <option value="17">17 - Charente-Maritime</option>
-        <option value="18">18 - Cher</option>
-        <option value="19">19 - Corrèze</option>
-        <option value="21">21 - Côte-d'Or</option>
-        <option value="22">22 - Côtes-d'Armor</option>
-        <option value="23">23 - Creuse</option>
-        <option value="24">24 - Dordogne</option>
-        <option value="25">25 - Doubs</option>
-        <option value="26">26 - Drôme</option>
-        <option value="27">27 - Eure</option>
-        <option value="28">28 - Eure-et-Loir</option>
-        <option value="29">29 - Finistère</option>
-        <option value="2A">2A - Corse-du-Sud</option>
-        <option value="2B">2B - Haute-Corse</option>
-        <option value="30">30 - Gard</option>
-        <option value="31">31 - Haute-Garonne</option>
-        <option value="32">32 - Gers</option>
-        <option value="33">33 - Gironde</option>
-        <option value="34">34 - Hérault</option>
-        <option value="35">35 - Ille-et-Vilaine</option>
-        <option value="36">36 - Indre</option>
-        <option value="37">37 - Indre-et-Loire</option>
-        <option value="38">38 - Isère</option>
-        <option value="39">39 - Jura</option>
-        <option value="40">40 - Landes</option>
-        <option value="41">41 - Loir-et-Cher</option>
-        <option value="42">42 - Loire</option>
-        <option value="43">43 - Haute-Loire</option>
-        <option value="44">44 - Loire-Atlantique</option>
-        <option value="45">45 - Loiret</option>
-        <option value="46">46 - Lot</option>
-        <option value="47">47 - Lot-et-Garonne</option>
-        <option value="48">48 - Lozère</option>
-        <option value="49">49 - Maine-et-Loire</option>
-        <option value="50">50 - Manche</option>
-        <option value="51">51 - Marne</option>
-        <option value="52">52 - Haute-Marne</option>
-        <option value="53">53 - Mayenne</option>
-        <option value="54">54 - Meurthe-et-Moselle</option>
-        <option value="55">55 - Meuse</option>
-        <option value="56">56 - Morbihan</option>
-        <option value="57">57 - Moselle</option>
-        <option value="58">58 - Nièvre</option>
-        <option value="59">59 - Nord</option>
-        <option value="60">60 - Oise</option>
-        <option value="61">61 - Orne</option>
-        <option value="62">62 - Pas-de-Calais</option>
-        <option value="63">63 - Puy-de-Dôme</option>
-        <option value="64">64 - Pyrénées-Atlantiques</option>
-        <option value="65">65 - Hautes-Pyrénées</option>
-        <option value="66">66 - Pyrénées-Orientales</option>
-        <option value="67">67 - Bas-Rhin</option>
-        <option value="68">68 - Haut-Rhin</option>
-        <option value="69">69 - Rhône</option>
-        <option value="70">70 - Haute-Saône</option>
-        <option value="71">71 - Saône-et-Loire</option>
-        <option value="72">72 - Sarthe</option>
-        <option value="73">73 - Savoie</option>
-        <option value="74">74 - Haute-Savoie</option>
-        <option value="75">75 - Paris</option>
-        <option value="76">76 - Seine-Maritime</option>
-        <option value="77">77 - Seine-et-Marne</option>
-        <option value="78">78 - Yvelines</option>
-        <option value="79">79 - Deux-Sèvres</option>
-        <option value="80">80 - Somme</option>
-        <option value="81">81 - Tarn</option>
-        <option value="82">82 - Tarn-et-Garonne</option>
-        <option value="83">83 - Var</option>
-        <option value="84">84 - Vaucluse</option>
-        <option value="85">85 - Vendée</option>
-        <option value="86">86 - Vienne</option>
-        <option value="87">87 - Haute-Vienne</option>
-        <option value="88">88 - Vosges</option>
-        <option value="89">89 - Yonne</option>
-        <option value="90">90 - Territoire de Belfort</option>
-        <option value="91">91 - Essonne</option>
-        <option value="92">92 - Hauts-de-Seine</option>
-        <option value="93">93 - Seine-Saint-Denis</option>
-        <option value="94">94 - Val-de-Marne</option>
-        <option value="95">95 - Val-d'Oise</option>
-        <option value="971">971 - Guadeloupe</option>
-        <option value="972">972 - Martinique</option>
-        <option value="973">973 - Guyane</option>
-        <option value="974">974 - La Réunion</option>
-        <option value="976">976 - Mayotte</option>
-      </select>
+  <!-- LES 3 PILIERS -->
+  <section id="droits" class="py-14 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Nos 3 piliers d'accompagnement</h2>
+      <p class="text-slate-600 text-sm sm:text-base">Des informations claires, vérifiées et sans jargon administratif.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-3xl mb-3">⚖️</div>
+        <h3 class="text-xl font-bold text-brand-800 mb-2">Accès aux Droits</h3>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Logement, santé (CSS), énergie (chèque énergie) ou accompagnement juridique : identifie les dispositifs auxquels tu peux prétendre.</p>
+        <a href="#annuaire" class="text-brand-600 text-sm font-semibold hover:underline">Explorer les dispositifs →</a>
+      </article>
+      <article id="caf" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-3xl mb-3">🏛️</div>
+        <h3 class="text-xl font-bold text-brand-800 mb-2">Démarches CAF</h3>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Prime d'activité, APL, RSA ou allocations familiales : suis nos guides pas-à-pas pour déclarer tes ressources sans erreur.</p>
+        <a href="#budget" class="text-brand-600 text-sm font-semibold hover:underline">Voir les malices budget →</a>
+      </article>
+      <article class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-3xl mb-3">🛡️</div>
+        <h3 class="text-xl font-bold text-brand-800 mb-2">Zéro Arnaque & Entraide</h3>
+        <p class="text-slate-600 text-sm mb-4 leading-relaxed">Évite les faux sites payants et trouve des épiceries solidaires, permanences sociales et associations proches de toi.</p>
+        <a href="#annuaire" class="text-brand-600 text-sm font-semibold hover:underline">Consulter l'annuaire →</a>
+      </article>
+    </div>
+  </section>
 
-      <!-- RÉSULTATS LIENS -->
-      <div id="liensDepartement" class="mt-8 hidden">
-        <h3 class="text-lg font-bold text-slate-900 mb-4">Liens directs pour ton département</h3>
-        
-        <div class="grid sm:grid-cols-2 gap-4" id="listeLiens">
-          <!-- Rempli par JavaScript -->
-        </div>
+  <!-- ANNUAIRE D'ENTRAIDE -->
+  <section id="annuaire" class="py-14 px-4 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Annuaire d'entraide</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Filtre les structures et permanences gratuites selon ton besoin.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 mb-8" id="filterContainer">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-brand-600 bg-brand-600 text-white transition cursor-pointer">Tout voir</button>
+        <button data-filter="caf" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Démarches & CAF</button>
+        <button data-filter="alimentation" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Alimentation</button>
+        <button data-filter="logement" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:border-brand-600 transition cursor-pointer">Logement & Énergie</button>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="directoryGrid">
+        <!-- Cartes -->
+        <article data-category="caf" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Démarches & CAF</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">France Services — Permanence numérique</h3>
+            <p class="text-sm text-slate-600 mb-4">Accompagnement 100 % gratuit pour remplir tes dossiers CAF, Ameli, retraite ou impôts avec un conseiller.</p>
+          </div>
+          <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Sans rendez-vous • Gratuit</div>
+        </article>
 
-        <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-xl text-sm text-slate-700">
-          <strong>Astuce :</strong> Pour trouver ton <strong>CCAS</strong> ou ta <strong>Mairie</strong>, 
-          tape simplement « CCAS + nom de ta ville » ou « Mairie + nom de ta ville » dans Google. 
-          C’est le plus rapide.
-        </div>
+        <article data-category="alimentation" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 mb-3">Alimentation</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Épicerie Solidaire Le Panier Partagé</h3>
+            <p class="text-sm text-slate-600 mb-4">Produits frais et de première nécessité à tarifs réduits (10 à 30 % du prix magasin) sur orientation sociale.</p>
+          </div>
+          <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Ouvert du mardi au samedi</div>
+        </article>
+
+        <article data-category="logement" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-amber-100 text-amber-900 mb-3">Logement & Énergie</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">ADIL — Information Logement</h3>
+            <p class="text-sm text-slate-600 mb-4">Conseils juridiques et financiers neutres sur les loyers, les APL, la prévention des expulsions et les aides énergie.</p>
+          </div>
+          <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Permanence téléphonique & physique</div>
+        </article>
+
+        <article data-category="caf" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Démarches & CAF</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">CCAS — Centre Communal d'Action Sociale</h3>
+            <p class="text-sm text-slate-600 mb-4">Aide d'urgence, accompagnement social, accès aux droits et orientation vers les dispositifs locaux.</p>
+          </div>
+          <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Sur rendez-vous • Gratuit</div>
+        </article>
+
+        <article data-category="alimentation" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 mb-3">Alimentation</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Banque Alimentaire / Restos du Cœur</h3>
+            <p class="text-sm text-slate-600 mb-4">Colis alimentaires gratuits sur orientation sociale ou sur critères de ressources.</p>
+          </div>
+          <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Selon les permanences locales</div>
+        </article>
+
+        <article data-category="logement" class="directory-card bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-amber-100 text-amber-900 mb-3">Logement & Énergie</span>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Fonds de Solidarité Logement (FSL)</h3>
+            <p class="text-sm text-slate-600 mb-4">Aide pour les impayés de loyer, charges ou énergie. Demande via le CCAS ou le département.</p>
+          </div>
+          <div class="text-xs font-semibold text-teal-700 pt-3 border-t border-slate-200">📍 Sur dossier</div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ANNUAIRE -->
-  <section id="annuaire" class="py-12 px-4">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-8">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Annuaire d'entraide</h2>
-        <p class="text-slate-600 text-sm">Structures et services utiles partout en France</p>
+  <!-- SECTION BUDGET -->
+  <section id="budget" class="py-14 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Malices Budget</h2>
+      <p class="text-slate-600">Astuces concrètes pour mieux gérer ton budget et maximiser tes aides.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-brand-800 mb-2">1. Déclare bien tes ressources</h3>
+        <p class="text-sm text-slate-600">Fais ta déclaration trimestrielle CAF dès que possible. Un retard peut bloquer tes versements.</p>
       </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="directoryGrid">
-        <!-- Cartes fixes utiles -->
-        <article class="directory-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Officiel</span>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">CAF (Caisse d'Allocations Familiales)</h3>
-          <p class="text-sm text-slate-600 mb-4">RSA, APL, Prime d'activité, Allocations familiales...</p>
-          <a href="https://www.caf.fr" target="_blank" class="text-brand-600 text-sm font-semibold hover:underline">Accéder à caf.fr →</a>
-        </article>
-
-        <article class="directory-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Officiel</span>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Ameli (Sécurité Sociale)</h3>
-          <p class="text-sm text-slate-600 mb-4">Carte Vitale, remboursement, CSS (ex-CMU)...</p>
-          <a href="https://www.ameli.fr" target="_blank" class="text-brand-600 text-sm font-semibold hover:underline">Accéder à ameli.fr →</a>
-        </article>
-
-        <article class="directory-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 mb-3">Aide</span>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">France Services</h3>
-          <p class="text-sm text-slate-600 mb-4">Accompagnement gratuit pour toutes les démarches administratives.</p>
-          <a href="https://www.france-services.gouv.fr" target="_blank" class="text-brand-600 text-sm font-semibold hover:underline">Trouver une France Services →</a>
-        </article>
-
-        <article class="directory-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-amber-100 text-amber-900 mb-3">Logement</span>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">ADIL (Info Logement)</h3>
-          <p class="text-sm text-slate-600 mb-4">Conseils gratuits sur les loyers, APL, impayés, expulsion...</p>
-          <a href="https://www.anil.org" target="_blank" class="text-brand-600 text-sm font-semibold hover:underline">Trouver ton ADIL →</a>
-        </article>
-
-        <article class="directory-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 mb-3">Alimentation</span>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Restos du Cœur / Banque Alimentaire</h3>
-          <p class="text-sm text-slate-600 mb-4">Aide alimentaire. Demande une orientation au CCAS.</p>
-          <a href="https://www.restosducoeur.org" target="_blank" class="text-brand-600 text-sm font-semibold hover:underline">Restos du Cœur →</a>
-        </article>
-
-        <article class="directory-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-blue-100 text-brand-800 mb-3">Droits</span>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Service-Public.fr</h3>
-          <p class="text-sm text-slate-600 mb-4">Toutes les démarches officielles expliquées clairement.</p>
-          <a href="https://www.service-public.fr" target="_blank" class="text-brand-600 text-sm font-semibold hover:underline">Accéder →</a>
-        </article>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-brand-800 mb-2">2. Vérifie le chèque énergie</h3>
+        <p class="text-sm text-slate-600">Si tu es éligible, tu le reçois automatiquement. Sinon, vérifie sur chequeenergie.gouv.fr</p>
       </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-brand-800 mb-2">3. Utilise les épiceries solidaires</h3>
+        <p class="text-sm text-slate-600">Tu peux diviser par 3 ou 4 ton budget alimentaire avec une orientation sociale.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-brand-800 mb-2">4. Évite les sites payants</h3>
+        <p class="text-sm text-slate-600">Toutes les démarches officielles sont gratuites (caf.fr, service-public.fr, ameli.fr).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REJOINDRE -->
+  <section id="rejoindre" class="py-14 px-4 bg-brand-800 text-white">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-4">Rejoindre le mouvement Z.A.R.M.A</h2>
+      <p class="text-blue-100 mb-8">Tu veux aider à enrichir l'annuaire, partager des malices ou signaler une arnaque ? Contacte-nous.</p>
+      <a href="mailto:contact@zarma.fr" class="inline-block bg-white text-brand-800 font-bold px-8 py-3 rounded-lg hover:bg-blue-50 transition">
+        Nous écrire
+      </a>
     </div>
   </section>
 
@@ -258,64 +215,41 @@
   </footer>
 
   <script>
-    function afficherLiens() {
-      const select = document.getElementById('deptSelect');
-      const dept = select.value;
-      const container = document.getElementById('liensDepartement');
-      const liste = document.getElementById('listeLiens');
+    // Filtres annuaire
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+          b.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        });
+        btn.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
+        btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
 
-      if (!dept) {
-        container.classList.add('hidden');
-        return;
-      }
-
-      const nomDept = select.options[select.selectedIndex].text;
-
-      liste.innerHTML = `
-        <a href="https://www.caf.fr" target="_blank" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-brand-600 transition">
-          <div class="font-bold text-brand-800">CAF ${nomDept}</div>
-          <div class="text-sm text-slate-600 mt-1">Connexion et démarches → caf.fr</div>
-        </a>
-        <a href="https://www.ameli.fr" target="_blank" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-brand-600 transition">
-          <div class="font-bold text-brand-800">Ameli (Sécu)</div>
-          <div class="text-sm text-slate-600 mt-1">Compte Ameli et démarches santé</div>
-        </a>
-        <a href="https://www.france-services.gouv.fr/carte" target="_blank" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-brand-600 transition">
-          <div class="font-bold text-brand-800">France Services près de chez toi</div>
-          <div class="text-sm text-slate-600 mt-1">Trouver une permanence gratuite</div>
-        </a>
-        <a href="https://lannuaire.service-public.fr/navigation/mairie" target="_blank" class="block p-4 bg-white border border-slate-200 rounded-xl hover:border-brand-600 transition">
-          <div class="font-bold text-brand-800">Mairie / CCAS</div>
-          <div class="text-sm text-slate-600 mt-1">Trouver ta mairie et le CCAS</div>
-        </a>
-      `;
-
-      container.classList.remove('hidden');
-    }
-
-    function rechercher() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-      if (!query) return;
-
-      // Scroll vers l'annuaire
-      document.getElementById('annuaire').scrollIntoView({ behavior: 'smooth' });
-
-      // Filtre simple des cartes
-      const cards = document.querySelectorAll('.directory-card');
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        if (text.includes(query)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.directory-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
       });
-    }
-
-    // Permettre Entrée dans la recherche
-    document.getElementById('searchInput').addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') rechercher();
     });
+
+    // Recherche simple
+    document.getElementById('heroSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const query = document.getElementById('heroSearchInput').value.toLowerCase();
+      document.getElementById('annuaire').scrollIntoView({ behavior: 'smooth' });
+      // Tu pourras améliorer la recherche plus tard
+    });
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Service Worker enregistré'))
+        .catch(err => console.log('Erreur SW:', err));
+    }
   </script>
 </body>
 </html>
