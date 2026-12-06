@@ -1,1 +1,181 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Planning 2026–2028</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #ffffff; color: #0f172a; font-family: system-ui, sans-serif; }
+    .zarma-planning { max-width: 920px; margin: 24px auto; }
+    .zarma-planning-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .zarma-code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .zarma-code-box input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .zarma-toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 14px; }
+    .zarma-toolbar input, .zarma-toolbar select, .zarma-filters select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+    .zarma-toolbar button, .zarma-code-box button { padding: 8px 14px; border: none; border-radius: 8px; background: #0f172a; color: #fff; font-weight: 600; cursor: pointer; }
+    .zarma-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .zarma-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .zarma-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+    .zarma-tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    .garde { background: #dbeafe; color: #1e3a8a; border-left: 6px solid #2563eb; }
+    .ecole { background: #fef3c7; color: #78350f; border-left: 6px solid #d97706; }
+    .activite { background: #dcfce7; color: #14532d; border-left: 6px solid #16a34a; }
+    .sante { background: #fee2e2; color: #7f1d1d; border-left: 6px solid #dc2626; }
+    .sortie { background: #f3e8ff; color: #581c87; border-left: 6px solid #9333ea; }
+
+    .zarma-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .zarma-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; }
+    .zarma-del { padding: 4px 10px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <section id="planning" class="zarma-planning">
+    <div class="zarma-planning-header">
+      <h2>Mon Planning (2026 – 2028)</h2>
+      <div class="zarma-code-box">
+        <label for="foyer-code">Code foyer / planning :</label>
+        <input type="text" id="foyer-code" placeholder="Ex. : FAMILLE40" />
+        <button type="button" id="btn-save-code">Valider le code</button>
+      </div>
+    </div>
+
+    <form id="zarma-event-form" class="zarma-toolbar">
+      <input type="date" id="zarma-date" min="2026-01-01" max="2028-12-31" required />
+      <input type="time" id="zarma-time" required />
+      <input type="text" id="zarma-label" placeholder="Ex. : Garde maman/papa, Crèche, Danse..." required />
+      <select id="zarma-type">
+        <option value="garde">Garde / Famille</option>
+        <option value="ecole">École / Crèche</option>
+        <option value="activite">Activité / Loisir</option>
+        <option value="sante">Santé / RDV</option>
+        <option value="sortie">Sortie / Week-end</option>
+      </select>
+      <button type="submit">+ Ajouter</button>
+    </form>
+
+    <div class="zarma-controls">
+      <div class="zarma-filters">
+        <select id="zarma-year-filter">
+          <option value="all">Toutes les dates (2026–2028)</option>
+          <option value="2026-2027">Année scolaire 2026–2027</option>
+          <option value="2027-2028">Année scolaire 2027–2028</option>
+        </select>
+
+        <select id="zarma-type-filter">
+          <option value="all">Toutes les couleurs</option>
+          <option value="garde">Bleu — Garde / Famille</option>
+          <option value="ecole">Ambre — École / Crèche</option>
+          <option value="activite">Vert — Activité / Loisir</option>
+          <option value="sante">Rouge — Santé / RDV</option>
+          <option value="sortie">Violet — Sortie / Week-end</option>
+        </select>
+      </div>
+
+      <div class="zarma-legend">
+        <span class="zarma-tag garde">Garde</span>
+        <span class="zarma-tag ecole">École / Crèche</span>
+        <span class="zarma-tag activite">Activité</span>
+        <span class="zarma-tag sante">Santé</span>
+        <span class="zarma-tag sortie">Sortie</span>
+      </div>
+    </div>
+
+    <ul id="zarma-event-list" class="zarma-list"></ul>
+  </section>
+
+  <script>
+    const codeInput = document.getElementById("foyer-code");
+    const btnSaveCode = document.getElementById("btn-save-code");
+    const eventForm = document.getElementById("zarma-event-form");
+    const yearFilter = document.getElementById("zarma-year-filter");
+    const typeFilter = document.getElementById("zarma-type-filter");
+    const eventList = document.getElementById("zarma-event-list");
+
+    let activeCode = localStorage.getItem("zarma_foyer_code") || "DEFAUT";
+    if (activeCode !== "DEFAUT") codeInput.value = activeCode;
+
+    function getStorageKey() {
+      return `zarma_planning_${activeCode.toUpperCase()}`;
+    }
+
+    function loadEvents() {
+      return JSON.parse(localStorage.getItem(getStorageKey()) || "[]");
+    }
+
+    function saveEvents(items) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(items));
+    }
+
+    function getSchoolYear(dateStr) {
+      const [y, m] = dateStr.split("-").map(Number);
+      const start = m >= 9 ? y : y - 1;
+      return `${start}-${start + 1}`;
+    }
+
+    function formatDateFr(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("fr-FR", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"
+      });
+    }
+
+    function render() {
+      const items = loadEvents().sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      const filtered = items.filter((ev) => {
+        const okYear = yearFilter.value === "all" || getSchoolYear(ev.date) === yearFilter.value;
+        const okType = typeFilter.value === "all" || ev.type === typeFilter.value;
+        return okYear && okType;
+      });
+
+      eventList.innerHTML = "";
+      if (!filtered.length) {
+        eventList.innerHTML = "<p>Aucune ligne affichée pour ce filtre (code actif : <strong>" + activeCode + "</strong>).</p>";
+        return;
+      }
+
+      filtered.forEach((ev) => {
+        const li = document.createElement("li");
+        li.className = `zarma-item ${ev.type}`;
+        li.innerHTML = `
+          <span><strong>${formatDateFr(ev.date)}</strong> • <strong>${ev.time}</strong> — ${ev.label}</span>
+          <button type="button" class="zarma-del">Supprimer</button>
+        `;
+        li.querySelector(".zarma-del").addEventListener("click", () => {
+          const updated = loadEvents().filter((x) => x.id !== ev.id);
+          saveEvents(updated);
+          render();
+        });
+        eventList.appendChild(li);
+      });
+    }
+
+    btnSaveCode.addEventListener("click", () => {
+      const val = codeInput.value.trim();
+      activeCode = val ? val.toUpperCase() : "DEFAUT";
+      localStorage.setItem("zarma_foyer_code", activeCode);
+      render();
+    });
+
+    eventForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("zarma-date").value;
+      const time = document.getElementById("zarma-time").value;
+      const label = document.getElementById("zarma-label").value.trim();
+      const type = document.getElementById("zarma-type").value;
+      if (!date || !time || !label) return;
+
+      const items = loadEvents();
+      items.push({ id: String(Date.now()), date, time, label, type });
+      saveEvents(items);
+      eventForm.reset();
+      render();
+    });
+
+    yearFilter.addEventListener("change", render);
+    typeFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
