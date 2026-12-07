@@ -22,8 +22,8 @@
       padding: 16px;
     }
 
-    /* En-tête compact style Google Agenda */
-    .header {
+    /* En-tête simple */
+    .top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -33,21 +33,21 @@
       margin-bottom: 10px;
       border-bottom: 1px solid #e0f2fe;
     }
-    .header h1 { margin: 0; font-size: 1.3rem; color: #0c4a6e; }
-    .sub-badge {
+    .top h1 { margin: 0; font-size: 1.3rem; color: #0c4a6e; }
+    .badge {
       display: inline-block;
       margin-top: 4px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #0369a1;
       background: #e0f2fe;
       padding: 3px 9px;
       border-radius: 999px;
     }
-    .foyer-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.88rem; }
+    .foyer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.86rem; }
 
-    /* Barre d'outils fluide */
-    .bar {
+    /* Barre d'outils épurée */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -82,17 +82,17 @@
       background: #ffffff;
       color: #0f172a;
     }
-    .search-compact { flex: 1 1 170px; min-width: 150px; }
+    .q-input { flex: 1 1 170px; min-width: 140px; }
 
-    .btn-blue {
+    .btn-main {
       border: none;
       background: #0284c7;
       color: #ffffff;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-blue:hover { background: #0369a1; }
-    .btn-soft {
+    .btn-main:hover { background: #0369a1; }
+    .btn-sec {
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #334155;
@@ -100,8 +100,8 @@
       cursor: pointer;
     }
 
-    /* Navigation + légende fine */
-    .nav-bar {
+    /* Navigation + légende */
+    .nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -109,23 +109,22 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .nav-label { font-weight: 700; color: #0c4a6e; font-size: 0.95rem; }
-    .nav-btns { display: flex; gap: 5px; align-items: center; }
+    .nav-title { font-weight: 700; color: #0c4a6e; font-size: 0.96rem; }
+    .nav-group { display: flex; gap: 5px; }
 
     .legend { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
-    .pill { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .tag { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
     .garde { background: #dbeafe; color: #1e3a8a; border-left: 4px solid #2563eb; }
     .ecole { background: #ffedd5; color: #9a3412; border-left: 4px solid #ea580c; }
     .sortie { background: #dcfce7; color: #14532d; border-left: 4px solid #16a34a; }
     .sante { background: #fee2e2; color: #7f1d1d; border-left: 4px solid #dc2626; }
     .activite { background: #f3e8ff; color: #581c87; border-left: 4px solid #9333ea; }
 
-    /* Grille principale fluide */
-    .grid-main { display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; align-items: start; }
-    @media (max-width: 920px) { .grid-main { grid-template-columns: 1fr; } }
+    /* Grille principale */
+    .layout { display: grid; grid-template-columns: 1.7fr 0.95fr; gap: 14px; align-items: start; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
-    /* Jours de la semaine (Lun -> Dim) */
-    .days-head {
+    .days-row {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
@@ -135,7 +134,7 @@
       font-weight: 700;
       color: #0369a1;
     }
-    .days-head div { background: #f0f9ff; padding: 4px 2px; border-radius: 6px; }
+    .days-row div { background: #f0f9ff; padding: 5px 2px; border-radius: 6px; }
 
     .cal-grid {
       display: grid;
@@ -143,17 +142,19 @@
       gap: 4px;
       margin-bottom: 12px;
     }
-    .day-box {
+    .cell {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 5px;
-      min-height: 76px;
+      min-height: 78px;
       background: #ffffff;
       font-size: 0.75rem;
+      cursor: pointer;
     }
-    .day-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-weight: 700; }
-    .wk-tag { font-size: 0.66rem; color: #0284c7; background: #e0f2fe; padding: 1px 4px; border-radius: 4px; }
-    .ev-mini {
+    .cell:hover { border-color: #38bdf8; }
+    .cell-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-weight: 700; }
+    .wk-num { font-size: 0.66rem; color: #0284c7; background: #e0f2fe; padding: 1px 4px; border-radius: 4px; }
+    .mini {
       padding: 2px 5px;
       border-radius: 4px;
       margin-bottom: 2px;
@@ -171,18 +172,19 @@
       margin-bottom: 12px;
     }
     @media (max-width: 680px) { .year-grid { grid-template-columns: repeat(2, 1fr); } }
-    .m-card {
+    .m-box {
       border: 1px solid #bae6fd;
       background: #f8fafc;
       border-radius: 8px;
-      padding: 7px 8px;
-      font-size: 0.78rem;
+      padding: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
-    .m-card strong { display: block; color: #0c4a6e; text-transform: capitalize; }
+    .m-box strong { display: block; color: #0c4a6e; text-transform: capitalize; }
 
-    /* Liste compacte */
-    .ev-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
-    .ev-row {
+    /* Vue Jour / Liste */
+    .detail-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
+    .detail-item {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -192,7 +194,7 @@
       border-radius: 9px;
       font-size: 0.85rem;
     }
-    .wk-badge {
+    .pill-wk {
       background: rgba(255,255,255,0.9);
       padding: 1px 6px;
       border-radius: 999px;
@@ -200,7 +202,7 @@
       font-weight: 700;
       margin-left: 4px;
     }
-    .new-pill {
+    .pill-new {
       background: #fef08a;
       color: #854d0e;
       padding: 1px 6px;
@@ -209,8 +211,8 @@
       font-weight: 700;
       margin-left: 4px;
     }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-    .lnk-gcal {
+    .acts { display: flex; flex-wrap: wrap; gap: 5px; }
+    .a-gcal {
       text-decoration: none;
       background: #ffffff;
       color: #0369a1;
@@ -220,7 +222,7 @@
       font-size: 0.76rem;
       font-weight: 700;
     }
-    .lnk-mail {
+    .a-mail {
       text-decoration: none;
       background: #fef3c7;
       color: #92400e;
@@ -230,7 +232,7 @@
       font-size: 0.76rem;
       font-weight: 700;
     }
-    .btn-del {
+    .a-del {
       background: transparent;
       border: 1px solid currentColor;
       color: inherit;
@@ -240,64 +242,49 @@
       cursor: pointer;
     }
 
-    /* Blocs compacts : ajout + cycle + vacances */
-    .panel {
+    .card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 11px;
       margin-bottom: 10px;
     }
-    .panel h2, .panel h3 { margin: 0 0 7px; font-size: 0.92rem; color: #0c4a6e; }
-    .flex-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card h2, .card h3 { margin: 0 0 7px; font-size: 0.92rem; color: #0c4a6e; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    .zone-row { display: flex; gap: 5px; margin: 7px 0; }
+    .zones { display: flex; gap: 5px; margin: 7px 0; }
     .zbtn { flex: 1; background: #e0f2fe; color: #0369a1; border: none; font-weight: 700; cursor: pointer; }
     .zbtn.active { background: #0284c7; color: #ffffff; }
-    .vac-line {
+    .vac-hit {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #0284c7;
-      border-radius: 7px;
-      padding: 6px 8px;
-      margin-top: 5px;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 6px;
       font-size: 0.78rem;
     }
-    .vac-line.y27 { border-left-color: #7c3aed; }
-    .btn-mini {
-      padding: 3px 7px;
-      font-size: 0.72rem;
-      border: none;
-      border-radius: 6px;
-      background: #0284c7;
-      color: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .small-note { font-size: 0.76rem; color: #475569; margin-top: 6px; }
+    .help { font-size: 0.76rem; color: #475569; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="header">
+    <div class="top">
       <div>
         <h1>Mon Planning</h1>
-        <span class="sub-badge" id="status-badge">Semaine 50 • Semaine paire</span>
+        <span class="badge" id="top-badge">Semaine 50 • paire</span>
       </div>
-      <div class="foyer-inline">
-        <label for="foyer-code"><strong>Code foyer :</strong></label>
-        <input type="text" id="foyer-code" placeholder="Code commun" style="width:130px;" />
-        <button type="button" class="btn-blue" id="btn-foyer">OK</button>
+      <div class="foyer">
+        <label for="foyer-in"><strong>Code foyer :</strong></label>
+        <input type="text" id="foyer-in" placeholder="Code commun" style="width:125px;" />
+        <button type="button" class="btn-main" id="btn-foyer">OK</button>
       </div>
     </div>
 
-    <!-- Barre d'outils unique et légère -->
-    <div class="bar">
+    <div class="toolbar">
       <div class="views" role="tablist">
         <button type="button" class="vbtn" data-view="day">Jour</button>
         <button type="button" class="vbtn" data-view="week">Semaine</button>
@@ -306,9 +293,9 @@
         <button type="button" class="vbtn" data-view="list">Liste</button>
       </div>
 
-      <input type="search" id="q-search" class="search-compact" placeholder="Rechercher : garde, S50, paire, congé..." />
+      <input type="search" id="q-in" class="q-input" placeholder="Rechercher : mot, S50, 2027..." />
 
-      <select id="f-cat" aria-label="Catégorie">
+      <select id="cat-sel" aria-label="Catégorie">
         <option value="all">Catégorie : Toutes</option>
         <option value="garde">Garde / Famille — Bleu</option>
         <option value="ecole">École / Crèche — Orange</option>
@@ -317,108 +304,91 @@
         <option value="activite">Activité / Sport / Loisir — Violet</option>
       </select>
 
-      <select id="f-semaine" aria-label="Semaine ou parité">
-        <option value="all">Semaines : Toutes</option>
+      <select id="rythme-sel" aria-label="Rythme">
+        <option value="all">Rythme : Tous</option>
         <option value="even">Semaine paire</option>
         <option value="odd">Semaine impaire</option>
-        <option value="50">Semaine 50</option>
-        <option value="51">Semaine 51</option>
-        <option value="52">Semaine 52</option>
-        <option value="01">Semaine 01</option>
+        <option value="autre">Autre</option>
       </select>
 
-      <select id="f-annee" aria-label="Année">
+      <select id="an-sel" aria-label="Année">
         <option value="all">Année : Toutes</option>
         <option value="2026">2026</option>
         <option value="2027">2027</option>
         <option value="2028">2028</option>
       </select>
 
-      <button type="button" class="btn-soft" id="btn-reset">Reset</button>
+      <button type="button" class="btn-sec" id="btn-reset">Reset</button>
     </div>
 
-    <div class="nav-bar">
-      <div class="nav-btns">
-        <button type="button" class="btn-soft" id="btn-prev">←</button>
-        <button type="button" class="btn-soft" id="btn-today">Aujourd'hui</button>
-        <button type="button" class="btn-soft" id="btn-next">→</button>
+    <div class="nav">
+      <div class="nav-group">
+        <button type="button" class="btn-sec" id="btn-prev">←</button>
+        <button type="button" class="btn-sec" id="btn-today">Aujourd'hui</button>
+        <button type="button" class="btn-sec" id="btn-next">→</button>
       </div>
-      <span class="nav-label" id="nav-label">Décembre 2026</span>
+      <span class="nav-title" id="nav-title">Décembre 2026</span>
     </div>
 
     <div class="legend">
-      <span class="pill garde">Garde / Famille — Bleu</span>
-      <span class="pill ecole">École / Crèche — Orange</span>
-      <span class="pill sortie">Sortie / Week-end — Vert</span>
-      <span class="pill sante">Docteur / Santé — Rouge</span>
-      <span class="pill activite">Activité / Sport / Loisir — Violet</span>
+      <span class="tag garde">Garde / Famille — Bleu</span>
+      <span class="tag ecole">École / Crèche — Orange</span>
+      <span class="tag sortie">Sortie / Week-end — Vert</span>
+      <span class="tag sante">Docteur / Santé — Rouge</span>
+      <span class="tag activite">Activité / Sport / Loisir — Violet</span>
     </div>
 
-    <div class="grid-main">
+    <div class="layout">
       <div>
-        <div id="days-header" class="days-head" style="display:none;">
-          <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+        <div id="days-head" class="days-row">
+          <div>Lundi</div><div>Mardi</div><div>Mercredi</div><div>Jeudi</div><div>Vendredi</div><div>Samedi</div><div>Dimanche</div>
         </div>
-        <div id="cal-grid" class="cal-grid" style="display:none;"></div>
+        <div id="cal-grid" class="cal-grid"></div>
         <div id="year-grid" class="year-grid" style="display:none;"></div>
-        <ul id="ev-list" class="ev-list"></ul>
+        <ul id="detail-list" class="detail-list" style="display:none;"></ul>
 
-        <div class="panel">
+        <div class="card">
           <h2>Ajouter un créneau</h2>
-          <form id="ev-form" class="flex-row">
-            <input type="date" id="ev-date" min="2026-01-01" max="2028-12-31" required />
-            <input type="time" id="ev-start" value="09:00" required />
-            <input type="time" id="ev-end" value="11:00" required />
-            <input type="text" id="ev-title" placeholder="Titre (ex. : Garde, École, Docteur...)" required style="flex:1 1 150px;" />
-            <input type="text" id="ev-place" placeholder="Lieu" style="width:110px;" />
-            <select id="ev-type">
+          <form id="add-form" class="row">
+            <input type="date" id="f-date" min="2026-01-01" max="2028-12-31" required />
+            <input type="time" id="f-start" value="09:00" required />
+            <input type="time" id="f-end" value="11:00" required />
+            <input type="text" id="f-title" placeholder="Titre du créneau" required style="flex:1 1 150px;" />
+            <input type="text" id="f-place" placeholder="Lieu" style="width:110px;" />
+            <select id="f-type">
               <option value="garde">Garde / Famille — Bleu</option>
               <option value="ecole">École / Crèche — Orange</option>
               <option value="sortie">Sortie / Week-end — Vert</option>
               <option value="sante">Docteur / Santé — Rouge</option>
               <option value="activite">Activité / Sport / Loisir — Violet</option>
             </select>
-            <button type="submit" class="btn-blue">Ajouter</button>
+            <select id="f-rythme" aria-label="Rythme du créneau">
+              <option value="auto">Auto (paire/impaire)</option>
+              <option value="autre">Autre</option>
+            </select>
+            <button type="submit" class="btn-main">Ajouter</button>
           </form>
-        </div>
-
-        <div class="panel">
-          <h3>Cycle rapide (1 semaine sur 2 / 1 week-end sur 2)</h3>
-          <div class="flex-row">
-            <select id="auto-mode">
-              <option value="week-alt">1 semaine sur 2 (Garde — Bleu)</option>
-              <option value="weekend-alt">1 week-end sur 2 (Sortie — Vert)</option>
-            </select>
-            <select id="auto-parity">
-              <option value="even">Semaine paire</option>
-              <option value="odd">Semaine impaire</option>
-            </select>
-            <input type="date" id="auto-start" value="2026-12-07" min="2026-01-01" max="2028-06-30" />
-            <input type="date" id="auto-end" value="2027-07-03" min="2026-01-01" max="2028-12-31" />
-            <input type="text" id="auto-title" value="Garde alternée" style="width:135px;" />
-            <button type="button" class="btn-blue" id="btn-auto">Générer</button>
-          </div>
-          <p class="small-note">Chaque événement affiche son n° de semaine (ex. S50) et pair/impair, avec <strong>+ Google Agenda</strong> et <strong>Mail modif</strong>.</p>
+          <p class="help">Astuce : cliquez sur un jour du calendrier pour ouvrir directement la vue <strong>Jour</strong> et voir les boutons <strong>+ Google Agenda</strong> et <strong>Mail modif</strong>.</p>
         </div>
       </div>
 
-      <!-- Vacances scolaires : recherche compacte + planning annuel léger -->
-      <aside class="panel">
-        <h3>Vacances scolaires & semaines de congés</h3>
-        <div class="flex-row">
+      <!-- Vacances scolaires : recherche puis pose directe dans le calendrier -->
+      <aside class="card">
+        <h3>Vacances scolaires (dans le calendrier)</h3>
+        <div class="row">
           <input type="text" id="dept-in" placeholder="Dép. (ex. 40, 75)" maxlength="3" style="width:95px;" />
-          <button type="button" class="btn-blue" id="btn-dept">Zone</button>
-          <input type="search" id="vac-search" placeholder="Filtrer : Noël, Hiver, S50..." style="flex:1;min-width:110px;" />
+          <button type="button" class="btn-main" id="btn-dept">Zone</button>
+          <input type="search" id="vac-q" placeholder="Rechercher : Noël, Hiver, 2027..." style="flex:1;min-width:110px;" />
         </div>
-        <div id="dept-out" class="small-note"><strong>Tapez un département (ex. 40).</strong></div>
+        <div id="dept-msg" class="help"><strong>Tapez un département pour trouver la zone.</strong></div>
 
-        <div class="zone-row">
-          <button type="button" class="zbtn active" data-zone="A">Zone A</button>
-          <button type="button" class="zbtn" data-zone="B">Zone B</button>
-          <button type="button" class="zbtn" data-zone="C">Zone C</button>
+        <div class="zones">
+          <button type="button" class="zbtn active" data-z="A">Zone A</button>
+          <button type="button" class="zbtn" data-z="B">Zone B</button>
+          <button type="button" class="zbtn" data-z="C">Zone C</button>
         </div>
-        <div id="zone-info" class="small-note"></div>
-        <div id="vac-out"></div>
+        <div id="zone-d" class="help"></div>
+        <div id="vac-results"></div>
       </aside>
     </div>
   </div>
@@ -426,57 +396,45 @@
   <script>
     (() => {
       const VAC = {
-        A: {
-          "2026–2027": [
-            { name: "Toussaint", date: "2026-10-17", info: "17 oct. – 2 nov. • S42–S44 (paire/impaire)" },
-            { name: "Noël", date: "2026-12-19", info: "19 déc. – 4 janv. • S51–S01 (impaire/paire)" },
-            { name: "Hiver", date: "2027-02-13", info: "13 fév. – 1er mars • S06–S09" },
-            { name: "Printemps", date: "2027-04-10", info: "10 avr. – 26 avr. • S14–S17" },
-            { name: "Été", date: "2027-07-03", info: "Dès le 3 juil. • S26+" }
-          ],
-          "2027–2028": [
-            { name: "Toussaint", date: "2027-10-23", info: "23 oct. – 8 nov. • S42–S45" },
-            { name: "Noël", date: "2027-12-18", info: "18 déc. – 3 janv. • S50–S01" },
-            { name: "Hiver", date: "2028-02-19", info: "19 fév. – 6 mars • S07–S10" },
-            { name: "Printemps", date: "2028-04-22", info: "22 avr. – 9 mai • S16–S19" },
-            { name: "Été", date: "2028-07-04", info: "Dès le 4 juil. • S27+" }
-          ]
-        },
-        B: {
-          "2026–2027": [
-            { name: "Toussaint", date: "2026-10-17", info: "17 oct. – 2 nov. • S42–S44" },
-            { name: "Noël", date: "2026-12-19", info: "19 déc. – 4 janv. • S51–S01" },
-            { name: "Hiver", date: "2027-02-20", info: "20 fév. – 8 mars • S07–S10" },
-            { name: "Printemps", date: "2027-04-17", info: "17 avr. – 3 mai • S15–S18" },
-            { name: "Été", date: "2027-07-03", info: "Dès le 3 juil. • S26+" }
-          ],
-          "2027–2028": [
-            { name: "Toussaint", date: "2027-10-23", info: "23 oct. – 8 nov. • S42–S45" },
-            { name: "Noël", date: "2027-12-18", info: "18 déc. – 3 janv. • S50–S01" },
-            { name: "Hiver", date: "2028-02-05", info: "5 fév. – 21 fév. • S05–S08" },
-            { name: "Printemps", date: "2028-04-08", info: "8 avr. – 24 avr. • S14–S17" },
-            { name: "Été", date: "2028-07-04", info: "Dès le 4 juil. • S27+" }
-          ]
-        },
-        C: {
-          "2026–2027": [
-            { name: "Toussaint", date: "2026-10-17", info: "17 oct. – 2 nov. • S42–S44" },
-            { name: "Noël", date: "2026-12-19", info: "19 déc. – 4 janv. • S51–S01" },
-            { name: "Hiver", date: "2027-02-06", info: "6 fév. – 22 fév. • S05–S08" },
-            { name: "Printemps", date: "2027-04-03", info: "3 avr. – 19 avr. • S13–S16" },
-            { name: "Été", date: "2027-07-03", info: "Dès le 3 juil. • S26+" }
-          ],
-          "2027–2028": [
-            { name: "Toussaint", date: "2027-10-23", info: "23 oct. – 8 nov. • S42–S45" },
-            { name: "Noël", date: "2027-12-18", info: "18 déc. – 3 janv. • S50–S01" },
-            { name: "Hiver", date: "2028-02-12", info: "12 fév. – 28 fév. • S06–S09" },
-            { name: "Printemps", date: "2028-04-15", info: "15 avr. – 2 mai • S15–S18" },
-            { name: "Été", date: "2028-07-04", info: "Dès le 4 juil. • S27+" }
-          ]
-        }
+        A: [
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", txt: "17 oct. – 2 nov. 2026 (S42–S44)" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", txt: "19 déc. 2026 – 4 janv. 2027 (S51–S01)" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-13", txt: "13 fév. – 1er mars 2027 (S06–S09)" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-10", txt: "10 avr. – 26 avr. 2027 (S14–S17)" },
+          { yr: "2026–2027", name: "Été", start: "2027-07-03", txt: "Dès le 3 juil. 2027 (S26+)" },
+          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", txt: "23 oct. – 8 nov. 2027 (S42–S45)" },
+          { yr: "2027–2028", name: "Noël", start: "2027-12-18", txt: "18 déc. 2027 – 3 janv. 2028 (S50–S01)" },
+          { yr: "2027–2028", name: "Hiver", start: "2028-02-19", txt: "19 fév. – 6 mars 2028 (S07–S10)" },
+          { yr: "2027–2028", name: "Printemps", start: "2028-04-22", txt: "22 avr. – 9 mai 2028 (S16–S19)" },
+          { yr: "2027–2028", name: "Été", start: "2028-07-04", txt: "Dès le 4 juil. 2028 (S27+)" }
+        ],
+        B: [
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", txt: "17 oct. – 2 nov. 2026 (S42–S44)" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", txt: "19 déc. 2026 – 4 janv. 2027 (S51–S01)" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-20", txt: "20 fév. – 8 mars 2027 (S07–S10)" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-17", txt: "17 avr. – 3 mai 2027 (S15–S18)" },
+          { yr: "2026–2027", name: "Été", start: "2027-07-03", txt: "Dès le 3 juil. 2027 (S26+)" },
+          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", txt: "23 oct. – 8 nov. 2027 (S42–S45)" },
+          { yr: "2027–2028", name: "Noël", start: "2027-12-18", txt: "18 déc. 2027 – 3 janv. 2028 (S50–S01)" },
+          { yr: "2027–2028", name: "Hiver", start: "2028-02-05", txt: "5 fév. – 21 fév. 2028 (S05–S08)" },
+          { yr: "2027–2028", name: "Printemps", start: "2028-04-08", txt: "8 avr. – 24 avr. 2028 (S14–S17)" },
+          { yr: "2027–2028", name: "Été", start: "2028-07-04", txt: "Dès le 4 juil. 2028 (S27+)" }
+        ],
+        C: [
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", txt: "17 oct. – 2 nov. 2026 (S42–S44)" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", txt: "19 déc. 2026 – 4 janv. 2027 (S51–S01)" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-06", txt: "6 fév. – 22 fév. 2027 (S05–S08)" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-03", txt: "3 avr. – 19 avr. 2027 (S13–S16)" },
+          { yr: "2026–2027", name: "Été", start: "2027-07-03", txt: "Dès le 3 juil. 2027 (S26+)" },
+          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", txt: "23 oct. – 8 nov. 2027 (S42–S45)" },
+          { yr: "2027–2028", name: "Noël", start: "2027-12-18", txt: "18 déc. 2027 – 3 janv. 2028 (S50–S01)" },
+          { yr: "2027–2028", name: "Hiver", start: "2028-02-12", txt: "12 fév. – 28 fév. 2028 (S06–S09)" },
+          { yr: "2027–2028", name: "Printemps", start: "2028-04-15", txt: "15 avr. – 2 mai 2028 (S15–S18)" },
+          { yr: "2027–2028", name: "Été", start: "2028-07-04", txt: "Dès le 4 juil. 2028 (S27+)" }
+        ]
       };
 
-      const ZONE_DEPTS = {
+      const ZONE_D = {
         A: "01, 03, 07, 15, 16, 17, 19, 21, 23, 24, 25, 26, 33, 38, 39, 40, 42, 43, 63, 64, 69, 70, 71, 73, 74, 79, 86, 87, 89, 90",
         B: "02, 04, 05, 06, 08, 10, 13, 14, 18, 22, 27, 28, 29, 35, 36, 37, 41, 44, 45, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 67, 68, 72, 76, 80, 83, 84, 85, 88",
         C: "09, 11, 12, 30, 31, 32, 34, 46, 48, 65, 66, 75, 77, 78, 81, 82, 91, 92, 93, 94, 95"
@@ -495,31 +453,23 @@
         "94":"C","95":"C"
       };
 
-      const CAT_NAMES = {
-        garde: "Garde / Famille — Bleu",
-        ecole: "École / Crèche — Orange",
-        sortie: "Sortie / Week-end — Vert",
-        sante: "Docteur / Santé — Rouge",
-        activite: "Activité / Sport / Loisir — Violet"
-      };
-
-      const foyerInput = document.getElementById("foyer-code");
-      const qSearch = document.getElementById("q-search");
-      const fCat = document.getElementById("f-cat");
-      const fSemaine = document.getElementById("f-semaine");
-      const fAnnee = document.getElementById("f-annee");
-      const daysHeader = document.getElementById("days-header");
+      const foyerIn = document.getElementById("foyer-in");
+      const qIn = document.getElementById("q-in");
+      const catSel = document.getElementById("cat-sel");
+      const rythmeSel = document.getElementById("rythme-sel");
+      const anSel = document.getElementById("an-sel");
+      const daysHead = document.getElementById("days-head");
       const calGrid = document.getElementById("cal-grid");
       const yearGrid = document.getElementById("year-grid");
-      const evList = document.getElementById("ev-list");
-      const navLabel = document.getElementById("nav-label");
-      const statusBadge = document.getElementById("status-badge");
+      const detailList = document.getElementById("detail-list");
+      const navTitle = document.getElementById("nav-title");
+      const topBadge = document.getElementById("top-badge");
 
-      let foyerCode = localStorage.getItem("zarma_foyer_code") || "PARENTS";
-      foyerInput.value = foyerCode;
+      let foyer = localStorage.getItem("zarma_foyer_code") || "PARENTS";
+      foyerIn.value = foyer;
       let view = "month";
       let cursor = new Date();
-      let activeZone = "A";
+      let zone = "A";
 
       function parseLocal(s) {
         const [y, m, d] = s.split("-").map(Number);
@@ -535,19 +485,20 @@
         const yStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
         return Math.ceil((((utc - yStart) / 86400000) + 1) / 7);
       }
-      function weekMeta(dateStr) {
+      function weekInfo(dateStr, rythme) {
         const w = isoWeek(parseLocal(dateStr));
         const w2 = String(w).padStart(2, "0");
         const even = w % 2 === 0;
-        return { w, w2, even, key: even ? "even" : "odd", pLabel: even ? "paire" : "impaire" };
+        if (rythme === "autre") return { w, w2, even, tag: `S${w2} • Autre`, key: "autre" };
+        return { w, w2, even, tag: `S${w2} • ${even ? "paire" : "impaire"}`, key: even ? "even" : "odd" };
       }
 
-      const todayMeta = weekMeta(toStr(new Date()));
-      function storageKey() { return `zarma_ev_${foyerCode.toUpperCase()}`; }
-      function loadEv() { return JSON.parse(localStorage.getItem(storageKey()) || "[]"); }
-      function saveEv(arr) { localStorage.setItem(storageKey(), JSON.stringify(arr)); }
+      const nowInfo = weekInfo(toStr(new Date()), "auto");
+      function keyStore() { return `zarma_ev_${foyer.toUpperCase()}`; }
+      function loadEvents() { return JSON.parse(localStorage.getItem(keyStore()) || "[]"); }
+      function saveEvents(arr) { localStorage.setItem(keyStore(), JSON.stringify(arr)); }
 
-      function gcalUrl(ev) {
+      function gcalLink(ev) {
         const d = ev.date.replace(/-/g, "");
         const s = (ev.start || "09:00").replace(":", "") + "00";
         const e = (ev.end || "11:00").replace(":", "") + "00";
@@ -555,21 +506,21 @@
           action: "TEMPLATE",
           text: ev.title,
           dates: `${d}T${s}/${d}T${e}`,
-          details: `Foyer ${foyerCode} — Z.A.R.M.A`,
+          details: `Foyer ${foyer} — Z.A.R.M.A`,
           location: ev.place || ""
         });
         return `https://calendar.google.com/calendar/render?${p.toString()}`;
       }
 
-      function mailUrl(ev) {
-        const wm = weekMeta(ev.date);
-        const subj = `Modif planning Z.A.R.M.A (${foyerCode}) : ${ev.title}`;
+      function mailLink(ev) {
+        const wi = weekInfo(ev.date, ev.rythme);
+        const subj = `Modif planning Z.A.R.M.A (${foyer}) : ${ev.title}`;
         const body = [
           "Bonjour,",
           "",
-          `Modification sur le planning (Foyer : ${foyerCode}) :`,
+          `Modification sur le planning (Foyer : ${foyer}) :`,
           `- Créneau : ${ev.title}`,
-          `- Date : ${ev.date} (Semaine ${wm.w2}, semaine ${wm.pLabel})`,
+          `- Date : ${ev.date} (${wi.tag})`,
           `- Horaire : ${ev.start || "09:00"} – ${ev.end || "11:00"}`,
           ev.place ? `- Lieu : ${ev.place}` : "",
           "",
@@ -578,173 +529,165 @@
         return `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       }
 
-      function inView(ev) {
-        const dt = parseLocal(ev.date);
-        if (view === "list") return true;
-        if (view === "day") return toStr(dt) === toStr(cursor);
-        if (view === "week") {
-          const s = new Date(cursor);
-          s.setDate(s.getDate() - ((s.getDay() + 6) % 7));
-          const e = new Date(s);
-          e.setDate(s.getDate() + 6);
-          return dt >= s && dt <= e;
-        }
-        if (view === "month") return dt.getFullYear() === cursor.getFullYear() && dt.getMonth() === cursor.getMonth();
-        if (view === "year") return dt.getFullYear() === cursor.getFullYear();
-        return true;
+      function matchEv(ev) {
+        const wi = weekInfo(ev.date, ev.rythme);
+        const q = qIn.value.trim().toLowerCase();
+        const okCat = catSel.value === "all" || ev.type === catSel.value;
+        const okAn = anSel.value === "all" || ev.date.startsWith(anSel.value);
+        const okRy = rythmeSel.value === "all" || wi.key === rythmeSel.value;
+        const okQ = !q || `${ev.title} ${ev.place || ""} ${ev.date} ${wi.tag} ${wi.w}`.toLowerCase().includes(q);
+        return okCat && okAn && okRy && okQ;
       }
 
-      function matchFilters(ev) {
-        const wm = weekMeta(ev.date);
-        const catText = (CAT_NAMES[ev.type] || "").toLowerCase();
-        const q = qSearch.value.trim().toLowerCase();
-
-        const okCat = fCat.value === "all" || ev.type === fCat.value;
-        const okAn = fAnnee.value === "all" || ev.date.startsWith(fAnnee.value);
-
-        let okSem = true;
-        if (fSemaine.value === "even") okSem = wm.even;
-        else if (fSemaine.value === "odd") okSem = !wm.even;
-        else if (fSemaine.value !== "all") okSem = wm.w2 === fSemaine.value;
-
-        const okQ = !q || `${ev.title} ${ev.place || ""} ${ev.date} ${catText} s${wm.w} s${wm.w2} ${wm.w} ${wm.pLabel}`.toLowerCase().includes(q);
-        return okCat && okAn && okSem && okQ;
+      function setView(nextView) {
+        view = nextView;
+        document.querySelectorAll(".vbtn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+        render();
       }
 
       function render() {
-        const all = loadEv().sort((a, b) => `${a.date} ${a.start || ""}`.localeCompare(`${b.date} ${b.start || ""}`));
-        const recent = all.filter((ev) => ev.createdAt && (Date.now() - Number(ev.createdAt)) < 86400000).length;
-        statusBadge.textContent = `Semaine ${todayMeta.w2} (${todayMeta.pLabel}) • Foyer : ${foyerCode}${recent ? ` • ${recent} récent(s)` : ""}`;
+        const all = loadEvents().sort((a, b) => `${a.date} ${a.start || ""}`.localeCompare(`${b.date} ${b.start || ""}`));
+        topBadge.textContent = `${nowInfo.tag} • Foyer : ${foyer}`;
+        const filtered = all.filter(matchEv);
 
-        const filteredAll = all.filter(matchFilters);
-        const filteredView = filteredAll.filter(inView);
+        const isCalGrid = view === "month" || view === "week";
+        const isDetail = view === "day" || view === "list";
 
-        if (view === "list") navLabel.textContent = `Liste (${filteredAll.length})`;
-        if (view === "day") {
-          const dm = weekMeta(toStr(cursor));
-          navLabel.textContent = `${cursor.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} • S${dm.w2} (${dm.pLabel})`;
-        }
-        if (view === "week") {
-          const s = new Date(cursor);
-          s.setDate(s.getDate() - ((s.getDay() + 6) % 7));
-          const e = new Date(s);
-          e.setDate(s.getDate() + 6);
-          const wm = weekMeta(toStr(s));
-          navLabel.textContent = `Semaine ${wm.w2} (${wm.pLabel}) : ${s.toLocaleDateString("fr-FR")} → ${e.toLocaleDateString("fr-FR")}`;
-        }
-        if (view === "month") navLabel.textContent = cursor.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-        if (view === "year") navLabel.textContent = `Année ${cursor.getFullYear()}`;
-
-        daysHeader.style.display = (view === "month" || view === "week") ? "grid" : "none";
-        calGrid.style.display = (view === "month" || view === "week") ? "grid" : "none";
+        daysHead.style.display = isCalGrid ? "grid" : "none";
+        calGrid.style.display = isCalGrid ? "grid" : "none";
         yearGrid.style.display = view === "year" ? "grid" : "none";
+        detailList.style.display = isDetail ? "flex" : "none";
 
         if (view === "month") {
+          navTitle.textContent = cursor.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
           calGrid.innerHTML = "";
           const y = cursor.getFullYear();
           const m = cursor.getMonth();
           const first = new Date(y, m, 1);
           const offset = (first.getDay() + 6) % 7;
-          const totalDays = new Date(y, m + 1, 0).getDate();
+          const total = new Date(y, m + 1, 0).getDate();
+
           for (let i = 0; i < offset; i++) {
-            const pad = document.createElement("div");
-            pad.className = "day-box";
-            calGrid.appendChild(pad);
+            const empty = document.createElement("div");
+            empty.className = "cell";
+            calGrid.appendChild(empty);
           }
-          for (let d = 1; d <= totalDays; d++) {
+          for (let d = 1; d <= total; d++) {
             const dStr = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-            const wm = weekMeta(dStr);
-            const box = document.createElement("div");
-            box.className = "day-box";
-            box.innerHTML = `<div class="day-top"><span>${d}</span><span class="wk-tag">S${wm.w2}</span></div>`;
-            filteredAll.filter((ev) => ev.date === dStr).forEach((ev) => {
+            const wi = weekInfo(dStr, "auto");
+            const cell = document.createElement("div");
+            cell.className = "cell";
+            cell.innerHTML = `<div class="cell-top"><span>${d}</span><span class="wk-num">S${wi.w2}</span></div>`;
+            filtered.filter((ev) => ev.date === dStr).forEach((ev) => {
               const mini = document.createElement("div");
-              mini.className = `ev-mini ${ev.type}`;
+              mini.className = `mini ${ev.type}`;
               mini.textContent = `${ev.start || ""} ${ev.title}`;
-              box.appendChild(mini);
+              cell.appendChild(mini);
             });
-            calGrid.appendChild(box);
+            cell.addEventListener("click", () => {
+              cursor = parseLocal(dStr);
+              setView("day");
+            });
+            calGrid.appendChild(cell);
           }
         }
 
         if (view === "week") {
-          calGrid.innerHTML = "";
           const s = new Date(cursor);
           s.setDate(s.getDate() - ((s.getDay() + 6) % 7));
+          const e = new Date(s);
+          e.setDate(s.getDate() + 6);
+          const wi = weekInfo(toStr(s), "auto");
+          navTitle.textContent = `Semaine ${wi.w2} : ${s.toLocaleDateString("fr-FR")} → ${e.toLocaleDateString("fr-FR")}`;
+          calGrid.innerHTML = "";
+
           for (let i = 0; i < 7; i++) {
             const curD = new Date(s);
             curD.setDate(s.getDate() + i);
             const dStr = toStr(curD);
-            const wm = weekMeta(dStr);
-            const box = document.createElement("div");
-            box.className = "day-box";
-            box.innerHTML = `<div class="day-top"><span>${curD.getDate()}/${curD.getMonth() + 1}</span><span class="wk-tag">S${wm.w2}</span></div>`;
-            filteredAll.filter((ev) => ev.date === dStr).forEach((ev) => {
+            const wDay = weekInfo(dStr, "auto");
+            const cell = document.createElement("div");
+            cell.className = "cell";
+            cell.innerHTML = `<div class="cell-top"><span>${curD.getDate()}/${curD.getMonth() + 1}</span><span class="wk-num">S${wDay.w2}</span></div>`;
+            filtered.filter((ev) => ev.date === dStr).forEach((ev) => {
               const mini = document.createElement("div");
-              mini.className = `ev-mini ${ev.type}`;
+              mini.className = `mini ${ev.type}`;
               mini.textContent = `${ev.start || ""} ${ev.title}`;
-              box.appendChild(mini);
+              cell.appendChild(mini);
             });
-            calGrid.appendChild(box);
+            cell.addEventListener("click", () => {
+              cursor = parseLocal(dStr);
+              setView("day");
+            });
+            calGrid.appendChild(cell);
           }
         }
 
         if (view === "year") {
-          yearGrid.innerHTML = "";
           const y = cursor.getFullYear();
+          navTitle.textContent = `Année ${y}`;
+          yearGrid.innerHTML = "";
           for (let m = 0; m < 12; m++) {
-            const card = document.createElement("div");
-            card.className = "m-card";
+            const box = document.createElement("div");
+            box.className = "m-box";
             const mName = new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "long" });
-            const nb = filteredAll.filter((ev) => ev.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
-            card.innerHTML = `<strong>${mName}</strong><span>${nb} créneau(x)</span>`;
-            yearGrid.appendChild(card);
+            const nb = filtered.filter((ev) => ev.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
+            box.innerHTML = `<strong>${mName}</strong><span>${nb} créneau(x)</span>`;
+            box.addEventListener("click", () => {
+              cursor = new Date(y, m, 1);
+              setView("month");
+            });
+            yearGrid.appendChild(box);
           }
         }
 
-        const listSource = view === "list" ? filteredAll : filteredView;
-        evList.innerHTML = "";
-        if (!listSource.length) {
-          evList.innerHTML = `<li class="ev-row garde"><span>Aucun créneau sur cette vue pour le foyer <strong>${foyerCode}</strong>.</span></li>`;
-          return;
-        }
+        if (isDetail) {
+          let listData = filtered;
+          if (view === "day") {
+            const dStr = toStr(cursor);
+            const wi = weekInfo(dStr, "auto");
+            navTitle.textContent = `${cursor.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} • ${wi.tag}`;
+            listData = filtered.filter((ev) => ev.date === dStr);
+          } else {
+            navTitle.textContent = `Liste complète (${filtered.length})`;
+          }
 
-        listSource.forEach((ev) => {
-          const wm = weekMeta(ev.date);
-          const isNew = ev.createdAt && (Date.now() - Number(ev.createdAt)) < 86400000;
-          const li = document.createElement("li");
-          li.className = `ev-row ${ev.type}`;
-          li.innerHTML = `
-            <div>
-              <strong>${ev.date}</strong> • <strong>${ev.start || "09:00"}–${ev.end || "11:00"}</strong>
-              <span class="wk-badge">Semaine ${wm.w2} • ${wm.pLabel}</span>
-              ${isNew ? `<span class="new-pill">Nouveau</span>` : ""}
-              <div><strong class="t"></strong> <span class="p"></span></div>
-            </div>
-            <div class="row-actions">
-              <a class="lnk-gcal" target="_blank" rel="noopener" href="${gcalUrl(ev)}">+ Google Agenda</a>
-              <a class="lnk-mail" href="${mailUrl(ev)}">Mail modif</a>
-              <button type="button" class="btn-del">Supprimer</button>
-            </div>
-          `;
-          li.querySelector(".t").textContent = ev.title;
-          li.querySelector(".p").textContent = ev.place ? `(${ev.place})` : "";
-          li.querySelector(".btn-del").addEventListener("click", () => {
-            saveEv(loadEv().filter((x) => x.id !== ev.id));
-            render();
+          detailList.innerHTML = "";
+          if (!listData.length) {
+            detailList.innerHTML = `<li class="detail-item garde"><span>Aucun créneau affiché.</span></li>`;
+            return;
+          }
+
+          listData.forEach((ev) => {
+            const wi = weekInfo(ev.date, ev.rythme);
+            const isNew = ev.createdAt && (Date.now() - Number(ev.createdAt)) < 86400000;
+            const li = document.createElement("li");
+            li.className = `detail-item ${ev.type}`;
+            li.innerHTML = `
+              <div>
+                <strong>${ev.date}</strong> • <strong>${ev.start || "09:00"}–${ev.end || "11:00"}</strong>
+                <span class="pill-wk">${wi.tag}</span>
+                ${isNew ? `<span class="pill-new">Nouveau</span>` : ""}
+                <div><strong class="t"></strong> <span class="p"></span></div>
+              </div>
+              <div class="acts">
+                <a class="a-gcal" target="_blank" rel="noopener" href="${gcalLink(ev)}">+ Google Agenda</a>
+                <a class="a-mail" href="${mailLink(ev)}">Mail modif</a>
+                <button type="button" class="a-del">Supprimer</button>
+              </div>
+            `;
+            li.querySelector(".t").textContent = ev.title;
+            li.querySelector(".p").textContent = ev.place ? `(${ev.place})` : "";
+            li.querySelector(".a-del").addEventListener("click", () => {
+              saveEvents(loadEvents().filter((x) => x.id !== ev.id));
+              render();
+            });
+            detailList.appendChild(li);
           });
-          evList.appendChild(li);
-        });
+        }
       }
 
-      document.querySelectorAll(".vbtn").forEach((b) => {
-        b.addEventListener("click", () => {
-          document.querySelectorAll(".vbtn").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          view = b.dataset.view;
-          render();
-        });
-      });
+      document.querySelectorAll(".vbtn").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
 
       document.getElementById("btn-prev").addEventListener("click", () => {
         if (view === "day") cursor.setDate(cursor.getDate() - 1);
@@ -768,120 +711,99 @@
       });
 
       document.getElementById("btn-foyer").addEventListener("click", () => {
-        foyerCode = foyerInput.value.trim() ? foyerInput.value.trim().toUpperCase() : "PARENTS";
-        localStorage.setItem("zarma_foyer_code", foyerCode);
+        foyer = foyerIn.value.trim() ? foyerIn.value.trim().toUpperCase() : "PARENTS";
+        localStorage.setItem("zarma_foyer_code", foyer);
         render();
       });
 
-      document.getElementById("ev-form").addEventListener("submit", (e) => {
+      document.getElementById("add-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const date = document.getElementById("ev-date").value;
-        const start = document.getElementById("ev-start").value;
-        const end = document.getElementById("ev-end").value;
-        const title = document.getElementById("ev-title").value.trim();
-        const place = document.getElementById("ev-place").value.trim();
-        const type = document.getElementById("ev-type").value;
+        const date = document.getElementById("f-date").value;
+        const start = document.getElementById("f-start").value;
+        const end = document.getElementById("f-end").value;
+        const title = document.getElementById("f-title").value.trim();
+        const place = document.getElementById("f-place").value.trim();
+        const type = document.getElementById("f-type").value;
+        const rythme = document.getElementById("f-rythme").value;
         if (!date || !title) return;
-        const list = loadEv();
-        list.push({ id: String(Date.now()), date, start, end, title, place, type, createdAt: Date.now() });
-        saveEv(list);
+        const list = loadEvents();
+        list.push({ id: String(Date.now()), date, start, end, title, place, type, rythme, createdAt: Date.now() });
+        saveEvents(list);
         e.target.reset();
-        render();
-      });
-
-      document.getElementById("btn-auto").addEventListener("click", () => {
-        const mode = document.getElementById("auto-mode").value;
-        const targetP = document.getElementById("auto-parity").value;
-        const sStr = document.getElementById("auto-start").value;
-        const eStr = document.getElementById("auto-end").value;
-        const title = document.getElementById("auto-title").value.trim() || "Garde";
-        if (!sStr || !eStr) return;
-        const cur = parseLocal(sStr);
-        const end = parseLocal(eStr);
-        const list = loadEv();
-        let n = 0;
-        while (cur <= end && n < 120) {
-          const dStr = toStr(cur);
-          const wm = weekMeta(dStr);
-          if (wm.key === targetP) {
-            if (mode === "week-alt" && cur.getDay() === 1) {
-              list.push({ id: `${Date.now()}_${n++}`, date: dStr, start: "08:30", end: "18:30", title: `${title} (S${wm.w2} • ${wm.pLabel})`, place: "", type: "garde", createdAt: Date.now() });
-            }
-            if (mode === "weekend-alt" && cur.getDay() === 6) {
-              list.push({ id: `${Date.now()}_${n++}`, date: dStr, start: "09:00", end: "19:00", title: `${title} (S${wm.w2} • ${wm.pLabel})`, place: "", type: "sortie", createdAt: Date.now() });
-            }
-          }
-          cur.setDate(cur.getDate() + 1);
-        }
-        saveEv(list);
+        cursor = parseLocal(date);
         render();
       });
 
       document.getElementById("btn-reset").addEventListener("click", () => {
-        qSearch.value = "";
-        fCat.value = "all";
-        fSemaine.value = "all";
-        fAnnee.value = "all";
+        qIn.value = "";
+        catSel.value = "all";
+        rythmeSel.value = "all";
+        anSel.value = "all";
         cursor = new Date();
         render();
       });
 
-      [qSearch, fCat, fSemaine, fAnnee].forEach((el) => {
+      [qIn, catSel, rythmeSel, anSel].forEach((el) => {
         el.addEventListener("input", render);
         el.addEventListener("change", render);
       });
 
       function renderVac() {
-        document.querySelectorAll(".zbtn").forEach((b) => b.classList.toggle("active", b.dataset.zone === activeZone));
-        document.getElementById("zone-info").textContent = `Dép. Zone ${activeZone} : ${ZONE_DEPTS[activeZone] || ""}`;
-        const filterTxt = document.getElementById("vac-search").value.trim().toLowerCase();
-        const out = document.getElementById("vac-out");
+        document.querySelectorAll(".zbtn").forEach((b) => b.classList.toggle("active", b.dataset.z === zone));
+        document.getElementById("zone-d").textContent = `Départements Zone ${zone} : ${ZONE_D[zone] || ""}`;
+        const q = document.getElementById("vac-q").value.trim().toLowerCase();
+        const out = document.getElementById("vac-results");
         out.innerHTML = "";
 
-        Object.entries(VAC[activeZone] || {}).forEach(([yr, arr], idx) => {
-          const matches = arr.filter((item) => !filterTxt || `${yr} ${item.name} ${item.info}`.toLowerCase().includes(filterTxt));
-          matches.forEach((item) => {
-            const row = document.createElement("div");
-            row.className = `vac-line ${idx === 1 ? "y27" : ""}`;
-            row.innerHTML = `<span><strong>${yr} • ${item.name}</strong> : ${item.info}</span><button type="button" class="btn-mini">Valider</button>`;
-            row.querySelector(".btn-mini").addEventListener("click", () => {
-              const list = loadEv();
-              list.push({
-                id: String(Date.now() + Math.random()),
-                date: item.date,
-                start: "12:00",
-                end: "18:00",
-                title: `Vacances ${item.name} (${item.info})`,
-                place: `Zone ${activeZone}`,
-                type: "sortie",
-                createdAt: Date.now()
-              });
-              saveEv(list);
-              render();
+        const items = (VAC[zone] || []).filter((it) => !q || `${it.yr} ${it.name} ${it.txt}`.toLowerCase().includes(q));
+        if (!items.length) {
+          out.innerHTML = `<div class="help">Aucune période trouvée.</div>`;
+          return;
+        }
+
+        items.forEach((it) => {
+          const div = document.createElement("div");
+          div.className = "vac-hit";
+          div.innerHTML = `<span><strong>${it.yr} • ${it.name}</strong><br>${it.txt}</span><button type="button" class="btn-main">Mettre</button>`;
+          div.querySelector("button").addEventListener("click", () => {
+            const list = loadEvents();
+            list.push({
+              id: String(Date.now() + Math.random()),
+              date: it.start,
+              start: "12:00",
+              end: "18:00",
+              title: `Vacances ${it.name} (${it.txt})`,
+              place: `Zone ${zone}`,
+              type: "sortie",
+              rythme: "autre",
+              createdAt: Date.now()
             });
-            out.appendChild(row);
+            saveEvents(list);
+            cursor = parseLocal(it.start);
+            setView("month");
           });
+          out.appendChild(div);
         });
       }
 
       document.querySelectorAll(".zbtn").forEach((b) => {
         b.addEventListener("click", () => {
-          activeZone = b.dataset.zone;
+          zone = b.dataset.z;
           renderVac();
         });
       });
 
-      document.getElementById("vac-search").addEventListener("input", renderVac);
+      document.getElementById("vac-q").addEventListener("input", renderVac);
 
       document.getElementById("btn-dept").addEventListener("click", () => {
         let raw = document.getElementById("dept-in").value.trim().toUpperCase();
         if (/^\d$/.test(raw)) raw = "0" + raw;
         const z = DEPT_MAP[raw];
-        document.getElementById("dept-out").innerHTML = z
+        document.getElementById("dept-msg").innerHTML = z
           ? `<strong>Département ${raw} → Zone ${z}</strong>`
           : `<strong>Département ${raw || "?"} : vérifiez le numéro.</strong>`;
         if (z) {
-          activeZone = z;
+          zone = z;
           renderVac();
         }
       });
