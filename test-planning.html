@@ -18,3 +18,23 @@
   font-weight: 700;
   margin-left: 6px;
 }
+function mailModifUrl(ev) {
+  const p = parityInfo(ev.date);
+  const subject = `Modification planning Z.A.R.M.A (${foyerCode}) : ${ev.title}`;
+  const body = [
+    `Bonjour,`,
+    ``,
+    `Voici une mise à jour sur le planning partagé (Foyer : ${foyerCode}) :`,
+    `- Créneau : ${ev.title}`,
+    `- Date : ${ev.date} (${p.label}, Semaine ${p.week})`,
+    `- Horaire : ${ev.start || "09:00"} – ${ev.end || "11:00"}`,
+    ev.place ? `- Lieu : ${ev.place}` : ``,
+    ``,
+    `Merci de vérifier de votre côté.`
+  ].filter(Boolean).join("\n");
+
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+<a class="mail-link" href="${mailModifUrl(ev)}">Mail modif</a>
+const isRecent = ev.createdAt && (Date.now() - Number(ev.createdAt)) < 86400000;
+  ${isRecent ? `<span class="new-badge">Nouveau</span>` : ``}
