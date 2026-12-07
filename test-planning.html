@@ -1,1 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning — Vue Liste, Semaine et Mois</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --surface: #1b1f27;
+      --surface-2: #242a35;
+      --text: #f5f7fa;
+      --muted: #b8c2d1;
+      --border: #343d4e;
+      --accent: #38bdf8;
+      --c-bleu: #2563eb;
+      --c-vert: #16a34a;
+      --c-orange: #ea580c;
+      --c-violet: #9333ea;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    input[type="search"],
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select {
+      font-size: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      min-height: 48px;
+    }
+
+    input[type="search"] {
+      flex: 1 1 280px;
+    }
+
+    button {
+      font-size: 18px;
+      font-weight: 600;
+      padding: 12px 18px;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #08121a;
+      border-color: var(--accent);
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .period-label {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* Couleurs des créneaux */
+    .badge-bleu { background: color-mix(in srgb, var(--c-bleu) 28%, var(--surface-2)); border-left: 7px solid var(--c-bleu); }
+    .badge-vert { background: color-mix(in srgb, var(--c-vert) 28%, var(--surface-2)); border-left: 7px solid var(--c-vert); }
+    .badge-orange { background: color-mix(in srgb, var(--c-orange) 28%, var(--surface-2)); border-left: 7px solid var(--c-orange); }
+    .badge-violet { background: color-mix(in srgb, var(--c-violet) 28%, var(--surface-2)); border-left: 7px solid var(--c-violet); }
+
+    /* Vue Liste */
+    .list-view {
+      display: grid;
+      gap: 14px;
+    }
+
+    .event-card {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .event-date {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .event-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .event-meta {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .gcal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111318;
+      min-height: 48px;
+      white-space: nowrap;
+    }
+
+    /* Vue Semaine & Mois */
+    .scroll-box {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .week-grid,
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(150px, 1fr));
+      min-width: 1050px;
+    }
+
+    .day-col,
+    .month-cell {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      min-height: 170px;
+      vertical-align: top;
+    }
+
+    .day-header {
+      font-size: 18px;
+      font-weight: 700;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mini-event {
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .mini-event strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .mini-gcal {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Ajout rapide */
+    .add-panel {
+      margin-top: 28px;
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mon Planning</h1>
+      <div class="view-tabs">
+        <button id="btn-list" class="active" type="button">Liste</button>
+        <button id="btn-week" type="button">Semaine</button>
+        <button id="btn-month" type="button">Mois</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input id="search-input" type="search" placeholder="Rechercher un créneau, lieu, client..." aria-label="Rechercher" />
+      <select id="color-filter" aria-label="Filtrer par couleur">
+        <option value="all">Toutes les couleurs</option>
+        <option value="bleu">Bleu</option>
+        <option value="vert">Vert</option>
+        <option value="orange">Orange</option>
+        <option value="violet">Violet</option>
+      </select>
+      <button id="reset-filters" type="button">Réinitialiser</button>
+    </div>
+
+    <div class="nav-bar">
+      <button id="prev-period" type="button">← Précédent</button>
+      <div id="period-label" class="period-label"></div>
+      <button id="next-period" type="button">Suivant →</button>
+    </div>
+
+    <section id="view-list" class="list-view"></section>
+
+    <section id="view-week" class="scroll-box hidden">
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <section id="view-month" class="scroll-box hidden">
+      <div id="month-grid" class="month-grid"></div>
+    </section>
+
+    <section class="add-panel">
+      <h2>Ajouter un créneau</h2>
+      <form id="add-form" class="add-grid">
+        <input type="date" id="ev-date" required />
+        <input type="time" id="ev-start" value="09:00" required />
+        <input type="time" id="ev-end" value="11:00" required />
+        <input type="text" id="ev-title" placeholder="Titre du créneau" required />
+        <input type="text" id="ev-location" placeholder="Lieu / Adresse" />
+        <select id="ev-color">
+          <option value="bleu">Bleu</option>
+          <option value="vert">Vert</option>
+          <option value="orange">Orange</option>
+          <option value="violet">Violet</option>
+        </select>
+        <button type="submit">Ajouter au planning</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "soso_planning_items_v1";
+
+    const DEFAULT_EVENTS = [
+      {
+        id: "1",
+        date: "2026-12-07",
+        start: "08:30",
+        end: "12:00",
+        title: "Créneau matin — Dax",
+        location: "Dax",
+        color: "bleu"
+      },
+      {
+        id: "2",
+        date: "2026-12-08",
+        start: "14:00",
+        end: "17:30",
+        title: "Créneau après-midi — Saint-Paul-lès-Dax",
+        location: "Saint-Paul-lès-Dax",
+        color: "vert"
+      },
+      {
+        id: "3",
+        date: "2026-12-10",
+        start: "09:00",
+        end: "12:30",
+        title: "Session terrain — Bayonne",
+        location: "Bayonne",
+        color: "orange"
+      },
+      {
+        id: "4",
+        date: "2026-12-12",
+        start: "10:00",
+        end: "13:00",
+        title: "Point & organisation",
+        location: "À distance",
+        color: "violet"
+      }
+    ];
+
+    let events = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_EVENTS;
+    let currentView = "list";
+    let anchorDate = new Date("2026-12-07T12:00:00");
+
+    const listEl = document.getElementById("view-list");
+    const weekEl = document.getElementById("view-week");
+    const monthEl = document.getElementById("view-month");
+    const weekGridEl = document.getElementById("week-grid");
+    const monthGridEl = document.getElementById("month-grid");
+    const periodLabelEl = document.getElementById("period-label");
+    const searchEl = document.getElementById("search-input");
+    const colorFilterEl = document.getElementById("color-filter");
+
+    function saveEvents() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+    }
+
+    function toGcalDate(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split("-");
+      const [hh, mm] = timeStr.split(":");
+      return `${y}${m}${d}T${hh}${mm}00`;
+    }
+
+    function buildGcalUrl(ev) {
+      const start = toGcalDate(ev.date, ev.start);
+      const end = toGcalDate(ev.date, ev.end);
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: ev.title,
+        dates: `${start}/${end}`,
+        location: ev.location || "",
+        details: "Pensez à régler vos rappels (veille et 1 à 2h avant)."
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function getFilteredEvents() {
+      const q = searchEl.value.trim().toLowerCase();
+      const color = colorFilterEl.value;
+      return events
+        .filter((ev) => {
+          const matchColor = color === "all" || ev.color === color;
+          const matchText =
+            !q ||
+            ev.title.toLowerCase().includes(q) ||
+            (ev.location || "").toLowerCase().includes(q) ||
+            ev.date.includes(q) ||
+            ev.start.includes(q);
+          return matchColor && matchText;
+        })
+        .sort((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`));
+    }
+
+    function getMonday(d) {
+      const copy = new Date(d);
+      const day = copy.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      copy.setDate(copy.getDate() + diff);
+      return copy;
+    }
+
+    function formatIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function renderList(filtered) {
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="event-card">Aucun créneau trouvé.</div>`;
+        return;
+      }
+      filtered.forEach((ev) => {
+        const card = document.createElement("div");
+        card.className = `event-card badge-${ev.color}`;
+        card.innerHTML = `
+          <div>
+            <div class="event-date">${ev.date} • ${ev.start} – ${ev.end}</div>
+            <div class="event-title">${ev.title}</div>
+            <div class="event-meta">${ev.location || "Lieu non précisé"}</div>
+          </div>
+          <a class="gcal-btn" target="_blank" rel="noopener" href="${buildGcalUrl(ev)}">+ Google Agenda</a>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderWeek(filtered) {
+      const monday = getMonday(anchorDate);
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+      periodLabelEl.textContent = `Semaine du ${formatIso(monday)} au ${formatIso(sunday)}`;
+      weekGridEl.innerHTML = "";
+
+      for (let i = 0; i < 7; i++) {
+        const dayDate = new Date(monday);
+        dayDate.setDate(monday.getDate() + i);
+        const iso = formatIso(dayDate);
+        const dayEvents = filtered.filter((ev) => ev.date === iso);
+
+        const col = document.createElement("div");
+        col.className = "day-col";
+        col.innerHTML = `<div class="day-header">${dayDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })}</div>`;
+
+        dayEvents.forEach((ev) => {
+          const item = document.createElement("div");
+          item.className = `mini-event badge-${ev.color}`;
+          item.innerHTML = `
+            <div>${ev.start} – ${ev.end}</div>
+            <strong>${ev.title}</strong>
+            <div>${ev.location || ""}</div>
+            <a class="mini-gcal" target="_blank" rel="noopener" href="${buildGcalUrl(ev)}">Ajouter à Google Agenda</a>
+          `;
+          col.appendChild(item);
+        });
+
+        weekGridEl.appendChild(col);
+      }
+    }
+
+    function renderMonth(filtered) {
+      const year = anchorDate.getFullYear();
+      const month = anchorDate.getMonth();
+      periodLabelEl.textContent = anchorDate.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+      monthGridEl.innerHTML = "";
+
+      const firstDay = new Date(year, month, 1);
+      const startGrid = getMonday(firstDay);
+
+      for (let i = 0; i < 35; i++) {
+        const cellDate = new Date(startGrid);
+        cellDate.setDate(startGrid.getDate() + i);
+        const iso = formatIso(cellDate);
+        const dayEvents = filtered.filter((ev) => ev.date === iso);
+
+        const cell = document.createElement("div");
+        cell.className = "month-cell";
+        cell.innerHTML = `<div class="day-header">${cellDate.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</div>`;
+
+        dayEvents.forEach((ev) => {
+          const item = document.createElement("div");
+          item.className = `mini-event badge-${ev.color}`;
+          item.innerHTML = `
+            <div>${ev.start}</div>
+            <strong>${ev.title}</strong>
+            <a class="mini-gcal" target="_blank" rel="noopener" href="${buildGcalUrl(ev)}">+ Agenda</a>
+          `;
+          cell.appendChild(item);
+        });
+
+        monthGridEl.appendChild(cell);
+      }
+    }
+
+    function updateViewButtons() {
+      document.getElementById("btn-list").classList.toggle("active", currentView === "list");
+      document.getElementById("btn-week").classList.toggle("active", currentView === "week");
+      document.getElementById("btn-month").classList.toggle("active", currentView === "month");
+
+      listEl.classList.toggle("hidden", currentView !== "list");
+      weekEl.classList.toggle("hidden", currentView !== "week");
+      monthEl.classList.toggle("hidden", currentView !== "month");
+    }
+
+    function render() {
+      updateViewButtons();
+      const filtered = getFilteredEvents();
+      if (currentView === "list") {
+        periodLabelEl.textContent = `${filtered.length} créneau(x) affiché(s)`;
+        renderList(filtered);
+      } else if (currentView === "week") {
+        renderWeek(filtered);
+      } else {
+        renderMonth(filtered);
+      }
+    }
+
+    document.getElementById("btn-list").addEventListener("click", () => { currentView = "list"; render(); });
+    document.getElementById("btn-week").addEventListener("click", () => { currentView = "week"; render(); });
+    document.getElementById("btn-month").addEventListener("click", () => { currentView = "month"; render(); });
+
+    document.getElementById("prev-period").addEventListener("click", () => {
+      if (currentView === "month") anchorDate.setMonth(anchorDate.getMonth() - 1);
+      else anchorDate.setDate(anchorDate.getDate() - 7);
+      render();
+    });
+
+    document.getElementById("next-period").addEventListener("click", () => {
+      if (currentView === "month") anchorDate.setMonth(anchorDate.getMonth() + 1);
+      else anchorDate.setDate(anchorDate.getDate() + 7);
+      render();
+    });
+
+    searchEl.addEventListener("input", render);
+    colorFilterEl.addEventListener("change", render);
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      searchEl.value = "";
+      colorFilterEl.value = "all";
+      render();
+    });
+
+    document.getElementById("add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      events.push({
+        id: String(Date.now()),
+        date: document.getElementById("ev-date").value,
+        start: document.getElementById("ev-start").value,
+        end: document.getElementById("ev-end").value,
+        title: document.getElementById("ev-title").value.trim(),
+        location: document.getElementById("ev-location").value.trim(),
+        color: document.getElementById("ev-color").value
+      });
+      saveEvents();
+      e.target.reset();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
