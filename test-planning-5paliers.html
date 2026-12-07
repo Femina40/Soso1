@@ -174,3 +174,32 @@
     render();
   })();
 </script>
+<aside class="zarma-vacances" aria-label="Vacances scolaires Zones A, B et C">
+        <h3>Vacances scolaires (2026–2027 & 2027–2028)</h3>
+        <p>Départ après la classe, reprise le matin des dates indiquées (si pas cours le samedi, départ vendredi soir).</p>
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;">
+          <input
+            type="text"
+            id="zarma-dept-finder"
+            placeholder="N° dép. (ex. : 40, 33, 75...)"
+            maxlength="3"
+            style="flex:1;padding:7px 10px;border:1px solid #86efac;border-radius:8px;background:#fff;"
+          />
+          <button type="button" id="btn-find-zone">Ma zone</button>
+        </div>
+        <div
+          id="zarma-dept-result"
+          style="font-size:0.84rem;font-weight:700;color:#14532d;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:8px;margin-bottom:10px;"
+        >
+          Tapez votre n° de département pour voir votre zone.
+        </div>
+
+        <div class="zarma-zone-tabs">
+          <button type="button" class="zarma-zone-btn active" data-zone="A">Zone A</button>
+          <button type="button" class="zarma-zone-btn" data-zone="B">Zone B</button>
+          <button type="button" class="zarma-zone-btn" data-zone="C">Zone C</button>
+        </div>
+        <p id="zarma-zone-depts" style="font-size:0.82rem;color:#14532d;background:#dcfce7;padding:8px 10px;border-radius:8px;margin-bottom:10px;"></p>
+        <ul id="zarma-vac-list" class="zarma-vac-list"></ul>
+      </aside>
