@@ -22,7 +22,6 @@
       padding: 16px;
     }
 
-    /* En-tête simple */
     .top {
       display: flex;
       flex-wrap: wrap;
@@ -46,7 +45,7 @@
     }
     .foyer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.86rem; }
 
-    /* Barre d'outils épurée */
+    /* Barre d'outils avec vues + une seule barre de recherche */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -82,7 +81,7 @@
       background: #ffffff;
       color: #0f172a;
     }
-    .q-input { flex: 1 1 170px; min-width: 140px; }
+    .search-one { flex: 1 1 240px; min-width: 180px; }
 
     .btn-main {
       border: none;
@@ -100,7 +99,6 @@
       cursor: pointer;
     }
 
-    /* Navigation + légende */
     .nav {
       display: flex;
       flex-wrap: wrap;
@@ -120,7 +118,6 @@
     .sante { background: #fee2e2; color: #7f1d1d; border-left: 4px solid #dc2626; }
     .activite { background: #f3e8ff; color: #581c87; border-left: 4px solid #9333ea; }
 
-    /* Grille principale */
     .layout { display: grid; grid-template-columns: 1.7fr 0.95fr; gap: 14px; align-items: start; }
     @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
@@ -182,7 +179,6 @@
     }
     .m-box strong { display: block; color: #0c4a6e; text-transform: capitalize; }
 
-    /* Vue Jour / Liste */
     .detail-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
     .detail-item {
       display: flex;
@@ -284,6 +280,7 @@
       </div>
     </div>
 
+    <!-- Barre d'outils avec une seule barre de recherche -->
     <div class="toolbar">
       <div class="views" role="tablist">
         <button type="button" class="vbtn" data-view="day">Jour</button>
@@ -293,30 +290,12 @@
         <button type="button" class="vbtn" data-view="list">Liste</button>
       </div>
 
-      <input type="search" id="q-in" class="q-input" placeholder="Rechercher : mot, S50, 2027..." />
-
-      <select id="cat-sel" aria-label="Catégorie">
-        <option value="all">Catégorie : Toutes</option>
-        <option value="garde">Garde / Famille — Bleu</option>
-        <option value="ecole">École / Crèche — Orange</option>
-        <option value="sortie">Sortie / Week-end — Vert</option>
-        <option value="sante">Docteur / Santé — Rouge</option>
-        <option value="activite">Activité / Sport / Loisir — Violet</option>
-      </select>
-
-      <select id="rythme-sel" aria-label="Rythme">
-        <option value="all">Rythme : Tous</option>
-        <option value="even">Semaine paire</option>
-        <option value="odd">Semaine impaire</option>
-        <option value="autre">Autre</option>
-      </select>
-
-      <select id="an-sel" aria-label="Année">
-        <option value="all">Année : Toutes</option>
-        <option value="2026">2026</option>
-        <option value="2027">2027</option>
-        <option value="2028">2028</option>
-      </select>
+      <input
+        type="search"
+        id="q-in"
+        class="search-one"
+        placeholder="Rechercher : garde, école, docteur, paire, impaire, autre, S50, 2027..."
+      />
 
       <button type="button" class="btn-sec" id="btn-reset">Reset</button>
     </div>
@@ -368,13 +347,13 @@
             </select>
             <button type="submit" class="btn-main">Ajouter</button>
           </form>
-          <p class="help">Astuce : cliquez sur un jour du calendrier pour ouvrir directement la vue <strong>Jour</strong> et voir les boutons <strong>+ Google Agenda</strong> et <strong>Mail modif</strong>.</p>
+          <p class="help">Cliquez sur un jour pour ouvrir la vue <strong>Jour</strong> et utiliser <strong>+ Google Agenda</strong> ou <strong>Mail modif</strong>.</p>
         </div>
       </div>
 
-      <!-- Vacances scolaires : recherche puis pose directe dans le calendrier -->
+      <!-- Vacances scolaires : recherche puis pose complète jusqu'à la reprise -->
       <aside class="card">
-        <h3>Vacances scolaires (dans le calendrier)</h3>
+        <h3>Vacances scolaires (période complète)</h3>
         <div class="row">
           <input type="text" id="dept-in" placeholder="Dép. (ex. 40, 75)" maxlength="3" style="width:95px;" />
           <button type="button" class="btn-main" id="btn-dept">Zone</button>
@@ -397,40 +376,40 @@
     (() => {
       const VAC = {
         A: [
-          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", txt: "17 oct. – 2 nov. 2026 (S42–S44)" },
-          { yr: "2026–2027", name: "Noël", start: "2026-12-19", txt: "19 déc. 2026 – 4 janv. 2027 (S51–S01)" },
-          { yr: "2026–2027", name: "Hiver", start: "2027-02-13", txt: "13 fév. – 1er mars 2027 (S06–S09)" },
-          { yr: "2026–2027", name: "Printemps", start: "2027-04-10", txt: "10 avr. – 26 avr. 2027 (S14–S17)" },
-          { yr: "2026–2027", name: "Été", start: "2027-07-03", txt: "Dès le 3 juil. 2027 (S26+)" },
-          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", txt: "23 oct. – 8 nov. 2027 (S42–S45)" },
-          { yr: "2027–2028", name: "Noël", start: "2027-12-18", txt: "18 déc. 2027 – 3 janv. 2028 (S50–S01)" },
-          { yr: "2027–2028", name: "Hiver", start: "2028-02-19", txt: "19 fév. – 6 mars 2028 (S07–S10)" },
-          { yr: "2027–2028", name: "Printemps", start: "2028-04-22", txt: "22 avr. – 9 mai 2028 (S16–S19)" },
-          { yr: "2027–2028", name: "Été", start: "2028-07-04", txt: "Dès le 4 juil. 2028 (S27+)" }
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", end: "2026-11-02", txt: "17 oct. – 2 nov. 2026 (reprise 2 nov.)" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", end: "2027-01-04", txt: "19 déc. 2026 – 4 janv. 2027 (reprise 4 janv.)" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-13", end: "2027-03-01", txt: "13 fév. – 1er mars 2027 (reprise 1er mars)" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-10", end: "2027-04-26", txt: "10 avr. – 26 avr. 2027 (reprise 26 avr.)" },
+          { yr: "2026–2027", name: "Été", start: "2027-07-03", end: "2027-08-31", txt: "3 juil. – 31 août 2027 (fin août)" },
+          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", end: "2027-11-08", txt: "23 oct. – 8 nov. 2027 (reprise 8 nov.)" },
+          { yr: "2027–2028", name: "Noël", start: "2027-12-18", end: "2028-01-03", txt: "18 déc. 2027 – 3 janv. 2028 (reprise 3 janv.)" },
+          { yr: "2027–2028", name: "Hiver", start: "2028-02-19", end: "2028-03-06", txt: "19 fév. – 6 mars 2028 (reprise 6 mars)" },
+          { yr: "2027–2028", name: "Printemps", start: "2028-04-22", end: "2028-05-09", txt: "22 avr. – 9 mai 2028 (reprise 9 mai)" },
+          { yr: "2027–2028", name: "Été", start: "2028-07-04", end: "2028-08-31", txt: "4 juil. – 31 août 2028 (fin août)" }
         ],
         B: [
-          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", txt: "17 oct. – 2 nov. 2026 (S42–S44)" },
-          { yr: "2026–2027", name: "Noël", start: "2026-12-19", txt: "19 déc. 2026 – 4 janv. 2027 (S51–S01)" },
-          { yr: "2026–2027", name: "Hiver", start: "2027-02-20", txt: "20 fév. – 8 mars 2027 (S07–S10)" },
-          { yr: "2026–2027", name: "Printemps", start: "2027-04-17", txt: "17 avr. – 3 mai 2027 (S15–S18)" },
-          { yr: "2026–2027", name: "Été", start: "2027-07-03", txt: "Dès le 3 juil. 2027 (S26+)" },
-          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", txt: "23 oct. – 8 nov. 2027 (S42–S45)" },
-          { yr: "2027–2028", name: "Noël", start: "2027-12-18", txt: "18 déc. 2027 – 3 janv. 2028 (S50–S01)" },
-          { yr: "2027–2028", name: "Hiver", start: "2028-02-05", txt: "5 fév. – 21 fév. 2028 (S05–S08)" },
-          { yr: "2027–2028", name: "Printemps", start: "2028-04-08", txt: "8 avr. – 24 avr. 2028 (S14–S17)" },
-          { yr: "2027–2028", name: "Été", start: "2028-07-04", txt: "Dès le 4 juil. 2028 (S27+)" }
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", end: "2026-11-02", txt: "17 oct. – 2 nov. 2026 (reprise 2 nov.)" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", end: "2027-01-04", txt: "19 déc. 2026 – 4 janv. 2027 (reprise 4 janv.)" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-20", end: "2027-03-08", txt: "20 fév. – 8 mars 2027 (reprise 8 mars)" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-17", end: "2027-05-03", txt: "17 avr. – 3 mai 2027 (reprise 3 mai)" },
+          { yr: "2026–2027", name: "Été", start: "2027-07-03", end: "2027-08-31", txt: "3 juil. – 31 août 2027 (fin août)" },
+          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", end: "2027-11-08", txt: "23 oct. – 8 nov. 2027 (reprise 8 nov.)" },
+          { yr: "2027–2028", name: "Noël", start: "2027-12-18", end: "2028-01-03", txt: "18 déc. 2027 – 3 janv. 2028 (reprise 3 janv.)" },
+          { yr: "2027–2028", name: "Hiver", start: "2028-02-05", end: "2028-02-21", txt: "5 fév. – 21 fév. 2028 (reprise 21 fév.)" },
+          { yr: "2027–2028", name: "Printemps", start: "2028-04-08", end: "2028-04-24", txt: "8 avr. – 24 avr. 2028 (reprise 24 avr.)" },
+          { yr: "2027–2028", name: "Été", start: "2028-07-04", end: "2028-08-31", txt: "4 juil. – 31 août 2028 (fin août)" }
         ],
         C: [
-          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", txt: "17 oct. – 2 nov. 2026 (S42–S44)" },
-          { yr: "2026–2027", name: "Noël", start: "2026-12-19", txt: "19 déc. 2026 – 4 janv. 2027 (S51–S01)" },
-          { yr: "2026–2027", name: "Hiver", start: "2027-02-06", txt: "6 fév. – 22 fév. 2027 (S05–S08)" },
-          { yr: "2026–2027", name: "Printemps", start: "2027-04-03", txt: "3 avr. – 19 avr. 2027 (S13–S16)" },
-          { yr: "2026–2027", name: "Été", start: "2027-07-03", txt: "Dès le 3 juil. 2027 (S26+)" },
-          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", txt: "23 oct. – 8 nov. 2027 (S42–S45)" },
-          { yr: "2027–2028", name: "Noël", start: "2027-12-18", txt: "18 déc. 2027 – 3 janv. 2028 (S50–S01)" },
-          { yr: "2027–2028", name: "Hiver", start: "2028-02-12", txt: "12 fév. – 28 fév. 2028 (S06–S09)" },
-          { yr: "2027–2028", name: "Printemps", start: "2028-04-15", txt: "15 avr. – 2 mai 2028 (S15–S18)" },
-          { yr: "2027–2028", name: "Été", start: "2028-07-04", txt: "Dès le 4 juil. 2028 (S27+)" }
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", end: "2026-11-02", txt: "17 oct. – 2 nov. 2026 (reprise 2 nov.)" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", end: "2027-01-04", txt: "19 déc. 2026 – 4 janv. 2027 (reprise 4 janv.)" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-06", end: "2027-02-22", txt: "6 fév. – 22 fév. 2027 (reprise 22 fév.)" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-03", end: "2027-04-19", txt: "3 avr. – 19 avr. 2027 (reprise 19 avr.)" },
+          { yr: "2026–2027", name: "Été", start: "2027-07-03", end: "2027-08-31", txt: "3 juil. – 31 août 2027 (fin août)" },
+          { yr: "2027–2028", name: "Toussaint", start: "2027-10-23", end: "2027-11-08", txt: "23 oct. – 8 nov. 2027 (reprise 8 nov.)" },
+          { yr: "2027–2028", name: "Noël", start: "2027-12-18", end: "2028-01-03", txt: "18 déc. 2027 – 3 janv. 2028 (reprise 3 janv.)" },
+          { yr: "2027–2028", name: "Hiver", start: "2028-02-12", end: "2028-02-28", txt: "12 fév. – 28 fév. 2028 (reprise 28 fév.)" },
+          { yr: "2027–2028", name: "Printemps", start: "2028-04-15", end: "2028-05-02", txt: "15 avr. – 2 mai 2028 (reprise 2 mai)" },
+          { yr: "2027–2028", name: "Été", start: "2028-07-04", end: "2028-08-31", txt: "4 juil. – 31 août 2028 (fin août)" }
         ]
       };
 
@@ -453,11 +432,16 @@
         "94":"C","95":"C"
       };
 
+      const CAT_LABEL = {
+        garde: "garde famille bleu",
+        ecole: "ecole creche orange",
+        sortie: "sortie week-end vacances vert",
+        sante: "docteur sante rouge",
+        activite: "activite sport loisir violet"
+      };
+
       const foyerIn = document.getElementById("foyer-in");
       const qIn = document.getElementById("q-in");
-      const catSel = document.getElementById("cat-sel");
-      const rythmeSel = document.getElementById("rythme-sel");
-      const anSel = document.getElementById("an-sel");
       const daysHead = document.getElementById("days-head");
       const calGrid = document.getElementById("cal-grid");
       const yearGrid = document.getElementById("year-grid");
@@ -489,8 +473,9 @@
         const w = isoWeek(parseLocal(dateStr));
         const w2 = String(w).padStart(2, "0");
         const even = w % 2 === 0;
-        if (rythme === "autre") return { w, w2, even, tag: `S${w2} • Autre`, key: "autre" };
-        return { w, w2, even, tag: `S${w2} • ${even ? "paire" : "impaire"}`, key: even ? "even" : "odd" };
+        if (rythme === "autre") return { w, w2, even, tag: `S${w2} • Autre`, searchWords: `autre s${w} s${w2} ${w}` };
+        const pWord = even ? "paire" : "impaire";
+        return { w, w2, even, tag: `S${w2} • ${pWord}`, searchWords: `${pWord} s${w} s${w2} ${w}` };
       }
 
       const nowInfo = weekInfo(toStr(new Date()), "auto");
@@ -530,13 +515,11 @@
       }
 
       function matchEv(ev) {
-        const wi = weekInfo(ev.date, ev.rythme);
         const q = qIn.value.trim().toLowerCase();
-        const okCat = catSel.value === "all" || ev.type === catSel.value;
-        const okAn = anSel.value === "all" || ev.date.startsWith(anSel.value);
-        const okRy = rythmeSel.value === "all" || wi.key === rythmeSel.value;
-        const okQ = !q || `${ev.title} ${ev.place || ""} ${ev.date} ${wi.tag} ${wi.w}`.toLowerCase().includes(q);
-        return okCat && okAn && okRy && okQ;
+        if (!q) return true;
+        const wi = weekInfo(ev.date, ev.rythme);
+        const cat = CAT_LABEL[ev.type] || "";
+        return `${ev.title} ${ev.place || ""} ${ev.date} ${cat} ${wi.tag} ${wi.searchWords}`.toLowerCase().includes(q);
       }
 
       function setView(nextView) {
@@ -649,7 +632,7 @@
             navTitle.textContent = `${cursor.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} • ${wi.tag}`;
             listData = filtered.filter((ev) => ev.date === dStr);
           } else {
-            navTitle.textContent = `Liste complète (${filtered.length})`;
+            navTitle.textContent = `Liste (${filtered.length})`;
           }
 
           detailList.innerHTML = "";
@@ -736,17 +719,40 @@
 
       document.getElementById("btn-reset").addEventListener("click", () => {
         qIn.value = "";
-        catSel.value = "all";
-        rythmeSel.value = "all";
-        anSel.value = "all";
         cursor = new Date();
         render();
       });
 
-      [qIn, catSel, rythmeSel, anSel].forEach((el) => {
-        el.addEventListener("input", render);
-        el.addEventListener("change", render);
-      });
+      qIn.addEventListener("input", render);
+
+      function addFullVacation(it) {
+        const list = loadEvents();
+        const dCur = parseLocal(it.start);
+        const dEnd = parseLocal(it.end);
+        const isResumeDay = (dt) => toStr(dt) === it.end;
+        let guard = 0;
+        while (dCur <= dEnd && guard < 90) {
+          const dayStr = toStr(dCur);
+          const resume = isResumeDay(dCur);
+          list.push({
+            id: `${Date.now()}_${guard++}_${Math.random()}`,
+            date: dayStr,
+            start: resume ? "08:30" : "00:00",
+            end: resume ? "09:30" : "23:59",
+            title: resume
+              ? `Reprise après vacances ${it.name} (${it.yr})`
+              : `Vacances ${it.name} — jusqu'au ${it.end} (${it.yr})`,
+            place: `Zone ${zone}`,
+            type: "sortie",
+            rythme: "autre",
+            createdAt: Date.now()
+          });
+          dCur.setDate(dCur.getDate() + 1);
+        }
+        saveEvents(list);
+        cursor = parseLocal(it.start);
+        setView("month");
+      }
 
       function renderVac() {
         document.querySelectorAll(".zbtn").forEach((b) => b.classList.toggle("active", b.dataset.z === zone));
@@ -765,23 +771,7 @@
           const div = document.createElement("div");
           div.className = "vac-hit";
           div.innerHTML = `<span><strong>${it.yr} • ${it.name}</strong><br>${it.txt}</span><button type="button" class="btn-main">Mettre</button>`;
-          div.querySelector("button").addEventListener("click", () => {
-            const list = loadEvents();
-            list.push({
-              id: String(Date.now() + Math.random()),
-              date: it.start,
-              start: "12:00",
-              end: "18:00",
-              title: `Vacances ${it.name} (${it.txt})`,
-              place: `Zone ${zone}`,
-              type: "sortie",
-              rythme: "autre",
-              createdAt: Date.now()
-            });
-            saveEvents(list);
-            cursor = parseLocal(it.start);
-            setView("month");
-          });
+          div.querySelector("button").addEventListener("click", () => addFullVacation(it));
           out.appendChild(div);
         });
       }
