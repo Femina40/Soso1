@@ -109,13 +109,13 @@
     .nav-title { font-weight: 700; color: #0c4a6e; font-size: 0.96rem; }
     .nav-group { display: flex; gap: 5px; }
 
-    /* Pastilles discrètes : Couleur avant la catégorie */
+    /* Pastilles douces : couleur avant la catégorie */
     .legend { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .dot-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.73rem;
       font-weight: 600;
@@ -125,19 +125,19 @@
       cursor: pointer;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-garde { background: #2563eb; }
-    .dot-ecole { background: #ea580c; }
-    .dot-sortie { background: #16a34a; }
-    .dot-sante { background: #dc2626; }
-    .dot-activite { background: #9333ea; }
+    .dot-garde { background: #3b82f6; }
+    .dot-ecole { background: #f97316; }
+    .dot-sortie { background: #22c55e; }
+    .dot-sante { background: #ef4444; }
+    .dot-activite { background: #a855f7; }
 
-    .garde { background: #eff6ff; color: #1e3a8a; border-left: 4px solid #2563eb; }
-    .ecole { background: #fff7ed; color: #9a3412; border-left: 4px solid #ea580c; }
-    .sortie { background: #f0fdf4; color: #14532d; border-left: 4px solid #16a34a; }
-    .sante { background: #fef2f2; color: #7f1d1d; border-left: 4px solid #dc2626; }
-    .activite { background: #faf5ff; color: #581c87; border-left: 4px solid #9333ea; }
+    .garde { background: #eff6ff; color: #1e3a8a; border-left: 3px solid #60a5fa; }
+    .ecole { background: #fff7ed; color: #9a3412; border-left: 3px solid #fb923c; }
+    .sortie { background: #f0fdf4; color: #14532d; border-left: 3px solid #4ade80; }
+    .sante { background: #fef2f2; color: #7f1d1d; border-left: 3px solid #f87171; }
+    .activite { background: #faf5ff; color: #581c87; border-left: 3px solid #c084fc; }
 
-    .layout { display: grid; grid-template-columns: 1.75fr 0.9fr; gap: 14px; align-items: start; }
+    .layout { display: grid; grid-template-columns: 1.75fr 0.92fr; gap: 14px; align-items: start; }
     @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
     .days-row {
@@ -167,12 +167,12 @@
       font-size: 0.75rem;
       cursor: pointer;
     }
-    .cell:hover { border-color: #38bdf8; }
+    .cell:hover { border-color: #7dd3fc; }
     .cell-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-weight: 700; }
-    .wk-num { font-size: 0.66rem; color: #0284c7; background: #e0f2fe; padding: 1px 4px; border-radius: 4px; }
+    .wk-num { font-size: 0.66rem; color: #0369a1; background: #e0f2fe; padding: 1px 5px; border-radius: 999px; }
     .mini {
-      padding: 2px 5px;
-      border-radius: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
       margin-bottom: 2px;
       font-size: 0.7rem;
       font-weight: 600;
@@ -206,25 +206,27 @@
       align-items: center;
       gap: 8px;
       padding: 8px 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.85rem;
     }
     .pill-wk {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
+      color: #334155;
       margin-left: 4px;
     }
     .pill-new {
       background: #fef9c3;
       color: #854d0e;
-      padding: 1px 6px;
+      border: 1px solid #fde047;
+      padding: 1px 7px;
       border-radius: 999px;
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 600;
       margin-left: 4px;
     }
     .acts { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -232,28 +234,28 @@
       text-decoration: none;
       background: #ffffff;
       color: #0369a1;
-      border: 1px solid #7dd3fc;
+      border: 1px solid #bae6fd;
       padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
     }
     .a-mail {
       text-decoration: none;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fde047;
       padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
     }
     .a-del {
-      background: transparent;
-      border: 1px solid currentColor;
-      color: inherit;
-      padding: 4px 7px;
-      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      padding: 4px 8px;
+      border-radius: 999px;
       font-size: 0.74rem;
       cursor: pointer;
     }
@@ -266,7 +268,25 @@
       margin-bottom: 10px;
     }
     .card h2 { margin: 0 0 7px; font-size: 0.92rem; color: #0c4a6e; }
-    .row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .field-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+    .field-lbl select {
+      border: none;
+      padding: 3px 4px;
+      background: transparent;
+      font-size: 0.82rem;
+    }
 
     details.vac-dropdown {
       background: #f8fafc;
@@ -287,25 +307,51 @@
     details.vac-dropdown > summary::-webkit-details-marker { display: none; }
     .vac-body { margin-top: 10px; }
 
+    /* Boutons ABC avec couleurs douces distinctes */
     .abc-mini {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      gap: 6px;
       margin: 8px 0;
     }
     .abc-btn {
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid #cbd5e1;
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
+      border-radius: 999px;
+      padding: 5px 8px;
+      border: 1px solid transparent;
+      user-select: none;
     }
-    .abc-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #0284c7;
+    .abc-a { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .abc-b { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .abc-c { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .abc-a.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+    .abc-b.active { background: #d97706; color: #ffffff; border-color: #d97706; }
+    .abc-c.active { background: #7e22ce; color: #ffffff; border-color: #7e22ce; }
+
+    /* Petites cases propres pour les départements de la zone ouverte */
+    .dept-cases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
     }
+    .dept-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .dept-box.z-a { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+    .dept-box.z-b { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .dept-box.z-c { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+
     .vac-hit {
       display: flex;
       justify-content: space-between;
@@ -363,7 +409,7 @@
       <span class="nav-title" id="nav-title">Décembre 2026</span>
     </div>
 
-    <!-- Pastilles discrètes : Couleur d'abord, catégorie après -->
+    <!-- Pastilles douces : couleur d'abord, catégorie après -->
     <div class="legend">
       <button type="button" class="dot-pill" data-q="bleu"><span class="dot dot-garde"></span>Bleu — Garde / Famille</button>
       <button type="button" class="dot-pill" data-q="orange"><span class="dot dot-ecole"></span>Orange — École / Crèche</button>
@@ -387,8 +433,8 @@
             <input type="date" id="f-date" min="2026-01-01" max="2028-12-31" required />
             <input type="time" id="f-start" value="09:00" required />
             <input type="time" id="f-end" value="11:00" required />
-            <input type="text" id="f-title" placeholder="Titre du créneau" required style="flex:1 1 140px;" />
-            <input type="text" id="f-place" placeholder="Lieu" style="width:105px;" />
+            <input type="text" id="f-title" placeholder="Titre du créneau" required style="flex:1 1 135px;" />
+            <input type="text" id="f-place" placeholder="Lieu" style="width:100px;" />
             <select id="f-type">
               <option value="garde">Bleu — Garde / Famille</option>
               <option value="ecole">Orange — École / Crèche</option>
@@ -396,19 +442,23 @@
               <option value="sante">Rouge — Docteur / Santé</option>
               <option value="activite">Violet — Activité / Sport / Loisir</option>
             </select>
-            <select id="f-rythme" aria-label="Semaine ou rythme">
-              <option value="pair">Semaine paire</option>
-              <option value="impair">Semaine impaire</option>
-              <option value="autre">Semaine — Autre</option>
-            </select>
-            <input type="text" id="f-autre" placeholder="Préciser si Autre..." style="width:130px;display:none;" />
+            <label class="field-lbl" for="f-rythme">
+              <span>Semaine</span>
+              <select id="f-rythme">
+                <option value="pair">Paire</option>
+                <option value="impair">Impaire</option>
+                <option value="autre">Autre</option>
+                <option value="wk">W-k</option>
+              </select>
+            </label>
+            <input type="text" id="f-autre" placeholder="Préciser..." style="width:125px;display:none;" />
             <button type="submit" class="btn-main">Ajouter</button>
           </form>
           <p class="help">Cliquez sur un jour pour ouvrir la vue <strong>Jour</strong> et utiliser <strong>+ Google Agenda</strong> ou <strong>Mail modif</strong>.</p>
         </div>
       </div>
 
-      <!-- Bloc déroulant vacances scolaires : aperçu A/B/C discret une fois la zone trouvée -->
+      <!-- Bloc déroulant vacances scolaires -->
       <aside>
         <details class="vac-dropdown" id="vac-details">
           <summary>
@@ -423,11 +473,11 @@
             <div id="dept-msg" class="help">Entrez un numéro de département pour voir sa zone.</div>
 
             <div class="abc-mini">
-              <button type="button" class="abc-btn" data-z="A">Zone A</button>
-              <button type="button" class="abc-btn" data-z="B">Zone B</button>
-              <button type="button" class="abc-btn" data-z="C">Zone C</button>
+              <button type="button" class="abc-btn abc-a" data-z="A">Zone A</button>
+              <button type="button" class="abc-btn abc-b" data-z="B">Zone B</button>
+              <button type="button" class="abc-btn abc-c" data-z="C">Zone C</button>
             </div>
-            <div id="zone-d" class="help"></div>
+            <div id="zone-d"></div>
             <div id="vac-results"></div>
           </div>
         </details>
@@ -477,23 +527,13 @@
       };
 
       const ZONE_D = {
-        A: "01, 03, 07, 15, 16, 17, 19, 21, 23, 24, 25, 26, 33, 38, 39, 40, 42, 43, 63, 64, 69, 70, 71, 73, 74, 79, 86, 87, 89, 90",
-        B: "02, 04, 05, 06, 08, 10, 13, 14, 18, 22, 27, 28, 29, 35, 36, 37, 41, 44, 45, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 67, 68, 72, 76, 80, 83, 84, 85, 88",
-        C: "09, 11, 12, 30, 31, 32, 34, 46, 48, 65, 66, 75, 77, 78, 81, 82, 91, 92, 93, 94, 95"
+        A: ["01","03","07","15","16","17","19","21","23","24","25","26","33","38","39","40","42","43","63","64","69","70","71","73","74","79","86","87","89","90"],
+        B: ["02","04","05","06","08","10","13","14","18","22","27","28","29","35","36","37","41","44","45","49","50","51","52","53","54","55","56","57","59","60","61","62","67","68","72","76","80","83","84","85","88"],
+        C: ["09","11","12","30","31","32","34","46","48","65","66","75","77","78","81","82","91","92","93","94","95"]
       };
 
-      const DEPT_MAP = {
-        "01":"A","02":"B","03":"A","04":"B","05":"B","06":"B","07":"A","08":"B","09":"C","10":"B",
-        "11":"C","12":"C","13":"B","14":"B","15":"A","16":"A","17":"A","18":"B","19":"A","21":"A",
-        "22":"B","23":"A","24":"A","25":"A","26":"A","27":"B","28":"B","29":"B","30":"C","31":"C",
-        "32":"C","33":"A","34":"C","35":"B","36":"B","37":"B","38":"A","39":"A","40":"A","41":"B",
-        "42":"A","43":"A","44":"B","45":"B","46":"C","48":"C","49":"B","50":"B","51":"B","52":"B",
-        "53":"B","54":"B","55":"B","56":"B","57":"B","59":"B","60":"B","61":"B","62":"B","63":"A",
-        "64":"A","65":"C","66":"C","67":"B","68":"B","69":"A","70":"A","71":"A","72":"B","73":"A",
-        "74":"A","75":"C","76":"B","77":"C","78":"C","79":"A","80":"B","81":"C","82":"C","83":"B",
-        "84":"B","85":"B","86":"A","87":"A","88":"B","89":"A","90":"A","91":"C","92":"C","93":"C",
-        "94":"C","95":"C"
-      };
+      const DEPT_MAP = {};
+      Object.entries(ZONE_D).forEach(([z, list]) => list.forEach((d) => { DEPT_MAP[d] = z; }));
 
       const CAT_LABEL = {
         garde: "bleu garde famille",
@@ -541,14 +581,17 @@
         const w = isoWeek(parseLocal(dateStr));
         const w2 = String(w).padStart(2, "0");
         const even = w % 2 === 0;
+        if (rythme === "wk") {
+          return { w, w2, even, tag: `Semaine ${w2} • W-k`, searchWords: `semaine wk weekend week-end s${w} s${w2} ${w}` };
+        }
         if (rythme === "autre") {
           const labelAutre = autreTxt ? `Autre : ${autreTxt}` : "Autre";
           return { w, w2, even, tag: `Semaine ${w2} • ${labelAutre}`, searchWords: `semaine autre ${norm(autreTxt)} s${w} s${w2} ${w}` };
         }
         if (rythme === "impair") {
-          return { w, w2, even, tag: `Semaine ${w2} • Semaine impaire`, searchWords: `semaine impaire s${w} s${w2} ${w}` };
+          return { w, w2, even, tag: `Semaine ${w2} • Impaire`, searchWords: `semaine impaire s${w} s${w2} ${w}` };
         }
-        return { w, w2, even, tag: `Semaine ${w2} • Semaine paire`, searchWords: `semaine paire s${w} s${w2} ${w}` };
+        return { w, w2, even, tag: `Semaine ${w2} • Paire`, searchWords: `semaine paire s${w} s${w2} ${w}` };
       }
 
       const nowInfo = weekInfo(toStr(new Date()), "pair", "");
@@ -591,8 +634,8 @@
         const raw = norm(qIn.value.trim());
         if (!raw) return [];
         return raw.split(/\s+/).map((tok) => {
-          if (tok === "wk" || tok === "weekend" || tok === "week-end") {
-            return ["wk", "weekend", "week-end", "sortie", "vert"];
+          if (tok === "wk" || tok === "w-k" || tok === "weekend" || tok === "week-end") {
+            return ["wk", "w-k", "weekend", "week-end", "sortie", "vert"];
           }
           const m = tok.match(/^s0*(\d+)$/);
           return m ? [tok, m[1], String(m[1]).padStart(2, "0")] : [tok];
@@ -878,12 +921,14 @@
         const out = document.getElementById("vac-results");
 
         if (!zone) {
-          zoneD.textContent = "";
+          zoneD.innerHTML = "";
           out.innerHTML = "";
           return;
         }
 
-        zoneD.textContent = `Zone ${zone} • Départements : ${ZONE_D[zone] || ""}`;
+        const zLower = zone.toLowerCase();
+        const boxes = (ZONE_D[zone] || []).map((d) => `<span class="dept-box z-${zLower}">${d}</span>`).join("");
+        zoneD.innerHTML = `<div class="help"><strong>Zone ${zone}</strong> • Départements :</div><div class="dept-cases">${boxes}</div>`;
         out.innerHTML = "";
 
         const tokenGroups = getSearchTokens();
