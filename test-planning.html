@@ -45,7 +45,7 @@
     }
     .foyer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.86rem; }
 
-    /* Barre d'outils avec vues + une seule barre de recherche */
+    /* Barre d'outils avec une seule barre de recherche */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -118,7 +118,7 @@
     .sante { background: #fee2e2; color: #7f1d1d; border-left: 4px solid #dc2626; }
     .activite { background: #f3e8ff; color: #581c87; border-left: 4px solid #9333ea; }
 
-    .layout { display: grid; grid-template-columns: 1.7fr 0.95fr; gap: 14px; align-items: start; }
+    .layout { display: grid; grid-template-columns: 1.75fr 0.9fr; gap: 14px; align-items: start; }
     @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
     .days-row {
@@ -248,6 +248,26 @@
     .card h2, .card h3 { margin: 0 0 7px; font-size: 0.92rem; color: #0c4a6e; }
     .row { display: flex; flex-wrap: wrap; gap: 6px; }
 
+    /* Bloc déroulant pour les vacances scolaires */
+    details.vac-dropdown {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    details.vac-dropdown > summary {
+      font-weight: 700;
+      color: #0c4a6e;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.vac-dropdown > summary::-webkit-details-marker { display: none; }
+    .vac-body { margin-top: 10px; }
+
     .zones { display: flex; gap: 5px; margin: 7px 0; }
     .zbtn { flex: 1; background: #e0f2fe; color: #0369a1; border: none; font-weight: 700; cursor: pointer; }
     .zbtn.active { background: #0284c7; color: #ffffff; }
@@ -280,7 +300,7 @@
       </div>
     </div>
 
-    <!-- Barre d'outils avec une seule barre de recherche -->
+    <!-- Barre d'outils avec vues + une seule barre de recherche -->
     <div class="toolbar">
       <div class="views" role="tablist">
         <button type="button" class="vbtn" data-view="day">Jour</button>
@@ -294,9 +314,9 @@
         type="search"
         id="q-in"
         class="search-one"
-        placeholder="Rechercher : garde, école, docteur, paire, impaire, autre, S50, 2027..."
+        placeholder="Rechercher : garde, creche, vacances, paire, impaire, autre, S50, 2027..."
       />
-
+      <button type="button" class="btn-main" id="btn-search">Chercher</button>
       <button type="button" class="btn-sec" id="btn-reset">Reset</button>
     </div>
 
@@ -332,8 +352,8 @@
             <input type="date" id="f-date" min="2026-01-01" max="2028-12-31" required />
             <input type="time" id="f-start" value="09:00" required />
             <input type="time" id="f-end" value="11:00" required />
-            <input type="text" id="f-title" placeholder="Titre du créneau" required style="flex:1 1 150px;" />
-            <input type="text" id="f-place" placeholder="Lieu" style="width:110px;" />
+            <input type="text" id="f-title" placeholder="Titre du créneau" required style="flex:1 1 140px;" />
+            <input type="text" id="f-place" placeholder="Lieu" style="width:105px;" />
             <select id="f-type">
               <option value="garde">Garde / Famille — Bleu</option>
               <option value="ecole">École / Crèche — Orange</option>
@@ -342,32 +362,40 @@
               <option value="activite">Activité / Sport / Loisir — Violet</option>
             </select>
             <select id="f-rythme" aria-label="Rythme du créneau">
-              <option value="auto">Auto (paire/impaire)</option>
+              <option value="pair">Semaine paire</option>
+              <option value="impair">Semaine impaire</option>
               <option value="autre">Autre</option>
             </select>
+            <input type="text" id="f-autre" placeholder="Préciser si Autre..." style="width:130px;display:none;" />
             <button type="submit" class="btn-main">Ajouter</button>
           </form>
           <p class="help">Cliquez sur un jour pour ouvrir la vue <strong>Jour</strong> et utiliser <strong>+ Google Agenda</strong> ou <strong>Mail modif</strong>.</p>
         </div>
       </div>
 
-      <!-- Vacances scolaires : recherche puis pose complète jusqu'à la reprise -->
-      <aside class="card">
-        <h3>Vacances scolaires (période complète)</h3>
-        <div class="row">
-          <input type="text" id="dept-in" placeholder="Dép. (ex. 40, 75)" maxlength="3" style="width:95px;" />
-          <button type="button" class="btn-main" id="btn-dept">Zone</button>
-          <input type="search" id="vac-q" placeholder="Rechercher : Noël, Hiver, 2027..." style="flex:1;min-width:110px;" />
-        </div>
-        <div id="dept-msg" class="help"><strong>Tapez un département pour trouver la zone.</strong></div>
+      <!-- Bloc déroulant vacances scolaires (fermé par défaut pour gagner de la place) -->
+      <aside>
+        <details class="vac-dropdown" id="vac-details">
+          <summary>
+            <span>Vacances scolaires (période complète)</span>
+            <span>▾</span>
+          </summary>
+          <div class="vac-body">
+            <div class="row">
+              <input type="text" id="dept-in" placeholder="Dép. (ex. 40, 75)" maxlength="3" style="width:95px;" />
+              <button type="button" class="btn-main" id="btn-dept">Zone</button>
+            </div>
+            <div id="dept-msg" class="help"><strong>Tapez un département pour trouver la zone.</strong></div>
 
-        <div class="zones">
-          <button type="button" class="zbtn active" data-z="A">Zone A</button>
-          <button type="button" class="zbtn" data-z="B">Zone B</button>
-          <button type="button" class="zbtn" data-z="C">Zone C</button>
-        </div>
-        <div id="zone-d" class="help"></div>
-        <div id="vac-results"></div>
+            <div class="zones">
+              <button type="button" class="zbtn active" data-z="A">Zone A</button>
+              <button type="button" class="zbtn" data-z="B">Zone B</button>
+              <button type="button" class="zbtn" data-z="C">Zone C</button>
+            </div>
+            <div id="zone-d" class="help"></div>
+            <div id="vac-results"></div>
+          </div>
+        </details>
       </aside>
     </div>
   </div>
@@ -442,6 +470,8 @@
 
       const foyerIn = document.getElementById("foyer-in");
       const qIn = document.getElementById("q-in");
+      const fRythme = document.getElementById("f-rythme");
+      const fAutre = document.getElementById("f-autre");
       const daysHead = document.getElementById("days-head");
       const calGrid = document.getElementById("cal-grid");
       const yearGrid = document.getElementById("year-grid");
@@ -455,6 +485,9 @@
       let cursor = new Date();
       let zone = "A";
 
+      function norm(str) {
+        return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
       function parseLocal(s) {
         const [y, m, d] = s.split("-").map(Number);
         return new Date(y, m - 1, d);
@@ -469,16 +502,21 @@
         const yStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
         return Math.ceil((((utc - yStart) / 86400000) + 1) / 7);
       }
-      function weekInfo(dateStr, rythme) {
+      function weekInfo(dateStr, rythme, autreTxt) {
         const w = isoWeek(parseLocal(dateStr));
         const w2 = String(w).padStart(2, "0");
         const even = w % 2 === 0;
-        if (rythme === "autre") return { w, w2, even, tag: `S${w2} • Autre`, searchWords: `autre s${w} s${w2} ${w}` };
-        const pWord = even ? "paire" : "impaire";
-        return { w, w2, even, tag: `S${w2} • ${pWord}`, searchWords: `${pWord} s${w} s${w2} ${w}` };
+        if (rythme === "autre") {
+          const labelAutre = autreTxt ? `Autre : ${autreTxt}` : "Autre";
+          return { w, w2, even, tag: `S${w2} • ${labelAutre}`, searchWords: `autre ${norm(autreTxt)} s${w} s${w2} ${w}` };
+        }
+        if (rythme === "impair") {
+          return { w, w2, even, tag: `S${w2} • impaire`, searchWords: `impaire s${w} s${w2} ${w}` };
+        }
+        return { w, w2, even, tag: `S${w2} • paire`, searchWords: `paire s${w} s${w2} ${w}` };
       }
 
-      const nowInfo = weekInfo(toStr(new Date()), "auto");
+      const nowInfo = weekInfo(toStr(new Date()), "pair", "");
       function keyStore() { return `zarma_ev_${foyer.toUpperCase()}`; }
       function loadEvents() { return JSON.parse(localStorage.getItem(keyStore()) || "[]"); }
       function saveEvents(arr) { localStorage.setItem(keyStore(), JSON.stringify(arr)); }
@@ -498,7 +536,7 @@
       }
 
       function mailLink(ev) {
-        const wi = weekInfo(ev.date, ev.rythme);
+        const wi = weekInfo(ev.date, ev.rythme, ev.autreTxt);
         const subj = `Modif planning Z.A.R.M.A (${foyer}) : ${ev.title}`;
         const body = [
           "Bonjour,",
@@ -514,18 +552,36 @@
         return `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       }
 
+      function getSearchTokens() {
+        const raw = norm(qIn.value.trim());
+        if (!raw) return [];
+        return raw.split(/\s+/).map((tok) => {
+          const m = tok.match(/^s0*(\d+)$/);
+          return m ? [tok, m[1], String(m[1]).padStart(2, "0")] : [tok];
+        });
+      }
+
       function matchEv(ev) {
-        const q = qIn.value.trim().toLowerCase();
-        if (!q) return true;
-        const wi = weekInfo(ev.date, ev.rythme);
-        const cat = CAT_LABEL[ev.type] || "";
-        return `${ev.title} ${ev.place || ""} ${ev.date} ${cat} ${wi.tag} ${wi.searchWords}`.toLowerCase().includes(q);
+        const tokenGroups = getSearchTokens();
+        if (!tokenGroups.length) return true;
+        const wi = weekInfo(ev.date, ev.rythme, ev.autreTxt);
+        const hay = norm(`${ev.title} ${ev.place || ""} ${ev.date} ${CAT_LABEL[ev.type] || ""} ${wi.tag} ${wi.searchWords}`);
+        return tokenGroups.every((variants) => variants.some((v) => hay.includes(v)));
       }
 
       function setView(nextView) {
         view = nextView;
         document.querySelectorAll(".vbtn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
         render();
+      }
+
+      function runSearch() {
+        if (qIn.value.trim() && view !== "list") {
+          view = "list";
+          document.querySelectorAll(".vbtn").forEach((b) => b.classList.toggle("active", b.dataset.view === "list"));
+        }
+        render();
+        renderVac();
       }
 
       function render() {
@@ -557,7 +613,7 @@
           }
           for (let d = 1; d <= total; d++) {
             const dStr = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-            const wi = weekInfo(dStr, "auto");
+            const wi = weekInfo(dStr, "pair", "");
             const cell = document.createElement("div");
             cell.className = "cell";
             cell.innerHTML = `<div class="cell-top"><span>${d}</span><span class="wk-num">S${wi.w2}</span></div>`;
@@ -580,7 +636,7 @@
           s.setDate(s.getDate() - ((s.getDay() + 6) % 7));
           const e = new Date(s);
           e.setDate(s.getDate() + 6);
-          const wi = weekInfo(toStr(s), "auto");
+          const wi = weekInfo(toStr(s), "pair", "");
           navTitle.textContent = `Semaine ${wi.w2} : ${s.toLocaleDateString("fr-FR")} → ${e.toLocaleDateString("fr-FR")}`;
           calGrid.innerHTML = "";
 
@@ -588,7 +644,7 @@
             const curD = new Date(s);
             curD.setDate(s.getDate() + i);
             const dStr = toStr(curD);
-            const wDay = weekInfo(dStr, "auto");
+            const wDay = weekInfo(dStr, "pair", "");
             const cell = document.createElement("div");
             cell.className = "cell";
             cell.innerHTML = `<div class="cell-top"><span>${curD.getDate()}/${curD.getMonth() + 1}</span><span class="wk-num">S${wDay.w2}</span></div>`;
@@ -628,7 +684,7 @@
           let listData = filtered;
           if (view === "day") {
             const dStr = toStr(cursor);
-            const wi = weekInfo(dStr, "auto");
+            const wi = weekInfo(dStr, "pair", "");
             navTitle.textContent = `${cursor.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} • ${wi.tag}`;
             listData = filtered.filter((ev) => ev.date === dStr);
           } else {
@@ -637,12 +693,12 @@
 
           detailList.innerHTML = "";
           if (!listData.length) {
-            detailList.innerHTML = `<li class="detail-item garde"><span>Aucun créneau affiché.</span></li>`;
+            detailList.innerHTML = `<li class="detail-item garde"><span>Aucun créneau trouvé.</span></li>`;
             return;
           }
 
           listData.forEach((ev) => {
-            const wi = weekInfo(ev.date, ev.rythme);
+            const wi = weekInfo(ev.date, ev.rythme, ev.autreTxt);
             const isNew = ev.createdAt && (Date.now() - Number(ev.createdAt)) < 86400000;
             const li = document.createElement("li");
             li.className = `detail-item ${ev.type}`;
@@ -699,6 +755,10 @@
         render();
       });
 
+      fRythme.addEventListener("change", () => {
+        fAutre.style.display = fRythme.value === "autre" ? "inline-block" : "none";
+      });
+
       document.getElementById("add-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const date = document.getElementById("f-date").value;
@@ -707,33 +767,45 @@
         const title = document.getElementById("f-title").value.trim();
         const place = document.getElementById("f-place").value.trim();
         const type = document.getElementById("f-type").value;
-        const rythme = document.getElementById("f-rythme").value;
+        const rythme = fRythme.value;
+        const autreTxt = rythme === "autre" ? fAutre.value.trim() : "";
         if (!date || !title) return;
         const list = loadEvents();
-        list.push({ id: String(Date.now()), date, start, end, title, place, type, rythme, createdAt: Date.now() });
+        list.push({ id: String(Date.now()), date, start, end, title, place, type, rythme, autreTxt, createdAt: Date.now() });
         saveEvents(list);
         e.target.reset();
+        fAutre.style.display = "none";
         cursor = parseLocal(date);
         render();
+      });
+
+      document.getElementById("btn-search").addEventListener("click", runSearch);
+      qIn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runSearch();
+        }
+      });
+      qIn.addEventListener("input", () => {
+        render();
+        renderVac();
       });
 
       document.getElementById("btn-reset").addEventListener("click", () => {
         qIn.value = "";
         cursor = new Date();
         render();
+        renderVac();
       });
-
-      qIn.addEventListener("input", render);
 
       function addFullVacation(it) {
         const list = loadEvents();
         const dCur = parseLocal(it.start);
         const dEnd = parseLocal(it.end);
-        const isResumeDay = (dt) => toStr(dt) === it.end;
         let guard = 0;
         while (dCur <= dEnd && guard < 90) {
           const dayStr = toStr(dCur);
-          const resume = isResumeDay(dCur);
+          const resume = dayStr === it.end;
           list.push({
             id: `${Date.now()}_${guard++}_${Math.random()}`,
             date: dayStr,
@@ -745,6 +817,7 @@
             place: `Zone ${zone}`,
             type: "sortie",
             rythme: "autre",
+            autreTxt: `Vacances ${it.name}`,
             createdAt: Date.now()
           });
           dCur.setDate(dCur.getDate() + 1);
@@ -757,13 +830,18 @@
       function renderVac() {
         document.querySelectorAll(".zbtn").forEach((b) => b.classList.toggle("active", b.dataset.z === zone));
         document.getElementById("zone-d").textContent = `Départements Zone ${zone} : ${ZONE_D[zone] || ""}`;
-        const q = document.getElementById("vac-q").value.trim().toLowerCase();
+        const tokenGroups = getSearchTokens();
         const out = document.getElementById("vac-results");
         out.innerHTML = "";
 
-        const items = (VAC[zone] || []).filter((it) => !q || `${it.yr} ${it.name} ${it.txt}`.toLowerCase().includes(q));
+        const items = (VAC[zone] || []).filter((it) => {
+          if (!tokenGroups.length) return true;
+          const hay = norm(`${it.yr} ${it.name} ${it.txt} vacances zone ${zone}`);
+          return tokenGroups.every((variants) => variants.some((v) => hay.includes(v)));
+        });
+
         if (!items.length) {
-          out.innerHTML = `<div class="help">Aucune période trouvée.</div>`;
+          out.innerHTML = `<div class="help">Aucune période correspondante.</div>`;
           return;
         }
 
@@ -782,8 +860,6 @@
           renderVac();
         });
       });
-
-      document.getElementById("vac-q").addEventListener("input", renderVac);
 
       document.getElementById("btn-dept").addEventListener("click", () => {
         let raw = document.getElementById("dept-in").value.trim().toUpperCase();
