@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,67 +6,202 @@
   <title>Z.A.R.M.A — Entraide & Bons Plans Enfants</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f0fdf4;
       --card: #ffffff;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
+      --green-main: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
       --text: #0f172a;
       --muted: #475569;
-      --border: #e2e8f0;
+      --border: #bbf7d0;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 980px; margin: 0 auto; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%, #f0fdf4 100%);
+      color: var(--text);
+      padding: 16px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
 
-    header { background: var(--card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
-    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--primary-dark); }
-    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    header {
+      background: linear-gradient(135deg, #15803d 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 22px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(21, 128, 61, 0.15);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header p { margin: 0; color: #dcfce7; font-size: 0.98rem; }
 
-    /* Barre de recherche et filtres */
-    .search-bar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; background: var(--card); padding: 14px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px; }
-    @media (max-width: 700px) { .search-bar { grid-template-columns: 1fr; } }
-    .search-bar input, .search-bar select, .form-box input, .form-box select, .form-box textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #fff;
+    .toggle-form-btn {
+      background: linear-gradient(90deg, #15803d, #16a34a);
+      color: #fff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 16px;
+      width: 100%;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+    }
+    .toggle-form-btn:hover { background: linear-gradient(90deg, #166534, #15803d); }
+
+    .form-box {
+      display: none;
+      background: var(--card);
+      padding: 18px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .form-box.open { display: block; }
+    .form-box h3 { margin-top: 0; color: var(--green-dark); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-box input, .form-box select, .form-box textarea, .search-bar input, .search-bar select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .form-box textarea { min-height: 80px; resize: vertical; margin-bottom: 10px; }
+    .submit-btn {
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* Boutons de domaines rapides */
+    .search-bar {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.1fr;
+      gap: 10px;
+      background: var(--card);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) { .search-bar { grid-template-columns: 1fr; } }
+
     .domains { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .domain-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
-    .domain-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .domain-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+      background: #ffffff;
+      color: var(--green-dark);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .domain-btn.active {
+      background: var(--green-main);
+      color: #ffffff;
+      border-color: var(--green-main);
+    }
 
-    /* Formulaire dépôt d'annonce */
-    .toggle-form-btn { background: var(--primary); color: #fff; border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 16px; width: 100%; font-size: 1rem; }
-    .form-box { display: none; background: var(--card); padding: 18px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px; }
-    .form-box.open { display: block; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-    .form-box textarea { min-height: 80px; resize: vertical; margin-bottom: 10px; }
-    .submit-btn { background: #0f172a; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #d1fae5;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .card-visual {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .visual-don { background: linear-gradient(135deg, #dcfce7 0%, #fef08a 100%); }
+    .visual-sortie { background: linear-gradient(135deg, #f3e8ff 0%, #fbcfe8 100%); }
+    .visual-lieu { background: linear-gradient(135deg, #d1fae5 0%, #bae6fd 100%); }
+    .visual-bonplan { background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%); }
+    .visual-entraide { background: linear-gradient(135deg, #e0f2fe 0%, #bbf7d0 100%); }
 
-    /* Grille des annonces */
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .don { background: #dcfce7; color: #166534; }
-    .sortie { background: #f3e8ff; color: #6b21a8; }
-    .bonplan { background: #fef3c7; color: #92400e; }
-    .entraide { background: #dbeafe; color: #1e40af; }
-    .lieu { background: #ffe4e6; color: #9f1239; }
+    .don { background: #dcfce7; color: #15803d; }
+    .sortie { background: #f3e8ff; color: #7e22ce; }
+    .lieu { background: #ffe4e6; color: #be123c; }
+    .bonplan { background: #fef3c7; color: #b45309; }
+    .entraide { background: #dbeafe; color: #1d4ed8; }
 
-    .dept-tag { font-size: 0.8rem; font-weight: 700; color: var(--muted); background: #f1f5f9; padding: 3px 8px; border-radius: 6px; }
-    .card h3 { margin: 4px 0; font-size: 1.05rem; }
-    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.82rem; }
-    .contact-btn { background: #f1f5f9; color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-weight: 600; }
-    .notice { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 24px; }
+    .dept-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .card h3 { margin: 2px 0; font-size: 1.06rem; color: #0f172a; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px 14px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.84rem;
+    }
+    .contact-btn {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .empty-box {
+      background: #ffffff;
+      border: 1px dashed #86efac;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    .notice {
+      font-size: 0.82rem;
+      color: var(--green-dark);
+      background: #dcfce7;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 24px;
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Z.A.R.M.A — Entraide & Bons Plans Enfants (100 % Gratuit)</h1>
-      <p>Dons entre parents, idées de sorties gratuites, lieux adaptés aux enfants et bons plans près de chez vous.</p>
+      <p>Dons entre parents, idées de sorties joyeuses, lieux adaptés aux enfants et bons plans gratuits dans toute la France.</p>
     </header>
 
     <button type="button" class="toggle-form-btn" id="btn-toggle-form">+ Proposer un don, une sortie ou un bon plan gratuit</button>
@@ -82,26 +216,20 @@
           <option value="bonplan">Bon plan / Activité gratuite</option>
           <option value="entraide">Coup de main entre parents</option>
         </select>
-        <input type="text" id="f-dept" placeholder="Département (ex. : 40, 64, 33, 75...)" maxlength="3" required />
-        <input type="text" id="f-city" placeholder="Ville ou secteur (ex. : Dax, Pau...)" required />
+        <input type="text" id="f-dept" placeholder="Département (ex. : 40, 64, 33, 75, 971...)" maxlength="3" required />
+        <input type="text" id="f-city" placeholder="Ville ou secteur (ex. : Dax, Pau, Lyon...)" required />
         <input type="text" id="f-author" placeholder="Votre prénom ou pseudo" required />
       </div>
-      <input type="text" id="f-title" placeholder="Titre court (ex. : Lot vêtements garçon 4 ans, Parc ombragé...)" style="margin-bottom:10px;" required />
+      <input type="text" id="f-title" placeholder="Titre court (ex. : Lot vêtements 4 ans, Parc jeux, Atelier créatif...)" style="margin-bottom:10px;" required />
       <textarea id="f-desc" placeholder="Détails utiles (tranche d'âge, horaires, état, infos pratiques...)" required></textarea>
       <input type="email" id="f-contact" placeholder="E-mail de contact (facultatif pour les lieux/bons plans)" style="margin-bottom:10px;" />
       <button type="submit" class="submit-btn">Publier gratuitement</button>
     </form>
 
-    <!-- Recherche + Département + Âge -->
     <div class="search-bar">
       <input type="text" id="search-input" placeholder="Rechercher : poussette, parc, vélo, spectacle, 3 ans..." />
       <select id="dept-filter">
         <option value="all">Tous les départements</option>
-        <option value="40">40 — Landes</option>
-        <option value="64">64 — Pyrénées-Atlantiques</option>
-        <option value="33">33 — Gironde</option>
-        <option value="65">65 — Hautes-Pyrénées</option>
-        <option value="75">75 — Paris</option>
       </select>
       <select id="domain-select">
         <option value="all">Tous les domaines</option>
@@ -113,7 +241,6 @@
       </select>
     </div>
 
-    <!-- Raccourcis domaines -->
     <div class="domains" id="domain-pills">
       <button type="button" class="domain-btn active" data-val="all">Tout voir</button>
       <button type="button" class="domain-btn" data-val="don">Dons gratuits</button>
@@ -129,13 +256,101 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "zarma_entraide_demo";
-    const defaultPosts = [
-      { id: "1", domain: "don", dept: "40", city: "Saint-Paul-lès-Dax", author: "Sonia", title: "Lot de livres illustrés 3-6 ans", desc: "Environ 15 albums jeunesse en très bon état à donner à une famille.", contact: "" },
-      { id: "2", domain: "lieu", dept: "40", city: "Dax", author: "Camille", title: "Parc du Sarrat & aires de jeux ombragées", desc: "Idéal pour pique-niquer avec les enfants, calme, sécurisé et gratuit.", contact: "" },
-      { id: "3", domain: "bonplan", dept: "64", city: "Pau", author: "Mehdi", title: "Heure du conte gratuite le mercredi matin", desc: "La médiathèque propose des lectures gratuites pour les tout-petits dès 2 ans.", contact: "" },
-      { id: "4", domain: "entraide", dept: "33", city: "Bordeaux", author: "Claire", title: "Échange de matériel bébé pour vacances", desc: "Prêt gratuit d'un lit parapluie et d'une chaise haute de voyage le week-end.", contact: "" }
+    const DEPARTMENTS = [
+      ["01","Ain"],["02","Aisne"],["03","Allier"],["04","Alpes-de-Haute-Provence"],["05","Hautes-Alpes"],
+      ["06","Alpes-Maritimes"],["07","Ardèche"],["08","Ardennes"],["09","Ariège"],["10","Aube"],
+      ["11","Aude"],["12","Aveyron"],["13","Bouches-du-Rhône"],["14","Calvados"],["15","Cantal"],
+      ["16","Charente"],["17","Charente-Maritime"],["18","Cher"],["19","Corrèze"],["2A","Corse-du-Sud"],
+      ["2B","Haute-Corse"],["21","Côte-d'Or"],["22","Côtes-d'Armor"],["23","Creuse"],["24","Dordogne"],
+      ["25","Doubs"],["26","Drôme"],["27","Eure"],["28","Eure-et-Loir"],["29","Finistère"],
+      ["30","Gard"],["31","Haute-Garonne"],["32","Gers"],["33","Gironde"],["34","Hérault"],
+      ["35","Ille-et-Vilaine"],["36","Indre"],["37","Indre-et-Loire"],["38","Isère"],["39","Jura"],
+      ["40","Landes"],["41","Loir-et-Cher"],["42","Loire"],["43","Haute-Loire"],["44","Loire-Atlantique"],
+      ["45","Loiret"],["46","Lot"],["47","Lot-et-Garonne"],["48","Lozère"],["49","Maine-et-Loire"],
+      ["50","Manche"],["51","Marne"],["52","Haute-Marne"],["53","Mayenne"],["54","Meurthe-et-Moselle"],
+      ["55","Meuse"],["56","Morbihan"],["57","Moselle"],["58","Nièvre"],["59","Nord"],
+      ["60","Oise"],["61","Orne"],["62","Pas-de-Calais"],["63","Puy-de-Dôme"],["64","Pyrénées-Atlantiques"],
+      ["65","Hautes-Pyrénées"],["66","Pyrénées-Orientales"],["67","Bas-Rhin"],["68","Haut-Rhin"],["69","Rhône"],
+      ["70","Haute-Saône"],["71","Saône-et-Loire"],["72","Sarthe"],["73","Savoie"],["74","Haute-Savoie"],
+      ["75","Paris"],["76","Seine-Maritime"],["77","Seine-et-Marne"],["78","Yvelines"],["79","Deux-Sèvres"],
+      ["80","Somme"],["81","Tarn"],["82","Tarn-et-Garonne"],["83","Var"],["84","Vaucluse"],
+      ["85","Vendée"],["86","Vienne"],["87","Haute-Vienne"],["88","Vosges"],["89","Yonne"],
+      ["90","Territoire de Belfort"],["91","Essonne"],["92","Hauts-de-Seine"],["93","Seine-Saint-Denis"],["94","Val-de-Marne"],
+      ["95","Val-d'Oise"],["971","Guadeloupe"],["972","Martinique"],["973","Guyane"],["974","La Réunion"],["976","Mayotte"]
     ];
+
+    const STORAGE_KEY = "zarma_entraide_demo_v2";
+    const defaultPosts = [
+      { id: "1", domain: "don", dept: "40", city: "Saint-Paul-lès-Dax", author: "Sonia", title: "Lot de livres illustrés & jeux 3-6 ans", desc: "Albums colorés et petits puzzles complets à donner gratuitement pour une famille.", contact: "" },
+      { id: "2", domain: "lieu", dept: "40", city: "Dax", author: "Camille", title: "Parc ombragé & balançoires enfants", desc: "Bel espace vert avec bancs, coins d'ombre et parcours tranquille pour courir et goûter.", contact: "" },
+      { id: "3", domain: "sortie", dept: "64", city: "Pau", author: "Mehdi", title: "Balade en forêt & chasse aux feuilles", desc: "Petite marche facile accessible poussette, idéale pour occuper les enfants dehors.", contact: "" },
+      { id: "4", domain: "bonplan", dept: "33", city: "Bordeaux", author: "Claire", title: "Atelier lecture & bricolage gratuit", desc: "Animation gratuite ouverte aux enfants accompagnés, places limitées sur inscription locale.", contact: "" },
+      { id: "5", domain: "entraide", dept: "65", city: "Tarbes", author: "Nadia", title: "Prêt lit parapluie & porte-bébé", desc: "Disponible gratuitement pour dépanner un week-end ou un déplacement en famille.", contact: "" }
+    ];
+
+    const labels = {
+      don: "Don gratuit",
+      sortie: "Sortie joyeuse",
+      lieu: "Lieu & Parc",
+      bonplan: "Bon plan",
+      entraide: "Entraide"
+    };
+
+    const illustrations = {
+      don: `
+        <div class="card-visual visual-don">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <rect x="20" y="42" width="56" height="38" rx="8" fill="#16a34a"/>
+            <rect x="16" y="32" width="64" height="14" rx="6" fill="#22c55e"/>
+            <rect x="44" y="32" width="8" height="48" fill="#facc15"/>
+            <circle cx="34" cy="22" r="8" stroke="#ea580c" stroke-width="4"/>
+            <circle cx="62" cy="22" r="8" stroke="#ea580c" stroke-width="4"/>
+          </svg>
+        </div>`,
+      sortie: `
+        <div class="card-visual visual-sortie">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="72" cy="24" r="11" fill="#facc15"/>
+            <path d="M12 72C26 52 44 52 58 72H12Z" fill="#22c55e"/>
+            <path d="M44 72C56 56 72 56 84 72H44Z" fill="#15803d"/>
+            <path d="M22 36L26 44L34 48L26 52L22 60L18 52L10 48L18 44L22 36Z" fill="#ec4899"/>
+          </svg>
+        </div>`,
+      lieu: `
+        <div class="card-visual visual-lieu">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <rect x="44" y="48" width="8" height="30" rx="3" fill="#92400e"/>
+            <circle cx="48" cy="36" r="20" fill="#16a34a"/>
+            <circle cx="34" cy="42" r="14" fill="#22c55e"/>
+            <circle cx="62" cy="42" r="14" fill="#22c55e"/>
+            <path d="M14 78H82" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>`,
+      bonplan: `
+        <div class="card-visual visual-bonplan">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <polygon points="48,14 57,34 79,37 63,52 67,74 48,63 29,74 33,52 17,37 39,34" fill="#f59e0b"/>
+            <circle cx="48" cy="46" r="7" fill="#fef08a"/>
+          </svg>
+        </div>`,
+      entraide: `
+        <div class="card-visual visual-entraide">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="34" cy="34" r="12" fill="#0284c7"/>
+            <circle cx="62" cy="34" r="12" fill="#16a34a"/>
+            <path d="M16 74C16 60 26 52 38 52C44 52 49 54 52 58" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+            <path d="M44 74C46 61 55 54 66 54C74 54 80 60 80 74" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>`
+    };
+
+    const deptFilter = document.getElementById("dept-filter");
+    DEPARTMENTS.forEach(([code, name]) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = `${code} — ${name}`;
+      deptFilter.appendChild(opt);
+    });
 
     function getPosts() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -146,68 +361,54 @@
       return saved;
     }
 
-    const labels = {
-      don: "Don gratuit",
-      sortie: "Sortie",
-      lieu: "Lieu enfant",
-      bonplan: "Bon plan",
-      entraide: "Entraide"
-    };
-
     const container = document.getElementById("cards-container");
     const searchInput = document.getElementById("search-input");
-    const deptFilter = document.getElementById("dept-filter");
     const domainSelect = document.getElementById("domain-select");
     const pills = document.querySelectorAll(".domain-btn");
 
-    function updateDeptOptions(posts) {
-      const existing = new Set(Array.from(deptFilter.options).map(o => o.value));
-      posts.forEach(p => {
-        if (p.dept && !existing.has(p.dept)) {
-          const opt = document.createElement("option");
-          opt.value = p.dept;
-          opt.textContent = `Département ${p.dept}`;
-          deptFilter.appendChild(opt);
-          existing.add(p.dept);
-        }
-      });
+    function getDeptLabel(code) {
+      const found = DEPARTMENTS.find(([c]) => c.toUpperCase() === String(code).toUpperCase());
+      return found ? `${found[0]} • ${found[1]}` : `Dép. ${code}`;
     }
 
     function render() {
       const posts = getPosts();
-      updateDeptOptions(posts);
       const q = searchInput.value.trim().toLowerCase();
       const dept = deptFilter.value;
       const dom = domainSelect.value;
 
       const filtered = posts.filter(p => {
-        const matchDept = dept === "all" || p.dept === dept;
+        const matchDept = dept === "all" || String(p.dept).toUpperCase() === dept.toUpperCase();
         const matchDom = dom === "all" || p.domain === dom;
-        const matchText = !q || `${p.title} ${p.desc} ${p.city} ${p.dept}`.toLowerCase().includes(q);
+        const matchText = !q || `${p.title} ${p.desc} ${p.city} ${p.dept} ${getDeptLabel(p.dept)}`.toLowerCase().includes(q);
         return matchDept && matchDom && matchText;
       });
 
       container.innerHTML = "";
       if (!filtered.length) {
-        container.innerHTML = "<p>Aucune annonce trouvée pour cette recherche. Soyez le premier à en publier une !</p>";
+        container.innerHTML = `<div class="empty-box">Aucune annonce trouvée pour cette recherche. Soyez le premier à en publier une !</div>`;
         return;
       }
 
       filtered.forEach(p => {
         const card = document.createElement("article");
         card.className = "card";
+        const visual = illustrations[p.domain] || illustrations.bonplan;
         const contactHtml = p.contact
           ? `<a class="contact-btn" href="mailto:${p.contact}?subject=${encodeURIComponent("Z.A.R.M.A : " + p.title)}">Contacter</a>`
-          : `<span style="color:#64748b;">Info partagée</span>`;
+          : `<span style="color:#15803d;font-weight:600;">Partage gratuit</span>`;
 
         card.innerHTML = `
           <div>
-            <div class="card-top">
-              <span class="badge ${p.domain}">${labels[p.domain] || p.domain}</span>
-              <span class="dept-tag">${p.dept} • ${p.city}</span>
+            ${visual}
+            <div class="card-body">
+              <div class="card-top">
+                <span class="badge ${p.domain}">${labels[p.domain] || p.domain}</span>
+                <span class="dept-tag">${getDeptLabel(p.dept)}</span>
+              </div>
+              <h3>${p.title}</h3>
+              <p><strong>${p.city}</strong> — ${p.desc}</p>
             </div>
-            <h3>${p.title}</h3>
-            <p>${p.desc}</p>
           </div>
           <div class="card-footer">
             <span>Par <strong>${p.author}</strong></span>
@@ -228,7 +429,7 @@
       posts.unshift({
         id: String(Date.now()),
         domain: document.getElementById("f-domain").value,
-        dept: document.getElementById("f-dept").value.trim(),
+        dept: document.getElementById("f-dept").value.trim().toUpperCase(),
         city: document.getElementById("f-city").value.trim(),
         author: document.getElementById("f-author").value.trim(),
         title: document.getElementById("f-title").value.trim(),
