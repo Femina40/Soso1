@@ -1,197 +1,330 @@
-<section id="palier-2" class="zarma-planning">
-  <div class="zarma-planning-header">
-    <h2>Palier 2 — Mon Planning (2026 – 2028)</h2>
-    <div class="zarma-code-box">
-      <label for="foyer-code">Code foyer :</label>
-      <input type="text" id="foyer-code" placeholder="Ex. : FAMILLE40" />
-      <button type="button" id="btn-save-code">Valider</button>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z.A.R.M.A — Planning & Vacances Scolaires</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f0fdf4;
+      color: #0f172a;
+      padding: 16px;
+    }
+    .zarma-palier {
+      max-width: 1120px;
+      margin: 0 auto 28px;
+      background: #ffffff;
+      border: 2px solid #bbf7d0;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(21, 128, 61, 0.08);
+    }
+    .zarma-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #dcfce7;
+    }
+    .zarma-header h2 { margin: 0 0 6px; color: #14532d; font-size: 1.35rem; }
+    .zarma-week-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .zarma-code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #15803d;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:hover { background: #166534; }
+    button.secondary { background: #0d9488; }
+    button.secondary:hover { background: #0f766e; }
+
+    .zarma-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .zarma-layout { grid-template-columns: 1fr; }
+    }
+
+    .zarma-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .zarma-auto-box {
+      padding: 12px;
+      background: #ecfdf5;
+      border: 1px dashed #34d399;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .zarma-auto-box h3 { margin: 0 0 8px; font-size: 0.98rem; color: #14532d; }
+    .zarma-auto-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .zarma-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .zarma-filters input { flex: 1 1 180px; }
+
+    .zarma-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .zarma-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Couleurs : Vert = Sortie/Week-end, Violet = Activité/Sport/Loisir */
+    .garde { background: #dbeafe; color: #1e3a8a; border-left: 6px solid #2563eb; }
+    .ecole { background: #ffedd5; color: #9a3412; border-left: 6px solid #ea580c; }
+    .sortie { background: #dcfce7; color: #14532d; border-left: 6px solid #16a34a; }
+    .sante { background: #fee2e2; color: #7f1d1d; border-left: 6px solid #dc2626; }
+    .activite { background: #f3e8ff; color: #581c87; border-left: 6px solid #9333ea; }
+
+    .zarma-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .zarma-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .zarma-empty {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+    .zarma-parity-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.8);
+      margin-left: 6px;
+    }
+    .zarma-del {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    /* Colonne Vacances scolaires */
+    .zarma-vacances {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .zarma-vacances h3 { margin: 0 0 6px; font-size: 1.05rem; color: #0f172a; }
+    .zarma-vacances p { margin: 0 0 10px; font-size: 0.84rem; color: #475569; }
+    .zarma-dept-search { display: flex; gap: 8px; margin-bottom: 10px; }
+    .zarma-dept-search input { flex: 1; }
+    .zarma-dept-result {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #14532d;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .zarma-zone-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .zarma-zone-btn {
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 0.85rem;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .zarma-zone-btn.active { background: #15803d; color: #ffffff; }
+    .zarma-zone-depts {
+      font-size: 0.82rem;
+      color: #14532d;
+      background: #dcfce7;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .zarma-vac-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+    .zarma-vac-list li {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .zarma-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <section id="palier-2" class="zarma-palier">
+    <div class="zarma-header">
+      <div>
+        <h2>Palier 2 — Planning, Semaines Paires / Impaires & Vacances</h2>
+        <span class="zarma-week-badge" id="today-week-badge">Calcul de la semaine en cours...</span>
+      </div>
+      <div class="zarma-code-box">
+        <label for="foyer-code">Code foyer :</label>
+        <input type="text" id="foyer-code" placeholder="Ex. : FAMILLE40" />
+        <button type="button" id="btn-save-code">Valider</button>
+      </div>
     </div>
-  </div>
 
-  <!-- Barre d'outils d'ajout -->
-  <form id="zarma-event-form" class="zarma-toolbar">
-    <input type="date" id="zarma-date" min="2026-01-01" max="2028-12-31" required />
-    <input type="time" id="zarma-time" required />
-    <input type="text" id="zarma-label" placeholder="Ex. : Garde papa, École, Parc, Docteur, Judo..." required />
-    <select id="zarma-type">
-      <option value="garde">Bleu — Garde / Famille</option>
-      <option value="ecole">Orange — École / Crèche</option>
-      <option value="sortie">Vert — Sortie / Week-end</option>
-      <option value="sante">Rouge — Docteur / Santé</option>
-      <option value="activite">Violet — Activité / Sport / Loisir</option>
-    </select>
-    <button type="submit">+ Ajouter</button>
-  </form>
+    <div class="zarma-layout">
+      <div>
+        <!-- Ajout manuel -->
+        <form id="zarma-event-form" class="zarma-toolbar">
+          <input type="date" id="zarma-date" min="2026-01-01" max="2028-12-31" required />
+          <input type="time" id="zarma-time" value="18:00" required />
+          <input type="text" id="zarma-label" placeholder="Ex. : Garde papa, École, Parc, Docteur, Judo..." required />
+          <select id="zarma-type">
+            <option value="garde">Bleu — Garde / Famille</option>
+            <option value="ecole">Orange — École / Crèche</option>
+            <option value="sortie">Vert — Sortie / Week-end</option>
+            <option value="sante">Rouge — Docteur / Santé</option>
+            <option value="activite">Violet — Activité / Sport / Loisir</option>
+          </select>
+          <button type="submit">+ Ajouter</button>
+        </form>
 
-  <!-- Filtres & légende couleurs -->
-  <div class="zarma-controls">
-    <div class="zarma-filters">
-      <select id="zarma-year-filter">
-        <option value="all">Toutes les dates (2026–2028)</option>
-        <option value="2026-2027">Année scolaire 2026–2027</option>
-        <option value="2027-2028">Année scolaire 2027–2028</option>
-      </select>
+        <!-- Remplissage automatique au clic -->
+        <div class="zarma-auto-box">
+          <h3>Remplissage automatique au clic (1 semaine sur 2 / 1 week-end sur 2)</h3>
+          <div class="zarma-auto-grid">
+            <select id="auto-mode">
+              <option value="week-alt">1 semaine sur 2 (repère garde)</option>
+              <option value="weekend-alt">1 week-end sur 2 (Sortie / Week-end)</option>
+            </select>
+            <select id="auto-parity">
+              <option value="even">Semaines paires</option>
+              <option value="odd">Semaines impaires</option>
+            </select>
+            <input type="date" id="auto-start" value="2026-12-07" min="2026-01-01" max="2028-06-30" />
+            <input type="date" id="auto-end" value="2027-07-03" min="2026-01-01" max="2028-12-31" />
+            <input type="text" id="auto-label" placeholder="Libellé (ex. : Garde parent A)" value="Garde — 1 semaine sur 2" />
+            <button type="button" class="secondary" id="btn-auto-generate">Générer automatiquement</button>
+          </div>
+        </div>
 
-      <select id="zarma-type-filter">
-        <option value="all">Toutes les couleurs</option>
-        <option value="garde">Bleu — Garde / Famille</option>
-        <option value="ecole">Orange — École / Crèche</option>
-        <option value="sortie">Vert — Sortie / Week-end</option>
-        <option value="sante">Rouge — Docteur / Santé</option>
-        <option value="activite">Violet — Activité / Sport / Loisir</option>
-      </select>
-    </div>
+        <!-- Barre de recherche et filtres -->
+        <div class="zarma-filters">
+          <input type="search" id="zarma-search-input" placeholder="Rechercher : garde, docteur, paire, impaire, judo..." />
+          <select id="zarma-parity-filter">
+            <option value="all">Paires & Impaires</option>
+            <option value="even">Semaines paires uniquement</option>
+            <option value="odd">Semaines impaires uniquement</option>
+          </select>
+          <select id="zarma-year-filter">
+            <option value="all">2026–2028</option>
+            <option value="2026-2027">Année 2026–2027</option>
+            <option value="2027-2028">Année 2027–2028</option>
+          </select>
+          <select id="zarma-type-filter">
+            <option value="all">Toutes couleurs</option>
+            <option value="garde">Bleu — Garde</option>
+            <option value="ecole">Orange — École</option>
+            <option value="sortie">Vert — Sortie / Week-end</option>
+            <option value="sante">Rouge — Docteur</option>
+            <option value="activite">Violet — Sport / Loisir</option>
+          </select>
+        </div>
 
-    <div class="zarma-legend">
-      <span class="zarma-tag garde">Garde</span>
-      <span class="zarma-tag ecole">École</span>
-      <span class="zarma-tag sortie">Sortie / Week-end</span>
-      <span class="zarma-tag sante">Docteur</span>
-      <span class="zarma-tag activite">Sport / Loisir</span>
-    </div>
-  </div>
+        <div class="zarma-legend">
+          <span class="zarma-tag garde">Bleu : Garde</span>
+          <span class="zarma-tag ecole">Orange : École</span>
+          <span class="zarma-tag sortie">Vert : Sortie / Week-end</span>
+          <span class="zarma-tag sante">Rouge : Docteur</span>
+          <span class="zarma-tag activite">Violet : Sport / Loisir</span>
+        </div>
 
-  <ul id="zarma-event-list" class="zarma-list"></ul>
-</section>
+        <ul id="zarma-event-list" class="zarma-list"></ul>
+      </div>
 
-<style>
-  .zarma-planning { max-width: 960px; margin: 24px auto; font-family: system-ui, sans-serif; }
-  .zarma-planning-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .zarma-code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .zarma-code-box input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-  .zarma-toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 14px; }
-  .zarma-toolbar input, .zarma-toolbar select, .zarma-filters select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
-  .zarma-toolbar button, .zarma-code-box button { padding: 8px 14px; border: none; border-radius: 8px; background: #15803d; color: #fff; font-weight: 600; cursor: pointer; }
-  .zarma-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .zarma-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .zarma-legend { display: flex; flex-wrap: wrap; gap: 6px; }
-  .zarma-tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-
-  /* Nouvelles couleurs validées */
-  .garde { background: #dbeafe; color: #1e3a8a; border-left: 6px solid #2563eb; }
-  .ecole { background: #ffedd5; color: #9a3412; border-left: 6px solid #ea580c; }
-  .sortie { background: #dcfce7; color: #14532d; border-left: 6px solid #16a34a; }
-  .sante { background: #fee2e2; color: #7f1d1d; border-left: 6px solid #dc2626; }
-  .activite { background: #f3e8ff; color: #581c87; border-left: 6px solid #9333ea; }
-
-  .zarma-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .zarma-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; }
-  .zarma-del { padding: 4px 10px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
-</style>
-
-<script>
-  (() => {
-    const codeInput = document.getElementById("foyer-code");
-    const btnSaveCode = document.getElementById("btn-save-code");
-    const eventForm = document.getElementById("zarma-event-form");
-    const yearFilter = document.getElementById("zarma-year-filter");
-    const typeFilter = document.getElementById("zarma-type-filter");
-    const eventList = document.getElementById("zarma-event-list");
-
-    let activeCode = localStorage.getItem("zarma_foyer_code") || "DEFAUT";
-    if (activeCode !== "DEFAUT") codeInput.value = activeCode;
-
-    function getStorageKey() {
-      return `zarma_planning_${activeCode.toUpperCase()}`;
-    }
-
-    function loadEvents() {
-      return JSON.parse(localStorage.getItem(getStorageKey()) || "[]");
-    }
-
-    function saveEvents(items) {
-      localStorage.setItem(getStorageKey(), JSON.stringify(items));
-    }
-
-    function getSchoolYear(dateStr) {
-      const [y, m] = dateStr.split("-").map(Number);
-      const start = m >= 9 ? y : y - 1;
-      return `${start}-${start + 1}`;
-    }
-
-    function formatDateFr(dateStr) {
-      const [y, m, d] = dateStr.split("-").map(Number);
-      return new Date(y, m - 1, d).toLocaleDateString("fr-FR", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"
-      });
-    }
-
-    function render() {
-      const items = loadEvents().sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
-      const filtered = items.filter((ev) => {
-        const okYear = yearFilter.value === "all" || getSchoolYear(ev.date) === yearFilter.value;
-        const okType = typeFilter.value === "all" || ev.type === typeFilter.value;
-        return okYear && okType;
-      });
-
-      eventList.innerHTML = "";
-      if (!filtered.length) {
-        eventList.innerHTML = "<p>Aucune ligne affichée pour ce filtre (code actif : <strong>" + activeCode + "</strong>).</p>";
-        return;
-      }
-
-      filtered.forEach((ev) => {
-        const li = document.createElement("li");
-        li.className = `zarma-item ${ev.type}`;
-        li.innerHTML = `
-          <span><strong>${formatDateFr(ev.date)}</strong> • <strong>${ev.time}</strong> — <span class="zarma-ev-txt"></span></span>
-          <button type="button" class="zarma-del">Supprimer</button>
-        `;
-        li.querySelector(".zarma-ev-txt").textContent = ev.label;
-        li.querySelector(".zarma-del").addEventListener("click", () => {
-          const updated = loadEvents().filter((x) => x.id !== ev.id);
-          saveEvents(updated);
-          render();
-        });
-        eventList.appendChild(li);
-      });
-    }
-
-    btnSaveCode.addEventListener("click", () => {
-      const val = codeInput.value.trim();
-      activeCode = val ? val.toUpperCase() : "DEFAUT";
-      localStorage.setItem("zarma_foyer_code", activeCode);
-      render();
-    });
-
-    eventForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const date = document.getElementById("zarma-date").value;
-      const time = document.getElementById("zarma-time").value;
-      const label = document.getElementById("zarma-label").value.trim();
-      const type = document.getElementById("zarma-type").value;
-      if (!date || !time || !label) return;
-
-      const items = loadEvents();
-      items.push({ id: String(Date.now()), date, time, label, type });
-      saveEvents(items);
-      eventForm.reset();
-      render();
-    });
-
-    yearFilter.addEventListener("change", render);
-    typeFilter.addEventListener("change", render);
-    render();
-  })();
-</script>
-<aside class="zarma-vacances" aria-label="Vacances scolaires Zones A, B et C">
+      <!-- Calendrier des vacances scolaires Zones A, B, C -->
+      <aside class="zarma-vacances" aria-label="Vacances scolaires Zones A, B et C">
         <h3>Vacances scolaires (2026–2027 & 2027–2028)</h3>
         <p>Départ après la classe, reprise le matin des dates indiquées (si pas cours le samedi, départ vendredi soir).</p>
 
-        <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;">
-          <input
-            type="text"
-            id="zarma-dept-finder"
-            placeholder="N° dép. (ex. : 40, 33, 75...)"
-            maxlength="3"
-            style="flex:1;padding:7px 10px;border:1px solid #86efac;border-radius:8px;background:#fff;"
-          />
+        <div class="zarma-dept-search">
+          <input type="text" id="zarma-dept-finder" placeholder="N° dép. (ex. : 40, 33, 75...)" maxlength="3" />
           <button type="button" id="btn-find-zone">Ma zone</button>
         </div>
-        <div
-          id="zarma-dept-result"
-          style="font-size:0.84rem;font-weight:700;color:#14532d;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:8px;margin-bottom:10px;"
-        >
+        <div class="zarma-dept-result" id="zarma-dept-result">
           Tapez votre n° de département pour voir votre zone.
         </div>
 
@@ -200,6 +333,323 @@
           <button type="button" class="zarma-zone-btn" data-zone="B">Zone B</button>
           <button type="button" class="zarma-zone-btn" data-zone="C">Zone C</button>
         </div>
-        <p id="zarma-zone-depts" style="font-size:0.82rem;color:#14532d;background:#dcfce7;padding:8px 10px;border-radius:8px;margin-bottom:10px;"></p>
+        <div class="zarma-zone-depts" id="zarma-zone-depts"></div>
         <ul id="zarma-vac-list" class="zarma-vac-list"></ul>
       </aside>
+    </div>
+
+    <div class="zarma-note">
+      <strong>Repère pratique :</strong> La numérotation des semaines (paire / impaire) et les rythmes « 1 semaine sur 2 » ou « 1 week-end sur 2 » sont des repères d'organisation. Les jours et heures exacts de remise des enfants dépendent de l'accord entre parents ou de la décision en vigueur.
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const VACANCES_BY_ZONE = {
+        A: [
+          "2026–2027 • Rentrée : mar. 1er sept. 2026",
+          "2026–2027 • Toussaint : sam. 17 oct. au lun. 2 nov. 2026",
+          "2026–2027 • Noël : sam. 19 déc. 2026 au lun. 4 janv. 2027",
+          "2026–2027 • Hiver : sam. 13 fév. au lun. 1er mars 2027",
+          "2026–2027 • Printemps : sam. 10 avr. au lun. 26 avr. 2027",
+          "2026–2027 • Pont Ascension : mer. 5 mai au lun. 10 mai 2027",
+          "2026–2027 • Été : dès sam. 3 juil. 2027",
+          "2027–2028 • Rentrée : jeu. 2 sept. 2027",
+          "2027–2028 • Toussaint : sam. 23 oct. au lun. 8 nov. 2027",
+          "2027–2028 • Noël : sam. 18 déc. 2027 au lun. 3 janv. 2028",
+          "2027–2028 • Hiver : sam. 19 fév. au lun. 6 mars 2028",
+          "2027–2028 • Printemps : sam. 22 avr. au mar. 9 mai 2028",
+          "2027–2028 • Pont Ascension : ven. 26 mai au lun. 29 mai 2028",
+          "2027–2028 • Été : dès mar. 4 juil. 2028"
+        ],
+        B: [
+          "2026–2027 • Rentrée : mar. 1er sept. 2026",
+          "2026–2027 • Toussaint : sam. 17 oct. au lun. 2 nov. 2026",
+          "2026–2027 • Noël : sam. 19 déc. 2026 au lun. 4 janv. 2027",
+          "2026–2027 • Hiver : sam. 20 fév. au lun. 8 mars 2027",
+          "2026–2027 • Printemps : sam. 17 avr. au lun. 3 mai 2027",
+          "2026–2027 • Pont Ascension : mer. 5 mai au lun. 10 mai 2027",
+          "2026–2027 • Été : dès sam. 3 juil. 2027",
+          "2027–2028 • Rentrée : jeu. 2 sept. 2027",
+          "2027–2028 • Toussaint : sam. 23 oct. au lun. 8 nov. 2027",
+          "2027–2028 • Noël : sam. 18 déc. 2027 au lun. 3 janv. 2028",
+          "2027–2028 • Hiver : sam. 5 fév. au lun. 21 fév. 2028",
+          "2027–2028 • Printemps : sam. 8 avr. au lun. 24 avr. 2028",
+          "2027–2028 • Pont Ascension : ven. 26 mai au lun. 29 mai 2028",
+          "2027–2028 • Été : dès mar. 4 juil. 2028"
+        ],
+        C: [
+          "2026–2027 • Rentrée : mar. 1er sept. 2026",
+          "2026–2027 • Toussaint : sam. 17 oct. au lun. 2 nov. 2026",
+          "2026–2027 • Noël : sam. 19 déc. 2026 au lun. 4 janv. 2027",
+          "2026–2027 • Hiver : sam. 6 fév. au lun. 22 fév. 2027",
+          "2026–2027 • Printemps : sam. 3 avr. au lun. 19 avr. 2027",
+          "2026–2027 • Pont Ascension : mer. 5 mai au lun. 10 mai 2027",
+          "2026–2027 • Été : dès sam. 3 juil. 2027",
+          "2027–2028 • Rentrée : jeu. 2 sept. 2027",
+          "2027–2028 • Toussaint : sam. 23 oct. au lun. 8 nov. 2027",
+          "2027–2028 • Noël : sam. 18 déc. 2027 au lun. 3 janv. 2028",
+          "2027–2028 • Hiver : sam. 12 fév. au lun. 28 fév. 2028",
+          "2027–2028 • Printemps : sam. 15 avr. au mar. 2 mai 2028",
+          "2027–2028 • Pont Ascension : ven. 26 mai au lun. 29 mai 2028",
+          "2027–2028 • Été : dès mar. 4 juil. 2028"
+        ]
+      };
+
+      const ZONE_DEPTS = {
+        A: "Départements Zone A : 01, 03, 07, 15, 16, 17, 19, 21, 23, 24, 25, 26, 33, 38, 39, 40, 42, 43, 63, 64, 69, 70, 71, 73, 74, 79, 86, 87, 89, 90.",
+        B: "Départements Zone B : 02, 04, 05, 06, 08, 10, 13, 14, 18, 22, 27, 28, 29, 35, 36, 37, 41, 44, 45, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 67, 68, 72, 76, 80, 83, 84, 85, 88.",
+        C: "Départements Zone C : 09, 11, 12, 30, 31, 32, 34, 46, 48, 65, 66, 75, 77, 78, 81, 82, 91, 92, 93, 94, 95."
+      };
+
+      const DEPT_TO_ZONE = {
+        "01":"A","02":"B","03":"A","04":"B","05":"B","06":"B","07":"A","08":"B","09":"C","10":"B",
+        "11":"C","12":"C","13":"B","14":"B","15":"A","16":"A","17":"A","18":"B","19":"A","21":"A",
+        "22":"B","23":"A","24":"A","25":"A","26":"A","27":"B","28":"B","29":"B","30":"C","31":"C",
+        "32":"C","33":"A","34":"C","35":"B","36":"B","37":"B","38":"A","39":"A","40":"A","41":"B",
+        "42":"A","43":"A","44":"B","45":"B","46":"C","48":"C","49":"B","50":"B","51":"B","52":"B",
+        "53":"B","54":"B","55":"B","56":"B","57":"B","59":"B","60":"B","61":"B","62":"B","63":"A",
+        "64":"A","65":"C","66":"C","67":"B","68":"B","69":"A","70":"A","71":"A","72":"B","73":"A",
+        "74":"A","75":"C","76":"B","77":"C","78":"C","79":"A","80":"B","81":"C","82":"C","83":"B",
+        "84":"B","85":"B","86":"A","87":"A","88":"B","89":"A","90":"A","91":"C","92":"C","93":"C",
+        "94":"C","95":"C"
+      };
+
+      const codeInput = document.getElementById("foyer-code");
+      const btnSaveCode = document.getElementById("btn-save-code");
+      const eventForm = document.getElementById("zarma-event-form");
+      const searchInput = document.getElementById("zarma-search-input");
+      const parityFilter = document.getElementById("zarma-parity-filter");
+      const yearFilter = document.getElementById("zarma-year-filter");
+      const typeFilter = document.getElementById("zarma-type-filter");
+      const eventList = document.getElementById("zarma-event-list");
+      const vacList = document.getElementById("zarma-vac-list");
+      const zoneDeptsEl = document.getElementById("zarma-zone-depts");
+      const deptFinderInput = document.getElementById("zarma-dept-finder");
+      const btnFindZone = document.getElementById("btn-find-zone");
+      const deptResultEl = document.getElementById("zarma-dept-result");
+      const todayBadge = document.getElementById("today-week-badge");
+
+      let activeCode = localStorage.getItem("zarma_foyer_code") || "DEFAUT";
+      if (activeCode !== "DEFAUT") codeInput.value = activeCode;
+
+      function parseDateLocal(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function toDateStr(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getIsoWeek(dateObj) {
+        const utcDate = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+        const dayNum = utcDate.getUTCDay() || 7;
+        utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+        return Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
+      }
+
+      function getParityInfo(dateStr) {
+        const week = getIsoWeek(parseDateLocal(dateStr));
+        const isEven = week % 2 === 0;
+        return {
+          week,
+          parityKey: isEven ? "even" : "odd",
+          parityLabel: isEven ? "Semaine paire" : "Semaine impaire"
+        };
+      }
+
+      const nowParity = getParityInfo(toDateStr(new Date()));
+      todayBadge.textContent = `Aujourd'hui : Semaine ${nowParity.week} (${nowParity.parityLabel})`;
+
+      function getStorageKey() {
+        return `zarma_planning_5p_${activeCode.toUpperCase()}`;
+      }
+
+      function loadEvents() {
+        return JSON.parse(localStorage.getItem(getStorageKey()) || "[]");
+      }
+
+      function saveEvents(items) {
+        localStorage.setItem(getStorageKey(), JSON.stringify(items));
+      }
+
+      function getSchoolYear(dateStr) {
+        const [y, m] = dateStr.split("-").map(Number);
+        const start = m >= 9 ? y : y - 1;
+        return `${start}-${start + 1}`;
+      }
+
+      function formatDateFr(dateStr) {
+        return parseDateLocal(dateStr).toLocaleDateString("fr-FR", {
+          weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"
+        });
+      }
+
+      function renderEvents() {
+        const items = loadEvents().sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+        const q = searchInput.value.trim().toLowerCase();
+
+        const filtered = items.filter((ev) => {
+          const pInfo = getParityInfo(ev.date);
+          const okYear = yearFilter.value === "all" || getSchoolYear(ev.date) === yearFilter.value;
+          const okType = typeFilter.value === "all" || ev.type === typeFilter.value;
+          const okParity = parityFilter.value === "all" || pInfo.parityKey === parityFilter.value;
+          const okSearch = !q || `${ev.label} ${ev.date} ${ev.time} ${pInfo.parityLabel} S${pInfo.week}`.toLowerCase().includes(q);
+          return okYear && okType && okParity && okSearch;
+        });
+
+        eventList.innerHTML = "";
+        if (!filtered.length) {
+          eventList.innerHTML = `<li class="zarma-empty">Votre planning est vide pour ce filtre (Code foyer : <strong>${activeCode}</strong>). Ajoutez un rendez-vous ou cliquez sur <strong>« Générer automatiquement »</strong> ci-dessus.</li>`;
+          return;
+        }
+
+        filtered.forEach((ev) => {
+          const pInfo = getParityInfo(ev.date);
+          const li = document.createElement("li");
+          li.className = `zarma-item ${ev.type}`;
+          li.innerHTML = `
+            <span>
+              <strong>${formatDateFr(ev.date)}</strong> • <strong>${ev.time}</strong>
+              <span class="zarma-parity-pill">S${pInfo.week} • ${pInfo.parityLabel}</span>
+              — <span class="zarma-ev-txt"></span>
+            </span>
+            <button type="button" class="zarma-del">Supprimer</button>
+          `;
+          li.querySelector(".zarma-ev-txt").textContent = ev.label;
+          li.querySelector(".zarma-del").addEventListener("click", () => {
+            saveEvents(loadEvents().filter((x) => x.id !== ev.id));
+            renderEvents();
+          });
+          eventList.appendChild(li);
+        });
+      }
+
+      document.getElementById("btn-auto-generate").addEventListener("click", () => {
+        const mode = document.getElementById("auto-mode").value;
+        const targetParity = document.getElementById("auto-parity").value;
+        const startVal = document.getElementById("auto-start").value;
+        const endVal = document.getElementById("auto-end").value;
+        const customLabel = document.getElementById("auto-label").value.trim();
+        if (!startVal || !endVal) return;
+
+        const cur = parseDateLocal(startVal);
+        const end = parseDateLocal(endVal);
+        if (cur > end) return;
+
+        const items = loadEvents();
+        let added = 0;
+
+        while (cur <= end && added < 120) {
+          const dStr = toDateStr(cur);
+          const pInfo = getParityInfo(dStr);
+          if (pInfo.parityKey === targetParity) {
+            if (mode === "week-alt" && cur.getDay() === 1) {
+              items.push({
+                id: `${Date.now()}_${added++}`,
+                date: dStr,
+                time: "08:30",
+                label: customLabel || `Garde (${pInfo.parityLabel})`,
+                type: "garde"
+              });
+            }
+            if (mode === "weekend-alt" && cur.getDay() === 6) {
+              items.push({
+                id: `${Date.now()}_${added++}`,
+                date: dStr,
+                time: "10:00",
+                label: customLabel || `Sortie / Week-end (${pInfo.parityLabel})`,
+                type: "sortie"
+              });
+            }
+          }
+          cur.setDate(cur.getDate() + 1);
+        }
+
+        saveEvents(items);
+        renderEvents();
+      });
+
+      function selectZoneTab(zone) {
+        document.querySelectorAll(".zarma-zone-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.zone === zone);
+        });
+        zoneDeptsEl.textContent = ZONE_DEPTS[zone] || "";
+        vacList.innerHTML = "";
+        (VACANCES_BY_ZONE[zone] || []).forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          vacList.appendChild(li);
+        });
+      }
+
+      function findDeptZone() {
+        let raw = deptFinderInput.value.trim().toUpperCase();
+        if (/^\d$/.test(raw)) raw = "0" + raw;
+        if (!raw) {
+          deptResultEl.textContent = "Tapez votre n° de département pour voir votre zone.";
+          return;
+        }
+        if (raw === "2A" || raw === "2B" || raw === "20") {
+          deptResultEl.textContent = `Département ${raw} (Corse) : calendrier académique propre à la Corse.`;
+          return;
+        }
+        if (["971", "972", "973", "974", "976"].includes(raw)) {
+          deptResultEl.textContent = `Département ${raw} (Outre-mer) : calendrier académique propre au territoire.`;
+          return;
+        }
+        const z = DEPT_TO_ZONE[raw];
+        if (z) {
+          deptResultEl.textContent = `Département ${raw} → Zone ${z} (calendrier affiché ci-dessous).`;
+          selectZoneTab(z);
+        } else {
+          deptResultEl.textContent = `Département "${raw}" non trouvé. Vérifiez le numéro (ex. : 40, 64, 33, 75...).`;
+        }
+      }
+
+      btnFindZone.addEventListener("click", findDeptZone);
+      deptFinderInput.addEventListener("input", findDeptZone);
+
+      document.querySelectorAll(".zarma-zone-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectZoneTab(btn.dataset.zone));
+      });
+
+      btnSaveCode.addEventListener("click", () => {
+        const val = codeInput.value.trim();
+        activeCode = val ? val.toUpperCase() : "DEFAUT";
+        localStorage.setItem("zarma_foyer_code", activeCode);
+        renderEvents();
+      });
+
+      eventForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = document.getElementById("zarma-date").value;
+        const time = document.getElementById("zarma-time").value;
+        const label = document.getElementById("zarma-label").value.trim();
+        const type = document.getElementById("zarma-type").value;
+        if (!date || !time || !label) return;
+
+        const items = loadEvents();
+        items.push({ id: String(Date.now()), date, time, label, type });
+        saveEvents(items);
+        eventForm.reset();
+        document.getElementById("zarma-time").value = "18:00";
+        renderEvents();
+      });
+
+      [searchInput, parityFilter, yearFilter, typeFilter].forEach((el) => {
+        el.addEventListener("input", renderEvents);
+        el.addEventListener("change", renderEvents);
+      });
+
+      selectZoneTab("A");
+      renderEvents();
+    })();
+  </script>
+</body>
+</html>
