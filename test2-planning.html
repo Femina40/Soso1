@@ -11,23 +11,16 @@
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
-      /* Couleurs des pastilles */
-      --c-planning: #0ea5e9;      /* Bleu clair */
-      --c-planning-bg: #e0f2fe;
-      --c-admin: #1d4ed8;         /* Bleu roi */
-      --c-admin-bg: #dbeafe;
-      --c-soins: #f97316;         /* Orange */
-      --c-soins-bg: #ffedd5;
-      --c-entraide: #16a34a;      /* Vert */
-      --c-entraide-bg: #dcfce7;
-      --c-sorties: #9333ea;       /* Violet */
-      --c-sorties-bg: #f3e8ff;
+      --c-planning: #0ea5e9;
+      --c-admin: #1d4ed8;
+      --c-soins: #f97316;
+      --c-entraide: #16a34a;
+      --c-sorties: #9333ea;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
 
-    /* EN-TÊTE FIXE */
     header {
       position: sticky; top: 0; z-index: 100;
       background: #ffffff; border-bottom: 1px solid var(--border);
@@ -39,10 +32,7 @@
       width: 44px; height: 44px; font-size: 22px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .brand-title {
-      font-size: 21px; font-weight: 900; letter-spacing: 1px; color: #0f172a;
-      text-align: center;
-    }
+    .brand-title { font-size: 21px; font-weight: 900; letter-spacing: 1px; color: #0f172a; text-align: center; }
     .btn-account {
       background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
       padding: 7px 11px; font-size: 12px; font-weight: 700; color: #0f172a;
@@ -50,11 +40,7 @@
     }
     .btn-account.verified { background: #dcfce7; border-color: #16a34a; color: #14532d; }
 
-    /* MENU LATÉRAL (TIROIR) */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.45);
-      display: none; z-index: 200;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; z-index: 200; }
     .drawer-backdrop.open { display: block; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: 280px;
@@ -63,10 +49,7 @@
       display: flex; flex-direction: column; gap: 12px;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .nav-pill {
       display: flex; align-items: center; gap: 12px;
       padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border);
@@ -80,51 +63,33 @@
     .dot-entraide { background: var(--c-entraide); }
     .dot-sorties { background: var(--c-sorties); }
 
-    /* CONTENEUR PRINCIPAL */
     .container { max-width: 680px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 18px; }
 
-    /* BANNIÈRE IMAGE Z.A.R.M.A */
     .hero-banner {
       background: #fff; border-radius: 18px; overflow: hidden;
       border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0,0,0,0.04);
       text-align: center;
     }
-    .hero-banner img {
-      width: 100%; max-height: 340px; object-fit: contain; display: block; margin: 0 auto;
-      background: #1864d9;
-    }
-    .hero-fallback {
-      display: none; padding: 26px 16px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff;
-    }
+    .hero-banner img { width: 100%; max-height: 340px; object-fit: contain; display: block; margin: 0 auto; background: #1864d9; }
+    .hero-fallback { display: none; padding: 26px 16px; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff; }
 
-    /* BLOCS / CARTES */
-    .section-card {
-      background: var(--card); border-radius: 18px; padding: 16px;
-      border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
+    .section-card { background: var(--card); border-radius: 18px; padding: 16px; border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
     .section-card.planning { border-color: #bae6fd; background: #f8fcff; }
     .section-card.admin { border-color: #bfdbfe; background: #f8faff; }
     .section-card.soins { border-color: #fed7aa; background: #fffaf5; }
     .section-card.sorties { border-color: #e9d5ff; background: #fcf8ff; }
     .section-card.entraide { border-color: #bbf7d0; background: #f7fdf9; }
 
-    .section-head {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
-    }
+    .section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .section-head h2 { font-size: 19px; font-weight: 800; }
 
-    /* FORMULAIRES & BOUTONS */
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; border-radius: 11px;
       border: 1px solid #cbd5e1; font-size: 14px; background: #fff; margin-bottom: 10px;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn {
-      width: 100%; padding: 12px; border: none; border-radius: 12px;
-      font-weight: 700; font-size: 14px; cursor: pointer; color: #fff;
-    }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; }
     .btn-blue { background: var(--c-planning); }
     .btn-royal { background: var(--c-admin); }
     .btn-orange { background: var(--c-soins); }
@@ -135,19 +100,24 @@
       padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
 
-    /* ACCORDÉON / RÉTRACTABLE */
-    details {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 12px;
+    .view-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .view-btn {
+      padding: 8px 4px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #fff; font-weight: 700; font-size: 12px; cursor: pointer; color: #334155;
     }
-    summary {
-      font-weight: 700; font-size: 14px; cursor: pointer; list-style: none;
+    .view-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+
+    .week-banner {
+      background: #e0f2fe; color: #0369a1; border-radius: 10px;
+      padding: 8px 12px; font-size: 13px; font-weight: 800; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center;
     }
+
+    details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+    summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     summary::-webkit-details-marker { display: none; }
 
-    /* LISTE DES CRÉNEAUX PLANNING */
-    .event-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .event-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .event-item {
       background: #fff; border-radius: 12px; padding: 10px 12px;
       border-left: 5px solid var(--c-planning); border-top: 1px solid var(--border);
@@ -160,86 +130,54 @@
     .event-meta { font-size: 12px; color: var(--muted); }
     .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 9px; font-weight: 700; cursor: pointer; }
 
-    /* CHIPS / SUGGESTIONS */
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chip {
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 20px;
-      padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .chip { background: #fff; border: 1px solid #cbd5e1; border-radius: 20px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* CARTES RÉSULTATS & ANNONCES */
-    .result-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 13px;
-      padding: 12px; margin-top: 10px;
-    }
-    .badge-status {
-      display: inline-block; padding: 3px 9px; border-radius: 20px;
-      font-size: 11px; font-weight: 800;
-    }
+    .result-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-top: 10px; }
+    .badge-status { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; }
     .status-dispo { background: #dcfce7; color: #166534; }
     .status-attente { background: #fef3c7; color: #92400e; }
 
-    /* MODALE COMPTE SÉCURISÉ & CONTACT MASQUÉ */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15,23,42,0.55);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 300;
     }
     .modal-bg.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 18px; padding: 18px; width: 100%; max-width: 440px;
-      max-height: 90vh; overflow-y: auto;
-    }
+    .modal-box { background: #fff; border-radius: 18px; padding: 18px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
   </style>
 </head>
 <body>
 
-  <!-- EN-TÊTE : MENU À GAUCHE, Z.A.R.M.A AU MILIEU, COMPTE À DROITE -->
   <header>
     <button class="btn-menu" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
     <div class="brand-title">Z.A.R.M.A</div>
-    <button id="btnAccount" class="btn-account" onclick="openModal('modalAccount')">
-      🔒 Compte
-    </button>
+    <button id="btnAccount" class="btn-account" onclick="openModal('modalAccount')">🔒 Compte</button>
   </header>
 
-  <!-- MENU LATÉRAL AVEC UNIQUEMENT LES PASTILLES DE COULEUR -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <nav id="drawer" class="drawer">
     <div class="drawer-header">
       <strong>Z.A.R.M.A</strong>
       <button class="btn-outline" onclick="toggleDrawer(false)">✕</button>
     </div>
-    <a class="nav-pill" href="#bloc-planning" onclick="toggleDrawer(false)">
-      <span class="dot dot-planning"></span> Planning
-    </a>
-    <a class="nav-pill" href="#bloc-admin" onclick="toggleDrawer(false)">
-      <span class="dot dot-admin"></span> Administratif &amp; Droit
-    </a>
-    <a class="nav-pill" href="#bloc-soins" onclick="toggleDrawer(false)">
-      <span class="dot dot-soins"></span> Soins &amp; Santé
-    </a>
-    <a class="nav-pill" href="#bloc-entraide" onclick="toggleDrawer(false)">
-      <span class="dot dot-entraide"></span> Entraide &amp; Budget
-    </a>
-    <a class="nav-pill" href="#bloc-sorties" onclick="toggleDrawer(false)">
-      <span class="dot dot-sorties"></span> Sorties &amp; Week-end
-    </a>
+    <a class="nav-pill" href="#bloc-planning" onclick="toggleDrawer(false)"><span class="dot dot-planning"></span> Planning</a>
+    <a class="nav-pill" href="#bloc-admin" onclick="toggleDrawer(false)"><span class="dot dot-admin"></span> Administratif &amp; Droit</a>
+    <a class="nav-pill" href="#bloc-soins" onclick="toggleDrawer(false)"><span class="dot dot-soins"></span> Soins &amp; Santé</a>
+    <a class="nav-pill" href="#bloc-entraide" onclick="toggleDrawer(false)"><span class="dot dot-entraide"></span> Entraide &amp; Budget</a>
+    <a class="nav-pill" href="#bloc-sorties" onclick="toggleDrawer(false)"><span class="dot dot-sorties"></span> Sorties &amp; Week-end</a>
   </nav>
 
   <main class="container">
 
-    <!-- GRANDE IMAGE Z.A.R.M.A JUSTE EN DESSOUS DE L'EN-TÊTE -->
     <div class="hero-banner">
       <img src="zarma-logo.jpg" alt="Z.A.R.M.A" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';" />
       <div id="heroFallback" class="hero-fallback">
         <div style="font-size:28px; font-weight:900;">Z.A.R.M.A</div>
-        <div style="font-size:14px; margin-top:6px;">Place ton image sous le nom <strong>zarma-logo.jpg</strong> dans ton dossier GitHub pour l'afficher ici.</div>
+        <div style="font-size:14px; margin-top:6px;">Place ton image sous le nom <strong>zarma-logo.jpg</strong> dans ton dossier GitHub.</div>
       </div>
     </div>
 
-    <!-- =========================================================
-         1. BLOC BLEU CLAIR : PLANNING COMMUN
-    ========================================================== -->
+    <!-- 1. BLOC BLEU CLAIR : PLANNING COMMUN -->
     <section id="bloc-planning" class="section-card planning">
       <div class="section-head">
         <span class="dot dot-planning"></span>
@@ -247,14 +185,21 @@
       </div>
 
       <label for="deptSelect">Département :</label>
-      <select id="deptSelect" onchange="syncDepartment()">
-        <option value="40" data-name="Landes" data-zone="Zone A" data-city="Saint-Paul-lès-Dax">40 — Landes (Zone A)</option>
-        <option value="64" data-name="Pyrénées-Atlantiques" data-zone="Zone A" data-city="Pau">64 — Pyrénées-Atlantiques (Zone A)</option>
-        <option value="33" data-name="Gironde" data-zone="Zone A" data-city="Bordeaux">33 — Gironde (Zone A)</option>
-        <option value="65" data-name="Hautes-Pyrénées" data-zone="Zone C" data-city="Tarbes">65 — Hautes-Pyrénées (Zone C)</option>
-        <option value="46" data-name="Lot" data-zone="Zone C" data-city="Cahors">46 — Lot (Zone C)</option>
-        <option value="75" data-name="Paris" data-zone="Zone C" data-city="Paris">75 — Paris (Zone C)</option>
-      </select>
+      <select id="deptSelect" onchange="syncDepartment()"></select>
+
+      <!-- VUES JOUR / SEMAINE / MOIS / ANNÉE / LISTE -->
+      <div class="view-bar" role="tablist">
+        <button class="view-btn" data-view="jour" onclick="setView('jour')">Jour</button>
+        <button class="view-btn" data-view="semaine" onclick="setView('semaine')">Semaine</button>
+        <button class="view-btn active" data-view="mois" onclick="setView('mois')">Mois</button>
+        <button class="view-btn" data-view="annee" onclick="setView('annee')">Année</button>
+        <button class="view-btn" data-view="liste" onclick="setView('liste')">Liste</button>
+      </div>
+
+      <div class="week-banner">
+        <span id="currentWeekBadge">Semaine en cours</span>
+        <span id="currentViewLabel">Vue : Mois</span>
+      </div>
 
       <!-- VACANCES SCOLAIRES RÉTRACTABLES -->
       <details>
@@ -268,7 +213,7 @@
         </div>
       </details>
 
-      <!-- OUTIL AUTOMATIQUE SEMAINES PAIRES / IMPAIRES -->
+      <!-- SEMAINES PAIRES / IMPAIRES -->
       <details open>
         <summary>
           <span>🔁 Placer automatiquement Semaines Paires / Impaires</span>
@@ -288,18 +233,18 @@
           <div class="row-2">
             <div>
               <label>Semaine PAIRE</label>
-              <input type="text" id="piEvenLabel" value="Garde Parent 1 (Semaine paire)" />
+              <input type="text" id="piEvenLabel" value="Garde Parent 1" />
             </div>
             <div>
               <label>Semaine IMPAIRE</label>
-              <input type="text" id="piOddLabel" value="Garde Parent 2 (Semaine impaire)" />
+              <input type="text" id="piOddLabel" value="Garde Parent 2" />
             </div>
           </div>
           <button class="btn btn-blue" onclick="generateEvenOddWeeks()">Placer sur tout le planning</button>
         </div>
       </details>
 
-      <!-- PRÉVENTION ET BONS USAGES (DANS LES CRÉNEAUX) -->
+      <!-- PRÉVENTION ET BONS USAGES -->
       <details>
         <summary>
           <span>🧡 Prévention &amp; bons usages (ajouter en 1 clic)</span>
@@ -346,16 +291,14 @@
         <button class="btn btn-blue" onclick="addSlot()">+ Ajouter au planning</button>
       </div>
 
-      <!-- FILTRE ET AFFICHAGE DU PLANNING -->
+      <!-- FILTRE ET LISTE DES CRÉNEAUX -->
       <div style="margin-top:14px;">
-        <input type="text" id="planFilter" placeholder="Filtrer le planning : garde, paire, impaire, soins..." oninput="renderEvents()" />
+        <input type="text" id="planFilter" placeholder="Filtrer : garde, paire, impaire, soins, S50..." oninput="renderEvents()" />
         <div id="eventList" class="event-list"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         2. BLOC BLEU ROI : ADMINISTRATIF & DROIT
-    ========================================================== -->
+    <!-- 2. BLOC BLEU ROI : ADMINISTRATIF & DROIT -->
     <section id="bloc-admin" class="section-card admin">
       <div class="section-head">
         <span class="dot dot-admin"></span>
@@ -371,9 +314,7 @@
       <div id="adminResult"></div>
     </section>
 
-    <!-- =========================================================
-         3. BLOC ORANGE : SOINS & SANTÉ
-    ========================================================== -->
+    <!-- 3. BLOC ORANGE : SOINS & SANTÉ -->
     <section id="bloc-soins" class="section-card soins">
       <div class="section-head">
         <span class="dot dot-soins"></span>
@@ -391,9 +332,7 @@
       <div id="healthResult"></div>
     </section>
 
-    <!-- =========================================================
-         4. BLOC VIOLET : SORTIES & LOISIRS
-    ========================================================== -->
+    <!-- 4. BLOC VIOLET : SORTIES & LOISIRS -->
     <section id="bloc-sorties" class="section-card sorties">
       <div class="section-head">
         <span class="dot dot-sorties"></span>
@@ -413,16 +352,13 @@
       <div id="leisureResult"></div>
     </section>
 
-    <!-- =========================================================
-         5. BLOC VERT : ENTRAIDE & BUDGET
-    ========================================================== -->
+    <!-- 5. BLOC VERT : ENTRAIDE & BUDGET -->
     <section id="bloc-entraide" class="section-card entraide">
       <div class="section-head">
         <span class="dot dot-entraide"></span>
         <h2>Entraide &amp; Budget</h2>
       </div>
 
-      <!-- ALERTES MAIL DONS À PROXIMITÉ -->
       <details>
         <summary>
           <span>🔔 Alertes dons près de chez moi (<span id="alertStateBadge">Activées</span>)</span>
@@ -440,7 +376,6 @@
         </div>
       </details>
 
-      <!-- PUBLIER UNE ANNONCE DE DON / ENTRAIDE -->
       <details>
         <summary>
           <span>➕ Publier un don ou une entraide</span>
@@ -457,15 +392,12 @@
         </div>
       </details>
 
-      <!-- LISTE DES ANNONCES -->
       <div id="adsList"></div>
     </section>
 
   </main>
 
-  <!-- =========================================================
-       MODALE 1 : COMPTE SÉCURISÉ PARENT (AVEC CODE DE VALIDATION)
-  ========================================================== -->
+  <!-- MODALE COMPTE -->
   <div id="modalAccount" class="modal-bg">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -476,16 +408,10 @@
         Vos coordonnées restent protégées. Un code de validation garantit des échanges sérieux entre parents.
       </p>
       <div class="row-2">
-        <div>
-          <label>Nom</label>
-          <input type="text" id="accLastName" placeholder="Votre nom" />
-        </div>
-        <div>
-          <label>Prénom</label>
-          <input type="text" id="accFirstName" placeholder="Votre prénom" />
-        </div>
+        <div><label>Nom</label><input type="text" id="accLastName" placeholder="Votre nom" /></div>
+        <div><label>Prénom</label><input type="text" id="accFirstName" placeholder="Votre prénom" /></div>
       </div>
-      <label>Adresse e-mail (pour recevoir les réponses en masqué)</label>
+      <label>Adresse e-mail</label>
       <input type="email" id="accEmail" placeholder="exemple@mail.fr" />
       <label>Téléphone</label>
       <input type="tel" id="accPhone" placeholder="06 00 00 00 00" />
@@ -507,9 +433,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MODALE 2 : RÉPONDRE EN MASQUÉ À UNE ANNONCE
-  ========================================================== -->
+  <!-- MODALE RÉPONSE MASQUÉE -->
   <div id="modalReply" class="modal-bg">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -518,7 +442,7 @@
       </div>
       <p id="replyAdTarget" style="font-size:13px; font-weight:700; color:#166534; margin-bottom:8px;"></p>
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Votre message est transmis directement dans la boîte mail du donneur avec vos coordonnées vérifiées, sans exposition publique.
+        Votre message est transmis directement dans la boîte mail du donneur avec vos coordonnées vérifiées.
       </p>
       <textarea id="replyMessage" rows="3" placeholder="Bonjour, je suis intéressé(e) par votre annonce..."></textarea>
       <button class="btn btn-green" onclick="confirmReply()">Envoyer ma réponse sécurisée</button>
@@ -526,7 +450,44 @@
   </div>
 
   <script>
-    /* --- DONNÉES DE BASE --- */
+    /* --- TOUS LES DÉPARTEMENTS FRANÇAIS (01 à 976) --- */
+    const DEPARTMENTS = [
+      ["01","Ain","Zone A","Bourg-en-Bresse"],["02","Aisne","Zone B","Laon"],["03","Allier","Zone A","Moulins"],
+      ["04","Alpes-de-Haute-Provence","Zone B","Digne-les-Bains"],["05","Hautes-Alpes","Zone B","Gap"],["06","Alpes-Maritimes","Zone B","Nice"],
+      ["07","Ardèche","Zone A","Privas"],["08","Ardennes","Zone B","Charleville-Mézières"],["09","Ariège","Zone C","Foix"],
+      ["10","Aube","Zone B","Troyes"],["11","Aude","Zone C","Carcassonne"],["12","Aveyron","Zone C","Rodez"],
+      ["13","Bouches-du-Rhône","Zone B","Marseille"],["14","Calvados","Zone B","Caen"],["15","Cantal","Zone A","Aurillac"],
+      ["16","Charente","Zone A","Angoulême"],["17","Charente-Maritime","Zone A","La Rochelle"],["18","Cher","Zone B","Bourges"],
+      ["19","Corrèze","Zone A","Tulle"],["2A","Corse-du-Sud","Corse","Ajaccio"],["2B","Haute-Corse","Corse","Bastia"],
+      ["21","Côte-d'Or","Zone A","Dijon"],["22","Côtes-d'Armor","Zone B","Saint-Brieuc"],["23","Creuse","Zone A","Guéret"],
+      ["24","Dordogne","Zone A","Périgueux"],["25","Doubs","Zone A","Besançon"],["26","Drôme","Zone A","Valence"],
+      ["27","Eure","Zone B","Évreux"],["28","Eure-et-Loir","Zone B","Chartres"],["29","Finistère","Zone B","Quimper"],
+      ["30","Gard","Zone C","Nîmes"],["31","Haute-Garonne","Zone C","Toulouse"],["32","Gers","Zone C","Auch"],
+      ["33","Gironde","Zone A","Bordeaux"],["34","Hérault","Zone C","Montpellier"],["35","Ille-et-Vilaine","Zone B","Rennes"],
+      ["36","Indre","Zone B","Châteauroux"],["37","Indre-et-Loire","Zone B","Tours"],["38","Isère","Zone A","Grenoble"],
+      ["39","Jura","Zone A","Lons-le-Saunier"],["40","Landes","Zone A","Saint-Paul-lès-Dax"],["41","Loir-et-Cher","Zone B","Blois"],
+      ["42","Loire","Zone A","Saint-Étienne"],["43","Haute-Loire","Zone A","Le Puy-en-Velay"],["44","Loire-Atlantique","Zone B","Nantes"],
+      ["45","Loiret","Zone B","Orléans"],["46","Lot","Zone C","Cahors"],["47","Lot-et-Garonne","Zone A","Agen"],
+      ["48","Lozère","Zone C","Mende"],["49","Maine-et-Loire","Zone B","Angers"],["50","Manche","Zone B","Saint-Lô"],
+      ["51","Marne","Zone B","Châlons-en-Champagne"],["52","Haute-Marne","Zone B","Chaumont"],["53","Mayenne","Zone B","Laval"],
+      ["54","Meurthe-et-Moselle","Zone B","Nancy"],["55","Meuse","Zone B","Bar-le-Duc"],["56","Morbihan","Zone B","Vannes"],
+      ["57","Moselle","Zone B","Metz"],["58","Nièvre","Zone A","Nevers"],["59","Nord","Zone B","Lille"],
+      ["60","Oise","Zone B","Beauvais"],["61","Orne","Zone B","Alençon"],["62","Pas-de-Calais","Zone B","Arras"],
+      ["63","Puy-de-Dôme","Zone A","Clermont-Ferrand"],["64","Pyrénées-Atlantiques","Zone A","Pau"],["65","Hautes-Pyrénées","Zone C","Tarbes"],
+      ["66","Pyrénées-Orientales","Zone C","Perpignan"],["67","Bas-Rhin","Zone B","Strasbourg"],["68","Haut-Rhin","Zone B","Colmar"],
+      ["69","Rhône","Zone A","Lyon"],["70","Haute-Saône","Zone A","Vesoul"],["71","Saône-et-Loire","Zone A","Mâcon"],
+      ["72","Sarthe","Zone B","Le Mans"],["73","Savoie","Zone A","Chambéry"],["74","Haute-Savoie","Zone A","Annecy"],
+      ["75","Paris","Zone C","Paris"],["76","Seine-Maritime","Zone B","Rouen"],["77","Seine-et-Marne","Zone C","Melun"],
+      ["78","Yvelines","Zone C","Versailles"],["79","Deux-Sèvres","Zone A","Niort"],["80","Somme","Zone B","Amiens"],
+      ["81","Tarn","Zone C","Albi"],["82","Tarn-et-Garonne","Zone C","Montauban"],["83","Var","Zone B","Toulon"],
+      ["84","Vaucluse","Zone B","Avignon"],["85","Vendée","Zone B","La Roche-sur-Yon"],["86","Vienne","Zone A","Poitiers"],
+      ["87","Haute-Vienne","Zone A","Limoges"],["88","Vosges","Zone B","Épinal"],["89","Yonne","Zone A","Auxerre"],
+      ["90","Territoire de Belfort","Zone A","Belfort"],["91","Essonne","Zone C","Évry-Courcouronnes"],["92","Hauts-de-Seine","Zone C","Nanterre"],
+      ["93","Seine-Saint-Denis","Zone C","Bobigny"],["94","Val-de-Marne","Zone C","Créteil"],["95","Val-d'Oise","Zone C","Cergy"],
+      ["971","Guadeloupe","DOM","Basse-Terre"],["972","Martinique","DOM","Fort-de-France"],["973","Guyane","DOM","Cayenne"],
+      ["974","La Réunion","DOM","Saint-Denis"],["976","Mayotte","DOM","Mamoudzou"]
+    ];
+
     const VACATIONS = {
       "Zone A": [
         { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
@@ -548,6 +509,7 @@
       ]
     };
 
+    let currentView = "mois";
     let events = JSON.parse(localStorage.getItem("zarma_events") || "[]");
     let userAccount = JSON.parse(localStorage.getItem("zarma_account") || "null");
     let alertsActive = JSON.parse(localStorage.getItem("zarma_alerts_active") || "true");
@@ -555,48 +517,46 @@
     let currentReplyAdId = null;
 
     let ads = JSON.parse(localStorage.getItem("zarma_ads") || JSON.stringify([
-      {
-        id: 1,
-        title: "Poussette canne pliante très bon état",
-        city: "Dax",
-        km: 5,
-        desc: "Idéale balades et coffre voiture, propre et prête à servir.",
-        status: "À donner",
-        interested: 2,
-        ownerEmail: "parent.dax@exemple.fr",
-        isMine: false
-      },
-      {
-        id: 2,
-        title: "Vélo enfant 3 ans avec petites roues",
-        city: "Saint-Paul-lès-Dax",
-        km: 2,
-        desc: "Bien entretenu, pneus gonflés.",
-        status: "À donner",
-        interested: 1,
-        ownerEmail: "parent.stpaul@exemple.fr",
-        isMine: false
-      },
-      {
-        id: 3,
-        title: "Lot vêtements fille 4-5 ans (saison hiver)",
-        city: "Tarnos / Ondres",
-        km: 25,
-        desc: "Manteau, pulls et pantalons propres.",
-        status: "En attente",
-        interested: 4,
-        ownerEmail: "parent.landes@exemple.fr",
-        isMine: false
-      }
+      { id: 1, title: "Poussette canne pliante très bon état", city: "Dax", km: 5, desc: "Idéale balades et coffre voiture, propre et prête à servir.", status: "À donner", interested: 2 },
+      { id: 2, title: "Vélo enfant 3 ans avec petites roues", city: "Saint-Paul-lès-Dax", km: 2, desc: "Bien entretenu, pneus gonflés.", status: "À donner", interested: 1 },
+      { id: 3, title: "Lot vêtements fille 4-5 ans (saison hiver)", city: "Tarnos / Ondres", km: 25, desc: "Manteau, pulls et pantalons propres.", status: "En attente", interested: 4 }
     ]));
 
-    /* --- INITIALISATION --- */
+    function getISOWeek(dateObj) {
+      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function populateDepartments() {
+      const sel = document.getElementById("deptSelect");
+      sel.innerHTML = "";
+      DEPARTMENTS.forEach(([code, name, zone, city]) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.dataset.name = name;
+        opt.dataset.zone = zone;
+        opt.dataset.city = city;
+        opt.textContent = `${code} — ${name} (${zone})`;
+        if (code === "40") opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
     window.onload = () => {
-      const today = new Date().toISOString().split("T")[0];
-      document.getElementById("slotDate").value = today;
-      document.getElementById("piStart").value = today;
-      const inOneMonth = new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0];
-      document.getElementById("piEnd").value = inOneMonth;
+      populateDepartments();
+
+      const now = new Date();
+      const todayStr = now.toISOString().split("T")[0];
+      const wNow = getISOWeek(now);
+      const parityNow = wNow % 2 === 0 ? "Paire" : "Impaire";
+      document.getElementById("currentWeekBadge").textContent = `Semaine S${wNow} (${parityNow})`;
+
+      document.getElementById("slotDate").value = todayStr;
+      document.getElementById("piStart").value = todayStr;
+      document.getElementById("piEnd").value = new Date(Date.now() + 28 * 86400000).toISOString().split("T")[0];
 
       updateAccountUI();
       syncDepartment();
@@ -605,7 +565,16 @@
       updateAlertUI();
     };
 
-    /* --- MENU & MODALES --- */
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      const labels = { jour: "Jour", semaine: "Semaine", mois: "Mois", annee: "Année", liste: "Liste" };
+      document.getElementById("currentViewLabel").textContent = "Vue : " + labels[view];
+      renderEvents();
+    }
+
     function toggleDrawer(open) {
       document.getElementById("drawer").classList.toggle("open", open);
       document.getElementById("drawerBackdrop").classList.toggle("open", open);
@@ -620,11 +589,8 @@
       }
       document.getElementById(id).classList.add("open");
     }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-    /* --- COMPTE SÉCURISÉ --- */
     function sendValidationCode() {
       const email = document.getElementById("accEmail").value.trim();
       if (!email) { alert("Renseignez d'abord votre adresse e-mail."); return; }
@@ -653,7 +619,7 @@
       if (city) document.getElementById("userCity").value = city;
       updateAccountUI();
       closeModal("modalAccount");
-      alert("Compte sécurisé activé ! Vous pouvez maintenant publier et répondre aux annonces en toute sécurité.");
+      alert("Compte sécurisé activé !");
     }
 
     function updateAccountUI() {
@@ -667,11 +633,10 @@
       }
     }
 
-    /* --- DÉPARTEMENT & VACANCES --- */
     function syncDepartment() {
       const sel = document.getElementById("deptSelect");
       const opt = sel.options[sel.selectedIndex];
-      const text = opt.value + " — " + opt.dataset.name;
+      const text = `${opt.value} — ${opt.dataset.name}`;
       const zone = opt.dataset.zone;
       document.querySelectorAll(".deptDisplay").forEach(el => el.textContent = text);
       document.getElementById("zoneLabel").textContent = zone;
@@ -685,7 +650,8 @@
       const list = document.getElementById("vacList");
       list.innerHTML = "";
 
-      (VACATIONS[zone] || []).filter(v => v.name.toLowerCase().includes(filter)).forEach(v => {
+      const items = VACATIONS[zone] || VACATIONS["Zone A"];
+      items.filter(v => v.name.toLowerCase().includes(filter)).forEach(v => {
         const div = document.createElement("div");
         div.className = "result-card";
         div.style.display = "flex";
@@ -705,15 +671,6 @@
       });
     }
 
-    /* --- SEMAINES PAIRES / IMPAIRES --- */
-    function getISOWeek(dateObj) {
-      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
-      const dayNum = d.getUTCDay() || 7;
-      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-    }
-
     function generateEvenOddWeeks() {
       const startStr = document.getElementById("piStart").value;
       const endStr = document.getElementById("piEnd").value;
@@ -730,30 +687,27 @@
       let count = 0;
 
       while (cur <= end) {
-        // On place un repère chaque lundi (ou le 1er jour de la période)
-        if (cur.getDay() === 1 || cur.toISOString().split("T")[0] === startStr) {
-          const w = getISOWeek(cur);
-          const isEven = w % 2 === 0;
-          const dateIso = cur.toISOString().split("T")[0];
-          events.push({
-            id: Date.now() + Math.random(),
-            date: dateIso,
-            start: "08:00",
-            end: "20:00",
-            title: `S${w} (${isEven ? "Paire" : "Impaire"}) — ${isEven ? evenLbl : oddLbl}`,
-            place: "Planning alterné",
-            cat: "planning"
-          });
-          count++;
-        }
+        const w = getISOWeek(cur);
+        const isEven = w % 2 === 0;
+        const parityText = isEven ? "Paire" : "Impaire";
+        const dateIso = cur.toISOString().split("T")[0];
+        events.push({
+          id: Date.now() + Math.random(),
+          date: dateIso,
+          start: "08:00",
+          end: "20:00",
+          title: `S${w} (${parityText}) — ${isEven ? evenLbl : oddLbl}`,
+          place: "Planning alterné",
+          cat: "planning"
+        });
+        count++;
         cur.setDate(cur.getDate() + 1);
       }
 
       saveAndRenderEvents();
-      alert(count + " semaines placées automatiquement dans votre planning !");
+      alert(`${count} jours de garde placés automatiquement sur la période choisie.`);
     }
 
-    /* --- GESTION DES CRÉNEAUX --- */
     function prefillSlot(title, place, cat) {
       document.getElementById("slotTitle").value = title;
       document.getElementById("slotPlace").value = place;
@@ -793,27 +747,59 @@
       renderEvents();
     }
 
+    function matchesSearchTerm(text, rawFilter) {
+      const f = rawFilter.trim().toLowerCase();
+      if (!f) return true;
+      const lower = text.toLowerCase();
+      // Distingue exactement "paire" de "impaire"
+      if (f === "paire" || f === "semaine paire") {
+        return lower.includes("(paire)") || lower.includes(" paire");
+      }
+      if (f === "impaire" || f === "semaine impaire") {
+        return lower.includes("(impaire)") || lower.includes(" impaire");
+      }
+      return lower.includes(f);
+    }
+
+    function matchesViewPeriod(dateStr) {
+      if (currentView === "liste" || currentView === "annee") return true;
+      const now = new Date();
+      const d = new Date(dateStr + "T12:00:00");
+      if (currentView === "jour") {
+        return dateStr === now.toISOString().split("T")[0];
+      }
+      if (currentView === "semaine") {
+        return getISOWeek(d) === getISOWeek(now) && d.getFullYear() === now.getFullYear();
+      }
+      if (currentView === "mois") {
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      }
+      return true;
+    }
+
     function renderEvents() {
-      const filter = document.getElementById("planFilter").value.toLowerCase();
+      const filter = document.getElementById("planFilter").value;
       const list = document.getElementById("eventList");
       list.innerHTML = "";
 
-      const filtered = events.filter(e =>
-        (e.title + " " + e.place + " " + e.date).toLowerCase().includes(filter)
-      );
+      const filtered = events.filter(e => {
+        const hay = `${e.title} ${e.place} ${e.date} S${getISOWeek(new Date(e.date + "T12:00:00"))}`;
+        return matchesViewPeriod(e.date) && matchesSearchTerm(hay, filter);
+      });
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="event-meta" style="text-align:center; padding:10px;">Aucun créneau affiché pour le moment.</div>`;
+        list.innerHTML = `<div class="event-meta" style="text-align:center; padding:10px;">Aucun créneau sur cette vue/filtre. Passez sur « Liste » ou « Mois » pour tout voir.</div>`;
         return;
       }
 
       filtered.forEach(e => {
+        const wNum = getISOWeek(new Date(e.date + "T12:00:00"));
         const div = document.createElement("div");
         div.className = "event-item " + e.cat;
         div.innerHTML = `
           <div>
             <strong>${e.title}</strong>
-            <div class="event-meta">📅 ${e.date} • ⏰ ${e.start} - ${e.end} ${e.place ? "• 📍 " + e.place : ""}</div>
+            <div class="event-meta">📅 ${e.date} (S${wNum}) • ⏰ ${e.start} - ${e.end} ${e.place ? "• 📍 " + e.place : ""}</div>
           </div>
           <button class="btn-del" onclick="deleteEvent(${e.id})">✕</button>
         `;
@@ -821,11 +807,10 @@
       });
     }
 
-    /* --- BLOC BLEU ROI : ADMINISTRATIF LOCALISÉ --- */
     function showAdminInfo(type) {
       const sel = document.getElementById("deptSelect");
       const opt = sel.options[sel.selectedIndex];
-      const dept = opt.value + " " + opt.dataset.name;
+      const dept = `${opt.value} ${opt.dataset.name}`;
       const city = opt.dataset.city;
       const box = document.getElementById("adminResult");
 
@@ -856,13 +841,12 @@
       }
     }
 
-    /* --- BLOC ORANGE : SOINS & SANTÉ --- */
     function searchHealth(preset) {
       if (preset) document.getElementById("healthQuery").value = preset;
       const q = document.getElementById("healthQuery").value.trim() || "Médecin";
       const sel = document.getElementById("deptSelect");
       const opt = sel.options[sel.selectedIndex];
-      const dept = opt.value + " " + opt.dataset.name;
+      const dept = `${opt.value} ${opt.dataset.name}`;
       const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(q + " " + dept)}`;
 
       document.getElementById("healthResult").innerHTML = `
@@ -877,13 +861,12 @@
       `;
     }
 
-    /* --- BLOC VIOLET : SORTIES & LOISIRS --- */
     function searchLeisure(preset) {
       if (preset) document.getElementById("leisureQuery").value = preset;
       const q = document.getElementById("leisureQuery").value.trim() || "Sorties famille";
       const sel = document.getElementById("deptSelect");
       const opt = sel.options[sel.selectedIndex];
-      const dept = opt.value + " " + opt.dataset.name;
+      const dept = `${opt.value} ${opt.dataset.name}`;
       const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(q + " " + dept)}`;
 
       document.getElementById("leisureResult").innerHTML = `
@@ -898,10 +881,9 @@
       `;
     }
 
-    /* --- BLOC VERT : ENTRAIDE, DISTANCE, COMPTEUR & CONTACT MASQUÉ --- */
     function saveAlertPrefs(showMsg) {
       localStorage.setItem("zarma_alert_keywords", document.getElementById("alertKeywords").value);
-      if (showMsg) alert("Alertes enregistrées ! Vous recevrez un mail dès qu'un don correspondant apparaît près de chez vous.");
+      if (showMsg) alert("Alertes enregistrées !");
     }
 
     function toggleAlerts() {
@@ -925,20 +907,9 @@
       const city = document.getElementById("adCity").value.trim() || userAccount.city || "Commune non précisée";
       const km = parseInt(document.getElementById("adKm").value || "5", 10);
       const desc = document.getElementById("adDesc").value.trim();
-
       if (!title) { alert("Indiquez le titre de votre don ou entraide."); return; }
 
-      ads.unshift({
-        id: Date.now(),
-        title,
-        city,
-        km,
-        desc,
-        status: "À donner",
-        interested: 0,
-        ownerEmail: userAccount.email,
-        isMine: true
-      });
+      ads.unshift({ id: Date.now(), title, city, km, desc, status: "À donner", interested: 0 });
       localStorage.setItem("zarma_ads", JSON.stringify(ads));
       document.getElementById("adTitle").value = "";
       document.getElementById("adDesc").value = "";
@@ -977,7 +948,7 @@
       }
       document.getElementById("replyMessage").value = "";
       closeModal("modalReply");
-      alert("Message envoyé directement sur la boîte mail du donneur avec vos coordonnées sécurisées ! Le compteur d'intéressés a été mis à jour.");
+      alert("Message envoyé en masqué sur la boîte mail du donneur !");
     }
 
     function renderAds() {
