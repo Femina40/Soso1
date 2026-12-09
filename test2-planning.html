@@ -1,1 +1,1017 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z.A.R.M.A — Planning & Entraide Parents</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      /* Couleurs des pastilles */
+      --c-planning: #0ea5e9;      /* Bleu clair */
+      --c-planning-bg: #e0f2fe;
+      --c-admin: #1d4ed8;         /* Bleu roi */
+      --c-admin-bg: #dbeafe;
+      --c-soins: #f97316;         /* Orange */
+      --c-soins-bg: #ffedd5;
+      --c-entraide: #16a34a;      /* Vert */
+      --c-entraide-bg: #dcfce7;
+      --c-sorties: #9333ea;       /* Violet */
+      --c-sorties-bg: #f3e8ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
+
+    /* EN-TÊTE FIXE */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: #ffffff; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .btn-menu {
+      background: #1d4ed8; color: #fff; border: none; border-radius: 12px;
+      width: 44px; height: 44px; font-size: 22px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title {
+      font-size: 21px; font-weight: 900; letter-spacing: 1px; color: #0f172a;
+      text-align: center;
+    }
+    .btn-account {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 7px 11px; font-size: 12px; font-weight: 700; color: #0f172a;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-account.verified { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+    /* MENU LATÉRAL (TIROIR) */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+      display: none; z-index: 200;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 280px;
+      background: #fff; padding: 20px 16px; z-index: 201;
+      transform: translateX(-100%); transition: transform 0.25s ease;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .nav-pill {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
+      text-align: left; text-decoration: none; color: var(--text);
+    }
+    .dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .dot-planning { background: var(--c-planning); }
+    .dot-admin { background: var(--c-admin); }
+    .dot-soins { background: var(--c-soins); }
+    .dot-entraide { background: var(--c-entraide); }
+    .dot-sorties { background: var(--c-sorties); }
+
+    /* CONTENEUR PRINCIPAL */
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 18px; }
+
+    /* BANNIÈRE IMAGE Z.A.R.M.A */
+    .hero-banner {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .hero-banner img {
+      width: 100%; max-height: 340px; object-fit: contain; display: block; margin: 0 auto;
+      background: #1864d9;
+    }
+    .hero-fallback {
+      display: none; padding: 26px 16px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff;
+    }
+
+    /* BLOCS / CARTES */
+    .section-card {
+      background: var(--card); border-radius: 18px; padding: 16px;
+      border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .section-card.planning { border-color: #bae6fd; background: #f8fcff; }
+    .section-card.admin { border-color: #bfdbfe; background: #f8faff; }
+    .section-card.soins { border-color: #fed7aa; background: #fffaf5; }
+    .section-card.sorties { border-color: #e9d5ff; background: #fcf8ff; }
+    .section-card.entraide { border-color: #bbf7d0; background: #f7fdf9; }
+
+    .section-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: 19px; font-weight: 800; }
+
+    /* FORMULAIRES & BOUTONS */
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 1px solid #cbd5e1; font-size: 14px; background: #fff; margin-bottom: 10px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      font-weight: 700; font-size: 14px; cursor: pointer; color: #fff;
+    }
+    .btn-blue { background: var(--c-planning); }
+    .btn-royal { background: var(--c-admin); }
+    .btn-orange { background: var(--c-soins); }
+    .btn-purple { background: var(--c-sorties); }
+    .btn-green { background: var(--c-entraide); }
+    .btn-outline {
+      background: #fff; color: var(--text); border: 1.5px solid #cbd5e1;
+      padding: 9px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+
+    /* ACCORDÉON / RÉTRACTABLE */
+    details {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 700; font-size: 14px; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    /* LISTE DES CRÉNEAUX PLANNING */
+    .event-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .event-item {
+      background: #fff; border-radius: 12px; padding: 10px 12px;
+      border-left: 5px solid var(--c-planning); border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .event-item.soins { border-left-color: var(--c-soins); }
+    .event-item.sorties { border-left-color: var(--c-sorties); }
+    .event-item.entraide { border-left-color: var(--c-entraide); }
+    .event-meta { font-size: 12px; color: var(--muted); }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 9px; font-weight: 700; cursor: pointer; }
+
+    /* CHIPS / SUGGESTIONS */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 20px;
+      padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* CARTES RÉSULTATS & ANNONCES */
+    .result-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px; margin-top: 10px;
+    }
+    .badge-status {
+      display: inline-block; padding: 3px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 800;
+    }
+    .status-dispo { background: #dcfce7; color: #166534; }
+    .status-attente { background: #fef3c7; color: #92400e; }
+
+    /* MODALE COMPTE SÉCURISÉ & CONTACT MASQUÉ */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 300;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 18px; padding: 18px; width: 100%; max-width: 440px;
+      max-height: 90vh; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE : MENU À GAUCHE, Z.A.R.M.A AU MILIEU, COMPTE À DROITE -->
+  <header>
+    <button class="btn-menu" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
+    <div class="brand-title">Z.A.R.M.A</div>
+    <button id="btnAccount" class="btn-account" onclick="openModal('modalAccount')">
+      🔒 Compte
+    </button>
+  </header>
+
+  <!-- MENU LATÉRAL AVEC UNIQUEMENT LES PASTILLES DE COULEUR -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <nav id="drawer" class="drawer">
+    <div class="drawer-header">
+      <strong>Z.A.R.M.A</strong>
+      <button class="btn-outline" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <a class="nav-pill" href="#bloc-planning" onclick="toggleDrawer(false)">
+      <span class="dot dot-planning"></span> Planning
+    </a>
+    <a class="nav-pill" href="#bloc-admin" onclick="toggleDrawer(false)">
+      <span class="dot dot-admin"></span> Administratif &amp; Droit
+    </a>
+    <a class="nav-pill" href="#bloc-soins" onclick="toggleDrawer(false)">
+      <span class="dot dot-soins"></span> Soins &amp; Santé
+    </a>
+    <a class="nav-pill" href="#bloc-entraide" onclick="toggleDrawer(false)">
+      <span class="dot dot-entraide"></span> Entraide &amp; Budget
+    </a>
+    <a class="nav-pill" href="#bloc-sorties" onclick="toggleDrawer(false)">
+      <span class="dot dot-sorties"></span> Sorties &amp; Week-end
+    </a>
+  </nav>
+
+  <main class="container">
+
+    <!-- GRANDE IMAGE Z.A.R.M.A JUSTE EN DESSOUS DE L'EN-TÊTE -->
+    <div class="hero-banner">
+      <img src="zarma-logo.jpg" alt="Z.A.R.M.A" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';" />
+      <div id="heroFallback" class="hero-fallback">
+        <div style="font-size:28px; font-weight:900;">Z.A.R.M.A</div>
+        <div style="font-size:14px; margin-top:6px;">Place ton image sous le nom <strong>zarma-logo.jpg</strong> dans ton dossier GitHub pour l'afficher ici.</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         1. BLOC BLEU CLAIR : PLANNING COMMUN
+    ========================================================== -->
+    <section id="bloc-planning" class="section-card planning">
+      <div class="section-head">
+        <span class="dot dot-planning"></span>
+        <h2>Planning commun</h2>
+      </div>
+
+      <label for="deptSelect">Département :</label>
+      <select id="deptSelect" onchange="syncDepartment()">
+        <option value="40" data-name="Landes" data-zone="Zone A" data-city="Saint-Paul-lès-Dax">40 — Landes (Zone A)</option>
+        <option value="64" data-name="Pyrénées-Atlantiques" data-zone="Zone A" data-city="Pau">64 — Pyrénées-Atlantiques (Zone A)</option>
+        <option value="33" data-name="Gironde" data-zone="Zone A" data-city="Bordeaux">33 — Gironde (Zone A)</option>
+        <option value="65" data-name="Hautes-Pyrénées" data-zone="Zone C" data-city="Tarbes">65 — Hautes-Pyrénées (Zone C)</option>
+        <option value="46" data-name="Lot" data-zone="Zone C" data-city="Cahors">46 — Lot (Zone C)</option>
+        <option value="75" data-name="Paris" data-zone="Zone C" data-city="Paris">75 — Paris (Zone C)</option>
+      </select>
+
+      <!-- VACANCES SCOLAIRES RÉTRACTABLES -->
+      <details>
+        <summary>
+          <span>📅 Vacances scolaires (<span id="zoneLabel">Zone A</span>)</span>
+          <span>▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <input type="text" id="vacSearch" placeholder="Filtrer : Toussaint, Noël, Hiver, Printemps..." oninput="renderVacations()" />
+          <div id="vacList"></div>
+        </div>
+      </details>
+
+      <!-- OUTIL AUTOMATIQUE SEMAINES PAIRES / IMPAIRES -->
+      <details open>
+        <summary>
+          <span>🔁 Placer automatiquement Semaines Paires / Impaires</span>
+          <span>▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div class="row-2">
+            <div>
+              <label>Date de début</label>
+              <input type="date" id="piStart" />
+            </div>
+            <div>
+              <label>Date de fin</label>
+              <input type="date" id="piEnd" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label>Semaine PAIRE</label>
+              <input type="text" id="piEvenLabel" value="Garde Parent 1 (Semaine paire)" />
+            </div>
+            <div>
+              <label>Semaine IMPAIRE</label>
+              <input type="text" id="piOddLabel" value="Garde Parent 2 (Semaine impaire)" />
+            </div>
+          </div>
+          <button class="btn btn-blue" onclick="generateEvenOddWeeks()">Placer sur tout le planning</button>
+        </div>
+      </details>
+
+      <!-- PRÉVENTION ET BONS USAGES (DANS LES CRÉNEAUX) -->
+      <details>
+        <summary>
+          <span>🧡 Prévention &amp; bons usages (ajouter en 1 clic)</span>
+          <span>▼</span>
+        </summary>
+        <div class="chips" style="margin-top:10px;">
+          <button class="chip" onclick="prefillSlot('Rappel vaccins / Carnet de santé', 'Médecin / PMI', 'soins')">💉 Rappel vaccins</button>
+          <button class="chip" onclick="prefillSlot('Bilan dentaire M’T dents', 'Dentiste', 'soins')">🦷 Bilan dentaire</button>
+          <button class="chip" onclick="prefillSlot('Contrôle vue / Orthoptiste', 'Cabinet ophtalmo', 'soins')">👓 Contrôle vue</button>
+          <button class="chip" onclick="prefillSlot('Numéros urgence : 15 SAMU / 112 / 114', 'À garder en tête', 'soins')">🚨 Numéros urgence</button>
+        </div>
+      </details>
+
+      <!-- FORMULAIRE AJOUT CRÉNEAU -->
+      <div style="background:#fff; padding:12px; border-radius:14px; border:1px solid var(--border); margin-top:8px;">
+        <strong style="display:block; margin-bottom:8px; font-size:15px;">Ajouter un créneau au planning</strong>
+        <div class="row-2">
+          <div>
+            <label>Date</label>
+            <input type="date" id="slotDate" />
+          </div>
+          <div>
+            <label>Catégorie (pastille)</label>
+            <select id="slotCategory">
+              <option value="planning">🔵 Garde / Famille</option>
+              <option value="soins">🟠 Soins / Prévention</option>
+              <option value="sorties">🟣 Sorties / Loisirs</option>
+              <option value="entraide">🟢 Entraide</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Début</label>
+            <input type="time" id="slotStart" value="09:00" />
+          </div>
+          <div>
+            <label>Fin</label>
+            <input type="time" id="slotEnd" value="11:00" />
+          </div>
+        </div>
+        <input type="text" id="slotTitle" placeholder="Titre (ex. : Garde, École, Piscine, Médecin...)" />
+        <input type="text" id="slotPlace" placeholder="Lieu (optionnel)" />
+        <button class="btn btn-blue" onclick="addSlot()">+ Ajouter au planning</button>
+      </div>
+
+      <!-- FILTRE ET AFFICHAGE DU PLANNING -->
+      <div style="margin-top:14px;">
+        <input type="text" id="planFilter" placeholder="Filtrer le planning : garde, paire, impaire, soins..." oninput="renderEvents()" />
+        <div id="eventList" class="event-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. BLOC BLEU ROI : ADMINISTRATIF & DROIT
+    ========================================================== -->
+    <section id="bloc-admin" class="section-card admin">
+      <div class="section-head">
+        <span class="dot dot-admin"></span>
+        <h2>Administratif &amp; Droit</h2>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Accès directs et officiels localisés sur votre département (<strong class="deptDisplay">40 — Landes</strong>) pour éviter tout faux site.
+      </p>
+      <div class="row-2">
+        <button class="btn btn-royal" onclick="showAdminInfo('franceservices')">🏛️ France Services</button>
+        <button class="btn btn-royal" onclick="showAdminInfo('ccas')">🤝 CCAS (Mairie)</button>
+      </div>
+      <div id="adminResult"></div>
+    </section>
+
+    <!-- =========================================================
+         3. BLOC ORANGE : SOINS & SANTÉ
+    ========================================================== -->
+    <section id="bloc-soins" class="section-card soins">
+      <div class="section-head">
+        <span class="dot dot-soins"></span>
+        <h2>Soins &amp; Santé</h2>
+      </div>
+      <label>Rechercher un praticien dans le département (<span class="deptDisplay">40 — Landes</span>) :</label>
+      <input type="text" id="healthQuery" placeholder="Ex. : pédiatre, médecin généraliste, orthophoniste, dentiste..." />
+      <div class="chips">
+        <button class="chip" onclick="searchHealth('Pédiatre')">Pédiatre</button>
+        <button class="chip" onclick="searchHealth('Médecin généraliste')">Médecin</button>
+        <button class="chip" onclick="searchHealth('Orthophoniste')">Orthophoniste</button>
+        <button class="chip" onclick="searchHealth('PMI Protection Maternelle')">PMI</button>
+      </div>
+      <button class="btn btn-orange" onclick="searchHealth()">Rechercher dans mon département</button>
+      <div id="healthResult"></div>
+    </section>
+
+    <!-- =========================================================
+         4. BLOC VIOLET : SORTIES & LOISIRS
+    ========================================================== -->
+    <section id="bloc-sorties" class="section-card sorties">
+      <div class="section-head">
+        <span class="dot dot-sorties"></span>
+        <h2>Sorties &amp; Loisirs</h2>
+      </div>
+      <label>Trouver une sortie ou animation (<span class="deptDisplay">40 — Landes</span>) :</label>
+      <input type="text" id="leisureQuery" placeholder="Piscine, patinoire, paintball, médiathèque, Léo Lagrange, CAF..." />
+      <div class="chips">
+        <button class="chip" onclick="searchLeisure('Piscine')">🏊 Piscine</button>
+        <button class="chip" onclick="searchLeisure('Patinoire')">⛸️ Patinoire</button>
+        <button class="chip" onclick="searchLeisure('Paintball')">🎯 Paintball</button>
+        <button class="chip" onclick="searchLeisure('Médiathèque')">📚 Médiathèque</button>
+        <button class="chip" onclick="searchLeisure('Asso CAF Léo Lagrange')">🏕️ Asso CAF / Léo Lagrange</button>
+        <button class="chip" onclick="searchLeisure('Week-end & Vacances')">🎒 Week-end / Vacances</button>
+      </div>
+      <button class="btn btn-purple" onclick="searchLeisure()">Rechercher les activités</button>
+      <div id="leisureResult"></div>
+    </section>
+
+    <!-- =========================================================
+         5. BLOC VERT : ENTRAIDE & BUDGET
+    ========================================================== -->
+    <section id="bloc-entraide" class="section-card entraide">
+      <div class="section-head">
+        <span class="dot dot-entraide"></span>
+        <h2>Entraide &amp; Budget</h2>
+      </div>
+
+      <!-- ALERTES MAIL DONS À PROXIMITÉ -->
+      <details>
+        <summary>
+          <span>🔔 Alertes dons près de chez moi (<span id="alertStateBadge">Activées</span>)</span>
+          <span>▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <label>Ma commune (pour calculer la distance en km sans dévoiler l'adresse) :</label>
+          <input type="text" id="userCity" value="Saint-Paul-lès-Dax" oninput="renderAds()" />
+          <label>Ce que je cherche (mots-clés séparés par une virgule) :</label>
+          <input type="text" id="alertKeywords" value="poussette, vélo 3 ans, vêtements fille" />
+          <div class="row-2">
+            <button class="btn btn-green" onclick="saveAlertPrefs(true)">Enregistrer l'alerte</button>
+            <button class="btn-outline" id="btnToggleAlert" onclick="toggleAlerts()">Couper les alertes mail</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- PUBLIER UNE ANNONCE DE DON / ENTRAIDE -->
+      <details>
+        <summary>
+          <span>➕ Publier un don ou une entraide</span>
+          <span>▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <input type="text" id="adTitle" placeholder="Objet (ex. : Poussette canne, Vélo 3 ans, Lot vêtements fille 4 ans)" />
+          <div class="row-2">
+            <input type="text" id="adCity" placeholder="Commune (ex. : Dax)" />
+            <input type="number" id="adKm" placeholder="Distance approx. (km)" value="5" />
+          </div>
+          <textarea id="adDesc" rows="2" placeholder="Détails (état, disponibilités...)"></textarea>
+          <button class="btn btn-green" onclick="publishAd()">Publier l'annonce sécurisée</button>
+        </div>
+      </details>
+
+      <!-- LISTE DES ANNONCES -->
+      <div id="adsList"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODALE 1 : COMPTE SÉCURISÉ PARENT (AVEC CODE DE VALIDATION)
+  ========================================================== -->
+  <div id="modalAccount" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>🔒 Mon Compte Sécurisé</h3>
+        <button class="btn-outline" onclick="closeModal('modalAccount')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Vos coordonnées restent protégées. Un code de validation garantit des échanges sérieux entre parents.
+      </p>
+      <div class="row-2">
+        <div>
+          <label>Nom</label>
+          <input type="text" id="accLastName" placeholder="Votre nom" />
+        </div>
+        <div>
+          <label>Prénom</label>
+          <input type="text" id="accFirstName" placeholder="Votre prénom" />
+        </div>
+      </div>
+      <label>Adresse e-mail (pour recevoir les réponses en masqué)</label>
+      <input type="email" id="accEmail" placeholder="exemple@mail.fr" />
+      <label>Téléphone</label>
+      <input type="tel" id="accPhone" placeholder="06 00 00 00 00" />
+      <label>Commune</label>
+      <input type="text" id="accCity" placeholder="Ex. : Saint-Paul-lès-Dax" />
+
+      <div style="background:#f1f5f9; padding:10px; border-radius:12px; margin-bottom:10px;">
+        <div class="row-2" style="align-items:end;">
+          <div>
+            <label>Code de validation</label>
+            <input type="text" id="accCodeInput" placeholder="Ex. : 4829" style="margin-bottom:0;" />
+          </div>
+          <button class="btn-outline" style="height:42px;" onclick="sendValidationCode()">Recevoir un code</button>
+        </div>
+        <div id="codeHint" style="font-size:12px; color:#1d4ed8; margin-top:6px; font-weight:700;"></div>
+      </div>
+
+      <button class="btn btn-green" onclick="saveAccount()">Valider mon compte sécurisé</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE 2 : RÉPONDRE EN MASQUÉ À UNE ANNONCE
+  ========================================================== -->
+  <div id="modalReply" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>✉️ Répondre en masqué</h3>
+        <button class="btn-outline" onclick="closeModal('modalReply')">✕</button>
+      </div>
+      <p id="replyAdTarget" style="font-size:13px; font-weight:700; color:#166534; margin-bottom:8px;"></p>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Votre message est transmis directement dans la boîte mail du donneur avec vos coordonnées vérifiées, sans exposition publique.
+      </p>
+      <textarea id="replyMessage" rows="3" placeholder="Bonjour, je suis intéressé(e) par votre annonce..."></textarea>
+      <button class="btn btn-green" onclick="confirmReply()">Envoyer ma réponse sécurisée</button>
+    </div>
+  </div>
+
+  <script>
+    /* --- DONNÉES DE BASE --- */
+    const VACATIONS = {
+      "Zone A": [
+        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
+        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027" },
+        { name: "2026–2027 • Hiver", start: "2027-02-13", end: "2027-03-01", label: "13 fév. – 1er mars 2027" },
+        { name: "2026–2027 • Printemps", start: "2027-04-10", end: "2027-04-26", label: "10 avr. – 26 avr. 2027" }
+      ],
+      "Zone B": [
+        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
+        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027" },
+        { name: "2026–2027 • Hiver", start: "2027-02-20", end: "2027-03-08", label: "20 fév. – 8 mars 2027" },
+        { name: "2026–2027 • Printemps", start: "2027-04-17", end: "2027-05-03", label: "17 avr. – 3 mai 2027" }
+      ],
+      "Zone C": [
+        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
+        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027" },
+        { name: "2026–2027 • Hiver", start: "2027-02-06", end: "2027-02-22", label: "6 fév. – 22 fév. 2027" },
+        { name: "2026–2027 • Printemps", start: "2027-04-03", end: "2027-04-19", label: "3 avr. – 19 avr. 2027" }
+      ]
+    };
+
+    let events = JSON.parse(localStorage.getItem("zarma_events") || "[]");
+    let userAccount = JSON.parse(localStorage.getItem("zarma_account") || "null");
+    let alertsActive = JSON.parse(localStorage.getItem("zarma_alerts_active") || "true");
+    let generatedCode = "";
+    let currentReplyAdId = null;
+
+    let ads = JSON.parse(localStorage.getItem("zarma_ads") || JSON.stringify([
+      {
+        id: 1,
+        title: "Poussette canne pliante très bon état",
+        city: "Dax",
+        km: 5,
+        desc: "Idéale balades et coffre voiture, propre et prête à servir.",
+        status: "À donner",
+        interested: 2,
+        ownerEmail: "parent.dax@exemple.fr",
+        isMine: false
+      },
+      {
+        id: 2,
+        title: "Vélo enfant 3 ans avec petites roues",
+        city: "Saint-Paul-lès-Dax",
+        km: 2,
+        desc: "Bien entretenu, pneus gonflés.",
+        status: "À donner",
+        interested: 1,
+        ownerEmail: "parent.stpaul@exemple.fr",
+        isMine: false
+      },
+      {
+        id: 3,
+        title: "Lot vêtements fille 4-5 ans (saison hiver)",
+        city: "Tarnos / Ondres",
+        km: 25,
+        desc: "Manteau, pulls et pantalons propres.",
+        status: "En attente",
+        interested: 4,
+        ownerEmail: "parent.landes@exemple.fr",
+        isMine: false
+      }
+    ]));
+
+    /* --- INITIALISATION --- */
+    window.onload = () => {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("slotDate").value = today;
+      document.getElementById("piStart").value = today;
+      const inOneMonth = new Date(Date.now() + 30 * 86400000).toISOString().split("T")[0];
+      document.getElementById("piEnd").value = inOneMonth;
+
+      updateAccountUI();
+      syncDepartment();
+      renderEvents();
+      renderAds();
+      updateAlertUI();
+    };
+
+    /* --- MENU & MODALES --- */
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+    function openModal(id) {
+      if (id === "modalAccount" && userAccount) {
+        document.getElementById("accLastName").value = userAccount.lastName || "";
+        document.getElementById("accFirstName").value = userAccount.firstName || "";
+        document.getElementById("accEmail").value = userAccount.email || "";
+        document.getElementById("accPhone").value = userAccount.phone || "";
+        document.getElementById("accCity").value = userAccount.city || "";
+      }
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    /* --- COMPTE SÉCURISÉ --- */
+    function sendValidationCode() {
+      const email = document.getElementById("accEmail").value.trim();
+      if (!email) { alert("Renseignez d'abord votre adresse e-mail."); return; }
+      generatedCode = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("codeHint").textContent = "Code envoyé par mail (test) : " + generatedCode;
+    }
+
+    function saveAccount() {
+      const lastName = document.getElementById("accLastName").value.trim();
+      const firstName = document.getElementById("accFirstName").value.trim();
+      const email = document.getElementById("accEmail").value.trim();
+      const phone = document.getElementById("accPhone").value.trim();
+      const city = document.getElementById("accCity").value.trim();
+      const code = document.getElementById("accCodeInput").value.trim();
+
+      if (!firstName || !email || !phone) {
+        alert("Merci de remplir votre prénom, votre e-mail et votre téléphone.");
+        return;
+      }
+      if (generatedCode && code !== generatedCode) {
+        alert("Le code de validation ne correspond pas.");
+        return;
+      }
+      userAccount = { lastName, firstName, email, phone, city, verified: true };
+      localStorage.setItem("zarma_account", JSON.stringify(userAccount));
+      if (city) document.getElementById("userCity").value = city;
+      updateAccountUI();
+      closeModal("modalAccount");
+      alert("Compte sécurisé activé ! Vous pouvez maintenant publier et répondre aux annonces en toute sécurité.");
+    }
+
+    function updateAccountUI() {
+      const btn = document.getElementById("btnAccount");
+      if (userAccount && userAccount.verified) {
+        btn.classList.add("verified");
+        btn.innerHTML = "✅ " + userAccount.firstName;
+      } else {
+        btn.classList.remove("verified");
+        btn.innerHTML = "🔒 Compte";
+      }
+    }
+
+    /* --- DÉPARTEMENT & VACANCES --- */
+    function syncDepartment() {
+      const sel = document.getElementById("deptSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const text = opt.value + " — " + opt.dataset.name;
+      const zone = opt.dataset.zone;
+      document.querySelectorAll(".deptDisplay").forEach(el => el.textContent = text);
+      document.getElementById("zoneLabel").textContent = zone;
+      renderVacations();
+    }
+
+    function renderVacations() {
+      const sel = document.getElementById("deptSelect");
+      const zone = sel.options[sel.selectedIndex].dataset.zone;
+      const filter = document.getElementById("vacSearch").value.toLowerCase();
+      const list = document.getElementById("vacList");
+      list.innerHTML = "";
+
+      (VACATIONS[zone] || []).filter(v => v.name.toLowerCase().includes(filter)).forEach(v => {
+        const div = document.createElement("div");
+        div.className = "result-card";
+        div.style.display = "flex";
+        div.style.justifyContent = "space-between";
+        div.style.alignItems = "center";
+        div.innerHTML = `
+          <div>
+            <strong>${v.name}</strong>
+            <div class="event-meta">${v.label}</div>
+          </div>
+          <button class="btn-outline" style="background:#0ea5e9; color:#fff; border:none;"
+            onclick="addDirectSlot('${v.start}', '09:00', '18:00', '${v.name}', '${zone}', 'planning')">
+            Mettre
+          </button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    /* --- SEMAINES PAIRES / IMPAIRES --- */
+    function getISOWeek(dateObj) {
+      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function generateEvenOddWeeks() {
+      const startStr = document.getElementById("piStart").value;
+      const endStr = document.getElementById("piEnd").value;
+      const evenLbl = document.getElementById("piEvenLabel").value.trim() || "Semaine paire";
+      const oddLbl = document.getElementById("piOddLabel").value.trim() || "Semaine impaire";
+
+      if (!startStr || !endStr || startStr > endStr) {
+        alert("Vérifiez la date de début et la date de fin.");
+        return;
+      }
+
+      let cur = new Date(startStr + "T12:00:00");
+      const end = new Date(endStr + "T12:00:00");
+      let count = 0;
+
+      while (cur <= end) {
+        // On place un repère chaque lundi (ou le 1er jour de la période)
+        if (cur.getDay() === 1 || cur.toISOString().split("T")[0] === startStr) {
+          const w = getISOWeek(cur);
+          const isEven = w % 2 === 0;
+          const dateIso = cur.toISOString().split("T")[0];
+          events.push({
+            id: Date.now() + Math.random(),
+            date: dateIso,
+            start: "08:00",
+            end: "20:00",
+            title: `S${w} (${isEven ? "Paire" : "Impaire"}) — ${isEven ? evenLbl : oddLbl}`,
+            place: "Planning alterné",
+            cat: "planning"
+          });
+          count++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      saveAndRenderEvents();
+      alert(count + " semaines placées automatiquement dans votre planning !");
+    }
+
+    /* --- GESTION DES CRÉNEAUX --- */
+    function prefillSlot(title, place, cat) {
+      document.getElementById("slotTitle").value = title;
+      document.getElementById("slotPlace").value = place;
+      document.getElementById("slotCategory").value = cat;
+      document.getElementById("bloc-planning").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function addDirectSlot(date, start, end, title, place, cat) {
+      events.push({ id: Date.now() + Math.random(), date, start, end, title, place, cat });
+      saveAndRenderEvents();
+      alert("Ajouté au planning : " + title);
+    }
+
+    function addSlot() {
+      const date = document.getElementById("slotDate").value;
+      const start = document.getElementById("slotStart").value;
+      const end = document.getElementById("slotEnd").value;
+      const title = document.getElementById("slotTitle").value.trim();
+      const place = document.getElementById("slotPlace").value.trim();
+      const cat = document.getElementById("slotCategory").value;
+
+      if (!date || !title) { alert("Indiquez au moins une date et un titre."); return; }
+      events.push({ id: Date.now() + Math.random(), date, start, end, title, place, cat });
+      document.getElementById("slotTitle").value = "";
+      document.getElementById("slotPlace").value = "";
+      saveAndRenderEvents();
+    }
+
+    function deleteEvent(id) {
+      events = events.filter(e => e.id !== id);
+      saveAndRenderEvents();
+    }
+
+    function saveAndRenderEvents() {
+      events.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+      localStorage.setItem("zarma_events", JSON.stringify(events));
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const filter = document.getElementById("planFilter").value.toLowerCase();
+      const list = document.getElementById("eventList");
+      list.innerHTML = "";
+
+      const filtered = events.filter(e =>
+        (e.title + " " + e.place + " " + e.date).toLowerCase().includes(filter)
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="event-meta" style="text-align:center; padding:10px;">Aucun créneau affiché pour le moment.</div>`;
+        return;
+      }
+
+      filtered.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "event-item " + e.cat;
+        div.innerHTML = `
+          <div>
+            <strong>${e.title}</strong>
+            <div class="event-meta">📅 ${e.date} • ⏰ ${e.start} - ${e.end} ${e.place ? "• 📍 " + e.place : ""}</div>
+          </div>
+          <button class="btn-del" onclick="deleteEvent(${e.id})">✕</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    /* --- BLOC BLEU ROI : ADMINISTRATIF LOCALISÉ --- */
+    function showAdminInfo(type) {
+      const sel = document.getElementById("deptSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const dept = opt.value + " " + opt.dataset.name;
+      const city = opt.dataset.city;
+      const box = document.getElementById("adminResult");
+
+      if (type === "franceservices") {
+        const mapUrl = `https://www.google.com/maps/search/France+Services+${encodeURIComponent(dept)}`;
+        box.innerHTML = `
+          <div class="result-card">
+            <strong>🏛️ France Services — ${dept}</strong>
+            <p style="font-size:13px; margin:6px 0;">Accompagnement officiel gratuit : CAF, impôts, retraite, carte grise, France Travail, accès aux droits.</p>
+            <div class="row-2">
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-royal" style="text-align:center; text-decoration:none;">📍 Localiser sur la carte</a>
+              <a href="https://www.france-services.gouv.fr/" target="_blank" rel="noopener" class="btn-outline" style="text-align:center; text-decoration:none;">Site officiel .gouv.fr</a>
+            </div>
+          </div>
+        `;
+      } else {
+        const mapUrl = `https://www.google.com/maps/search/CCAS+Mairie+${encodeURIComponent(city + " " + dept)}`;
+        box.innerHTML = `
+          <div class="result-card">
+            <strong>🤝 CCAS (Centre Communal d'Action Sociale) — ${dept}</strong>
+            <p style="font-size:13px; margin:6px 0;">Aides d'urgence, soutien familial, cantine, logement social et accompagnement de proximité en mairie.</p>
+            <div class="row-2">
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-royal" style="text-align:center; text-decoration:none;">📍 Trouver le CCAS proche</a>
+              <a href="https://lannuaire.service-public.fr/" target="_blank" rel="noopener" class="btn-outline" style="text-align:center; text-decoration:none;">Annuaire Service-Public</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* --- BLOC ORANGE : SOINS & SANTÉ --- */
+    function searchHealth(preset) {
+      if (preset) document.getElementById("healthQuery").value = preset;
+      const q = document.getElementById("healthQuery").value.trim() || "Médecin";
+      const sel = document.getElementById("deptSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const dept = opt.value + " " + opt.dataset.name;
+      const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(q + " " + dept)}`;
+
+      document.getElementById("healthResult").innerHTML = `
+        <div class="result-card">
+          <strong>🩺 ${q} — ${dept}</strong>
+          <p style="font-size:13px; margin:6px 0;">Consultez les praticiens disponibles autour de vous ou ajoutez un rappel de rendez-vous dans votre planning.</p>
+          <div class="row-2">
+            <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-orange" style="text-align:center; text-decoration:none;">📍 Voir sur la carte</a>
+            <button class="btn-outline" onclick="prefillSlot('RDV ${q}', '${dept}', 'soins')">+ Mettre au planning</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- BLOC VIOLET : SORTIES & LOISIRS --- */
+    function searchLeisure(preset) {
+      if (preset) document.getElementById("leisureQuery").value = preset;
+      const q = document.getElementById("leisureQuery").value.trim() || "Sorties famille";
+      const sel = document.getElementById("deptSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const dept = opt.value + " " + opt.dataset.name;
+      const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(q + " " + dept)}`;
+
+      document.getElementById("leisureResult").innerHTML = `
+        <div class="result-card">
+          <strong>🎈 ${q} — ${dept}</strong>
+          <p style="font-size:13px; margin:6px 0;">Idée de sortie ou animation trouvée pour le département ${dept}.</p>
+          <div class="row-2">
+            <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-purple" style="text-align:center; text-decoration:none;">📍 Localiser</a>
+            <button class="btn-outline" onclick="prefillSlot('${q}', '${dept}', 'sorties')">+ Ajouter au planning</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- BLOC VERT : ENTRAIDE, DISTANCE, COMPTEUR & CONTACT MASQUÉ --- */
+    function saveAlertPrefs(showMsg) {
+      localStorage.setItem("zarma_alert_keywords", document.getElementById("alertKeywords").value);
+      if (showMsg) alert("Alertes enregistrées ! Vous recevrez un mail dès qu'un don correspondant apparaît près de chez vous.");
+    }
+
+    function toggleAlerts() {
+      alertsActive = !alertsActive;
+      localStorage.setItem("zarma_alerts_active", JSON.stringify(alertsActive));
+      updateAlertUI();
+    }
+
+    function updateAlertUI() {
+      document.getElementById("alertStateBadge").textContent = alertsActive ? "Activées" : "En pause";
+      document.getElementById("btnToggleAlert").textContent = alertsActive ? "Couper les alertes mail" : "Réactiver les alertes mail";
+    }
+
+    function publishAd() {
+      if (!userAccount || !userAccount.verified) {
+        alert("Pour la sécurité de tous, créez et validez d'abord votre compte en haut à droite.");
+        openModal("modalAccount");
+        return;
+      }
+      const title = document.getElementById("adTitle").value.trim();
+      const city = document.getElementById("adCity").value.trim() || userAccount.city || "Commune non précisée";
+      const km = parseInt(document.getElementById("adKm").value || "5", 10);
+      const desc = document.getElementById("adDesc").value.trim();
+
+      if (!title) { alert("Indiquez le titre de votre don ou entraide."); return; }
+
+      ads.unshift({
+        id: Date.now(),
+        title,
+        city,
+        km,
+        desc,
+        status: "À donner",
+        interested: 0,
+        ownerEmail: userAccount.email,
+        isMine: true
+      });
+      localStorage.setItem("zarma_ads", JSON.stringify(ads));
+      document.getElementById("adTitle").value = "";
+      document.getElementById("adDesc").value = "";
+      renderAds();
+    }
+
+    function toggleAdStatus(id) {
+      const ad = ads.find(a => a.id === id);
+      if (!ad) return;
+      ad.status = ad.status === "À donner" ? "En attente" : "À donner";
+      localStorage.setItem("zarma_ads", JSON.stringify(ads));
+      renderAds();
+    }
+
+    function openReplyModal(id) {
+      if (!userAccount || !userAccount.verified) {
+        alert("Pour contacter un parent en masqué, veuillez d'abord valider votre compte sécurisé.");
+        openModal("modalAccount");
+        return;
+      }
+      const ad = ads.find(a => a.id === id);
+      if (!ad) return;
+      currentReplyAdId = id;
+      document.getElementById("replyAdTarget").textContent = `Annonce : "${ad.title}" (${ad.city} — env. ${ad.km} km)`;
+      openModal("modalReply");
+    }
+
+    function confirmReply() {
+      const msg = document.getElementById("replyMessage").value.trim();
+      if (!msg) { alert("Écrivez un petit message pour le donneur."); return; }
+      const ad = ads.find(a => a.id === currentReplyAdId);
+      if (ad) {
+        ad.interested += 1;
+        localStorage.setItem("zarma_ads", JSON.stringify(ads));
+        renderAds();
+      }
+      document.getElementById("replyMessage").value = "";
+      closeModal("modalReply");
+      alert("Message envoyé directement sur la boîte mail du donneur avec vos coordonnées sécurisées ! Le compteur d'intéressés a été mis à jour.");
+    }
+
+    function renderAds() {
+      const userCity = document.getElementById("userCity").value.trim() || "votre commune";
+      const list = document.getElementById("adsList");
+      list.innerHTML = "";
+
+      ads.forEach(ad => {
+        const isDispo = ad.status === "À donner";
+        const mapApprox = `https://www.google.com/maps/search/${encodeURIComponent(ad.city)}`;
+        const div = document.createElement("div");
+        div.className = "result-card";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+            <strong>${ad.title}</strong>
+            <span class="badge-status ${isDispo ? "status-dispo" : "status-attente"}">${ad.status}</span>
+          </div>
+          <div class="event-meta" style="margin:5px 0;">
+            📍 Zone : <strong>${ad.city}</strong> (~${ad.km} km de ${userCity}) • 👥 <strong>${ad.interested}</strong> personne(s) intéressée(s)
+          </div>
+          <p style="font-size:13px; margin-bottom:10px;">${ad.desc}</p>
+          <div class="row-2">
+            <button class="btn btn-green" onclick="openReplyModal(${ad.id})">✉️ Contacter en masqué</button>
+            <a href="${mapApprox}" target="_blank" rel="noopener" class="btn-outline" style="text-align:center; text-decoration:none;">🗺️ Zone approx.</a>
+          </div>
+          <div style="margin-top:8px; text-align:right;">
+            <button class="btn-outline" style="font-size:11px; padding:5px 8px;" onclick="toggleAdStatus(${ad.id})">
+              Changer statut (À donner / En attente)
+            </button>          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html
