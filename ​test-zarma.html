@@ -1,1 +1,920 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z.A.R.M.A — Test Blocs & Planning Commun</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roi: { 600: '#1d4ed8', 700: '#1e40af', 800: '#1e3a8a', 50: '#eff6ff', 200: '#bfdbfe' },
+            ciel: { 500: '#0284c7', 600: '#0369a1', 800: '#075985', 50: '#f0f9ff', 200: '#bae6fd' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
 
+  <!-- BARRE DU HAUT (INSPIRATION AMELI : MENU À GAUCHE, MARQUE AU CENTRE, CODE FOYER À DROITE) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Gauche : bouton menu -->
+      <button
+        type="button"
+        id="btn-open-menu"
+        aria-label="Ouvrir le menu des segments"
+        class="p-2.5 rounded-xl bg-roi-600 hover:bg-roi-800 text-white font-bold flex items-center gap-2 transition cursor-pointer"
+      >
+        <span class="text-lg leading-none">☰</span>
+        <span class="hidden sm:inline text-sm">Segments</span>
+      </button>
+
+      <!-- Centre : logo + nom -->
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-lg sm:text-xl text-roi-800 tracking-tight">
+        <img src="Incon.jpg" alt="Logo Z.A.R.M.A" class="w-9 h-9 rounded-xl object-cover border border-slate-200" />
+        <span>Z.A.R.M.A</span>
+      </a>
+
+      <!-- Droite : accès code parent / foyer -->
+      <button
+        type="button"
+        id="btn-open-code"
+        class="px-3 py-2 rounded-xl bg-ciel-50 hover:bg-ciel-200 border border-ciel-200 text-ciel-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer"
+      >
+        <span>🔑</span>
+        <span id="header-code-label">Code : PARENTS</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TIROIR MENU LATÉRAL GAUCHE -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-slate-900/50 hidden">
+    <aside id="drawer-panel" class="w-80 max-w-[85vw] h-full bg-white shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+          <div class="flex items-center gap-2">
+            <img src="Incon.jpg" alt="Z.A.R.M.A" class="w-9 h-9 rounded-lg object-cover" />
+            <div>
+              <div class="font-extrabold text-roi-800 text-base">Z.A.R.M.A</div>
+              <div class="text-xs text-slate-500">Tous les segments</div>
+            </div>
+          </div>
+          <button type="button" id="btn-close-menu" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+        </div>
+
+        <nav class="mt-4 space-y-2 text-sm font-bold">
+          <a href="#bloc-planning" class="nav-link flex items-center gap-2.5 p-3 rounded-xl bg-ciel-50 text-ciel-800 border border-ciel-200">
+            <span>📅</span> <span>1. Planning (Bleu clair)</span>
+          </a>
+          <a href="#bloc-administratif" class="nav-link flex items-center gap-2.5 p-3 rounded-xl bg-roi-50 text-roi-800 border border-roi-200">
+            <span>🏛️</span> <span>2. Administratif (Bleu roi)</span>
+          </a>
+          <a href="#bloc-soins" class="nav-link flex items-center gap-2.5 p-3 rounded-xl bg-orange-50 text-orange-900 border border-orange-200">
+            <span>🩺</span> <span>3. Soins (Orange)</span>
+          </a>
+          <a href="#bloc-entraide" class="nav-link flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200">
+            <span>🤝</span> <span>4. Entraide (Vert)</span>
+          </a>
+          <a href="#bloc-loisirs" class="nav-link flex items-center gap-2.5 p-3 rounded-xl bg-purple-50 text-purple-900 border border-purple-200">
+            <span>🎈</span> <span>5. Sorties & Loisirs (Violet)</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-500">
+        Version de test Z.A.R.M.A — Chaque parent utilise le même code pour consulter le planning commun.
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODALE / FENÊTRE CODE PARENT COMMUN -->
+  <div id="code-modal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-extrabold text-slate-900">🔑 Code d'accès commun parents</h2>
+        <button type="button" id="btn-close-code" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 mb-3">
+        Chaque parent saisit ou crée <strong>le même code</strong> pour ouvrir et faire évoluer ensemble le même planning.
+      </p>
+      <label for="modal-code-input" class="block text-xs font-bold text-slate-700 mb-1">Code commun du foyer</label>
+      <input
+        type="text"
+        id="modal-code-input"
+        placeholder="Ex. : FAMILLE40 ou CODE-DUPONT"
+        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold mb-3 focus:outline-none focus:border-ciel-500"
+      />
+      <div class="flex gap-2">
+        <button type="button" id="btn-save-code" class="flex-1 bg-ciel-600 hover:bg-ciel-800 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+          Activer ce code
+        </button>
+      </div>
+      <p id="code-feedback" class="text-xs text-emerald-700 font-semibold mt-2"></p>
+    </div>
+  </div>
+
+  <!-- EN-TÊTE DE TEST -->
+  <section id="top" class="max-w-6xl mx-auto px-3 sm:px-6 pt-6 pb-2">
+    <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-4 justify-between">
+      <div class="flex items-center gap-4">
+        <img src="Incon.jpg" alt="Mascotte Z.A.R.M.A" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-slate-200 shrink-0" />
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-roi-50 text-roi-800 border border-roi-200 mb-1">
+            Zéro Arnaque, Ressources, Malices & Aides — Version Test
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Planning commun parents & ressources par département</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Code actif : <strong id="hero-code-display" class="text-ciel-600">PARENTS</strong> • Semaine <strong id="hero-week-display"></strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- BLOC 1 : BLEU CLAIR — PLANNING                                        -->
+    <!-- ===================================================================== -->
+    <section id="bloc-planning" class="rounded-2xl bg-ciel-50 border-2 border-ciel-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-ciel-200">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-ciel-500 text-white mb-1">
+            Bloc Bleu Clair • Planning Commun
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ciel-800">Mon Planning (Semaines paires / impaires & vacances)</h2>
+        </div>
+
+        <!-- Barre de recherche département dans le bloc Bleu clair -->
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-ciel-200">
+          <label for="dept-planning" class="text-xs font-bold text-ciel-800">Département :</label>
+          <select id="dept-planning" class="dept-select px-2.5 py-1.5 rounded-lg border border-ciel-200 text-xs sm:text-sm bg-ciel-50 font-semibold"></select>
+          <span id="info-dept-planning" class="text-xs font-bold text-ciel-600 px-1"></span>
+        </div>
+      </div>
+
+      <!-- Barre d'outils planning -->
+      <div class="bg-white rounded-xl border border-ciel-200 p-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5" id="view-buttons">
+          <button type="button" data-view="day" class="p-view-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-ciel-200 bg-ciel-50 text-ciel-800 cursor-pointer">Jour</button>
+          <button type="button" data-view="week" class="p-view-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-ciel-200 bg-ciel-50 text-ciel-800 cursor-pointer">Semaine</button>
+          <button type="button" data-view="month" class="p-view-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-ciel-500 bg-ciel-500 text-white cursor-pointer">Mois</button>
+          <button type="button" data-view="year" class="p-view-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-ciel-200 bg-ciel-50 text-ciel-800 cursor-pointer">Année</button>
+          <button type="button" data-view="list" class="p-view-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-ciel-200 bg-ciel-50 text-ciel-800 cursor-pointer">Liste</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 flex-1 sm:flex-initial justify-end">
+          <input
+            type="search"
+            id="planning-search"
+            placeholder="Filtrer : garde, paire, impaire, S50..."
+            class="px-3 py-1.5 rounded-lg border border-ciel-200 text-xs sm:text-sm flex-1 min-w-[160px]"
+          />
+          <button type="button" id="btn-p-prev" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">←</button>
+          <button type="button" id="btn-p-today" class="px-2.5 py-1.5 rounded-lg bg-ciel-500 hover:bg-ciel-600 text-white text-xs font-bold cursor-pointer">Aujourd'hui</button>
+          <button type="button" id="btn-p-next" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold cursor-pointer">→</button>
+        </div>
+      </div>
+
+      <div class="text-sm font-extrabold text-ciel-800 mb-3" id="planning-nav-title"></div>
+
+      <div class="grid lg:grid-cols-3 gap-4 items-start">
+        <div class="lg:col-span-2 space-y-4">
+          <!-- En-tête jours -->
+          <div id="p-days-head" class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-ciel-800">
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Lun</div>
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Mar</div>
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Mer</div>
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Jeu</div>
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Ven</div>
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Sam</div>
+            <div class="bg-white py-1.5 rounded border border-ciel-200">Dim</div>
+          </div>
+
+          <div id="p-cal-grid" class="grid grid-cols-7 gap-1"></div>
+          <div id="p-year-grid" class="hidden grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <ul id="p-detail-list" class="hidden space-y-2"></ul>
+
+          <!-- Formulaire ajout créneau -->
+          <form id="p-add-form" class="bg-white rounded-xl border border-ciel-200 p-4 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-ciel-800">Ajouter un créneau au planning commun</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="date" id="pf-date" min="2026-01-01" max="2028-12-31" required class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm" />
+              <input type="time" id="pf-start" value="09:00" required class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm" />
+              <input type="time" id="pf-end" value="11:00" required class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="pf-title" placeholder="Titre (ex. : Garde, École, Sortie...)" required class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm" />
+              <input type="text" id="pf-place" placeholder="Lieu (optionnel)" class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="pf-type" class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm bg-white">
+                <option value="garde">Garde / Famille (Bleu)</option>
+                <option value="ecole">École / Crèche (Orange)</option>
+                <option value="sortie">Sortie / Week-end (Vert)</option>
+                <option value="sante">Docteur / Santé (Rouge)</option>
+                <option value="activite">Activité / Loisir (Violet)</option>
+              </select>
+              <select id="pf-rythme" class="px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm bg-white">
+                <option value="pair">Semaine paire</option>
+                <option value="impair">Semaine impaire</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <input type="text" id="pf-autre" placeholder="Préciser si Autre..." class="hidden w-full px-2.5 py-2 rounded-lg border border-ciel-200 text-xs sm:text-sm" />
+            <button type="submit" class="w-full bg-ciel-500 hover:bg-ciel-600 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              + Ajouter au planning
+            </button>
+          </form>
+        </div>
+
+        <!-- Vacances scolaires -->
+        <aside class="bg-white rounded-xl border border-ciel-200 p-4">
+          <h3 class="text-sm font-extrabold text-ciel-800 mb-2">Vacances scolaires (Zones A, B, C)</h3>
+          <div class="grid grid-cols-3 gap-1.5 mb-2">
+            <button type="button" data-z="A" class="z-btn py-1.5 rounded-lg text-xs font-bold bg-ciel-500 text-white cursor-pointer">Zone A</button>
+            <button type="button" data-z="B" class="z-btn py-1.5 rounded-lg text-xs font-bold bg-ciel-50 text-ciel-800 cursor-pointer">Zone B</button>
+            <button type="button" data-z="C" class="z-btn py-1.5 rounded-lg text-xs font-bold bg-ciel-50 text-ciel-800 cursor-pointer">Zone C</button>
+          </div>
+          <p id="zone-depts-text" class="text-[11px] text-slate-600 mb-2"></p>
+          <div id="vac-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOC 2 : BLEU ROI — ADMINISTRATIF                                     -->
+    <!-- ===================================================================== -->
+    <section id="bloc-administratif" class="rounded-2xl bg-roi-50 border-2 border-roi-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-roi-200">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-roi-600 text-white mb-1">
+            Bloc Bleu Roi • Administratif & Droits
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-roi-800">Démarches, aides sociales & zéro arnaque</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-roi-200">
+          <label for="dept-admin" class="text-xs font-bold text-roi-800">Département :</label>
+          <select id="dept-admin" class="dept-select px-2.5 py-1.5 rounded-lg border border-roi-200 text-xs sm:text-sm bg-roi-50 font-semibold"></select>
+        </div>
+      </div>
+
+      <div id="admin-dept-box" class="bg-white rounded-xl border border-roi-200 p-4 mb-4 text-xs sm:text-sm text-slate-700"></div>
+
+      <div class="grid sm:grid-cols-3 gap-3">
+        <article class="bg-white p-4 rounded-xl border border-roi-200">
+          <h3 class="font-bold text-roi-800 mb-1">CAF & Allocations</h3>
+          <p class="text-xs text-slate-600 mb-2">RSA, prime d'activité, APL : déclare tes ressources à temps pour éviter les blocages.</p>
+          <a href="https://www.caf.fr" target="_blank" rel="noopener" class="text-xs font-bold text-roi-600 hover:underline">Ouvrir caf.fr →</a>
+        </article>
+        <article class="bg-white p-4 rounded-xl border border-roi-200">
+          <h3 class="font-bold text-roi-800 mb-1">France Services & CCAS</h3>
+          <p class="text-xs text-slate-600 mb-2">Accompagnement gratuit de proximité pour tes dossiers et aides d'urgence locales.</p>
+          <a href="https://www.france-services.gouv.fr/carte" target="_blank" rel="noopener" class="text-xs font-bold text-roi-600 hover:underline">Trouver un point →</a>
+        </article>
+        <article class="bg-white p-4 rounded-xl border border-roi-200">
+          <h3 class="font-bold text-roi-800 mb-1">Zéro Arnaque</h3>
+          <p class="text-xs text-slate-600 mb-2">Les démarches officielles sont gratuites : méfie-toi des sites payants qui facturent un dossier.</p>
+          <a href="https://www.service-public.fr" target="_blank" rel="noopener" class="text-xs font-bold text-roi-600 hover:underline">Service-public.fr →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOC 3 : ORANGE — SOINS                                               -->
+    <!-- ===================================================================== -->
+    <section id="bloc-soins" class="rounded-2xl bg-orange-50 border-2 border-orange-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-orange-200">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-orange-500 text-white mb-1">
+            Bloc Orange • Soins & Santé
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-orange-900">Suivi médical, prévention & accès aux soins</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-orange-200">
+          <label for="dept-soins" class="text-xs font-bold text-orange-900">Département :</label>
+          <select id="dept-soins" class="dept-select px-2.5 py-1.5 rounded-lg border border-orange-200 text-xs sm:text-sm bg-orange-50 font-semibold"></select>
+        </div>
+      </div>
+
+      <div id="soins-dept-box" class="bg-white rounded-xl border border-orange-200 p-4 mb-4 text-xs sm:text-sm text-slate-700"></div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <article class="bg-white p-4 rounded-xl border border-orange-200">
+          <h3 class="font-bold text-orange-900 mb-1">Assurance Maladie & CSS</h3>
+          <p class="text-xs text-slate-600 mb-2">Vérifie tes droits, remboursements et la Complémentaire santé solidaire (CSS).</p>
+          <a href="https://www.ameli.fr" target="_blank" rel="noopener" class="text-xs font-bold text-orange-700 hover:underline">Aller sur ameli.fr →</a>
+        </article>
+        <article class="bg-white p-4 rounded-xl border border-orange-200">
+          <h3 class="font-bold text-orange-900 mb-1">Prévention & Bon Usage</h3>
+          <p class="text-xs text-slate-600 mb-2">Pense à noter les RDV médicaux, vaccins et ordonnances dans le planning partagé.</p>
+          <a href="#bloc-planning" class="text-xs font-bold text-orange-700 hover:underline">Ajouter un RDV santé →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOC 4 : VERT — ENTRAIDE                                              -->
+    <!-- ===================================================================== -->
+    <section id="bloc-entraide" class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-emerald-200">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-600 text-white mb-1">
+            Bloc Vert • Entraide & Budget
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900">Dons gratuits, bons plans & coups de pouce</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-emerald-200">
+          <label for="dept-entraide" class="text-xs font-bold text-emerald-900">Département :</label>
+          <select id="dept-entraide" class="dept-select px-2.5 py-1.5 rounded-lg border border-emerald-200 text-xs sm:text-sm bg-emerald-50 font-semibold"></select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-emerald-200 p-4 mb-4">
+        <form id="ent-form" class="grid sm:grid-cols-2 gap-2.5">
+          <select id="ent-cat" class="px-3 py-2 rounded-lg border border-emerald-200 text-xs sm:text-sm bg-emerald-50">
+            <option value="Don gratuit">Don gratuit (vêtements, jouets...)</option>
+            <option value="Budget / Épicerie">Bon plan budget / épicerie</option>
+            <option value="Entraide parents">Coup de main entre parents</option>
+          </select>
+          <input type="text" id="ent-ville" placeholder="Ville ou secteur" required class="px-3 py-2 rounded-lg border border-emerald-200 text-xs sm:text-sm" />
+          <input type="text" id="ent-titre" placeholder="Titre de l'entraide ou bon plan" required class="sm:col-span-2 px-3 py-2 rounded-lg border border-emerald-200 text-xs sm:text-sm" />
+          <button type="submit" class="sm:col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+            + Publier dans ce département
+          </button>
+        </form>
+      </div>
+
+      <div id="ent-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOC 5 : VIOLET — SORTIES & LOISIRS                                   -->
+    <!-- ===================================================================== -->
+    <section id="bloc-loisirs" class="rounded-2xl bg-purple-50 border-2 border-purple-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 mb-4 border-b border-purple-200">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-purple-600 text-white mb-1">
+            Bloc Violet • Sorties & Loisirs
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-purple-900">Balades, parcs & activités familiales</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-purple-200">
+          <label for="dept-loisirs" class="text-xs font-bold text-purple-900">Département :</label>
+          <select id="dept-loisirs" class="dept-select px-2.5 py-1.5 rounded-lg border border-purple-200 text-xs sm:text-sm bg-purple-50 font-semibold"></select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3">
+        <article class="bg-white p-4 rounded-xl border border-purple-200">
+          <h3 class="font-bold text-purple-900 mb-1">Parcs & Aires de jeux</h3>
+          <p class="text-xs text-slate-600">Balades en plein air, sentiers faciles et espaces adaptés aux enfants.</p>
+        </article>
+        <article class="bg-white p-4 rounded-xl border border-purple-200">
+          <h3 class="font-bold text-purple-900 mb-1">Médiathèques & Animations</h3>
+          <p class="text-xs text-slate-600">Lectures, ateliers gratuits et sorties du mercredi ou du week-end.</p>
+        </article>
+        <article class="bg-white p-4 rounded-xl border border-purple-200">
+          <h3 class="font-bold text-purple-900 mb-1">Week-ends & Vacances</h3>
+          <p class="text-xs text-slate-600">Idées simples à ajouter directement dans les créneaux violets/verts du planning.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-3 sm:px-6 py-6 text-center text-xs text-slate-500">
+    Z.A.R.M.A — Zéro Arnaque, Ressources, Malices & Aides (Page de test)
+  </footer>
+
+  <script>
+    (() => {
+      const DEPTS = [
+        ["01","Ain"],["02","Aisne"],["03","Allier"],["04","Alpes-de-Haute-Provence"],["05","Hautes-Alpes"],
+        ["06","Alpes-Maritimes"],["07","Ardèche"],["08","Ardennes"],["09","Ariège"],["10","Aube"],
+        ["11","Aude"],["12","Aveyron"],["13","Bouches-du-Rhône"],["14","Calvados"],["15","Cantal"],
+        ["16","Charente"],["17","Charente-Maritime"],["18","Cher"],["19","Corrèze"],["2A","Corse-du-Sud"],
+        ["2B","Haute-Corse"],["21","Côte-d'Or"],["22","Côtes-d'Armor"],["23","Creuse"],["24","Dordogne"],
+        ["25","Doubs"],["26","Drôme"],["27","Eure"],["28","Eure-et-Loir"],["29","Finistère"],
+        ["30","Gard"],["31","Haute-Garonne"],["32","Gers"],["33","Gironde"],["34","Hérault"],
+        ["35","Ille-et-Vilaine"],["36","Indre"],["37","Indre-et-Loire"],["38","Isère"],["39","Jura"],
+        ["40","Landes"],["41","Loir-et-Cher"],["42","Loire"],["43","Haute-Loire"],["44","Loire-Atlantique"],
+        ["45","Loiret"],["46","Lot"],["47","Lot-et-Garonne"],["48","Lozère"],["49","Maine-et-Loire"],
+        ["50","Manche"],["51","Marne"],["52","Haute-Marne"],["53","Mayenne"],["54","Meurthe-et-Moselle"],
+        ["55","Meuse"],["56","Morbihan"],["57","Moselle"],["58","Nièvre"],["59","Nord"],
+        ["60","Oise"],["61","Orne"],["62","Pas-de-Calais"],["63","Puy-de-Dôme"],["64","Pyrénées-Atlantiques"],
+        ["65","Hautes-Pyrénées"],["66","Pyrénées-Orientales"],["67","Bas-Rhin"],["68","Haut-Rhin"],["69","Rhône"],
+        ["70","Haute-Saône"],["71","Saône-et-Loire"],["72","Sarthe"],["73","Savoie"],["74","Haute-Savoie"],
+        ["75","Paris"],["76","Seine-Maritime"],["77","Seine-et-Marne"],["78","Yvelines"],["79","Deux-Sèvres"],
+        ["80","Somme"],["81","Tarn"],["82","Tarn-et-Garonne"],["83","Var"],["84","Vaucluse"],
+        ["85","Vendée"],["86","Vienne"],["87","Haute-Vienne"],["88","Vosges"],["89","Yonne"],
+        ["90","Territoire de Belfort"],["91","Essonne"],["92","Hauts-de-Seine"],["93","Seine-Saint-Denis"],["94","Val-de-Marne"],
+        ["95","Val-d'Oise"],["971","Guadeloupe"],["972","Martinique"],["973","Guyane"],["974","La Réunion"],["976","Mayotte"]
+      ];
+
+      const ZONE_D = {
+        A: "01, 03, 07, 15, 16, 17, 19, 21, 23, 24, 25, 26, 33, 38, 39, 40, 42, 43, 63, 64, 69, 70, 71, 73, 74, 79, 86, 87, 89, 90",
+        B: "02, 04, 05, 06, 08, 10, 13, 14, 18, 22, 27, 28, 29, 35, 36, 37, 41, 44, 45, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 67, 68, 72, 76, 80, 83, 84, 85, 88",
+        C: "09, 11, 12, 30, 31, 32, 34, 46, 48, 65, 66, 75, 77, 78, 81, 82, 91, 92, 93, 94, 95"
+      };
+
+      const DEPT_MAP = {
+        "01":"A","02":"B","03":"A","04":"B","05":"B","06":"B","07":"A","08":"B","09":"C","10":"B",
+        "11":"C","12":"C","13":"B","14":"B","15":"A","16":"A","17":"A","18":"B","19":"A","21":"A",
+        "22":"B","23":"A","24":"A","25":"A","26":"A","27":"B","28":"B","29":"B","30":"C","31":"C",
+        "32":"C","33":"A","34":"C","35":"B","36":"B","37":"B","38":"A","39":"A","40":"A","41":"B",
+        "42":"A","43":"A","44":"B","45":"B","46":"C","48":"C","49":"B","50":"B","51":"B","52":"B",
+        "53":"B","54":"B","55":"B","56":"B","57":"B","59":"B","60":"B","61":"B","62":"B","63":"A",
+        "64":"A","65":"C","66":"C","67":"B","68":"B","69":"A","70":"A","71":"A","72":"B","73":"A",
+        "74":"A","75":"C","76":"B","77":"C","78":"C","79":"A","80":"B","81":"C","82":"C","83":"B",
+        "84":"B","85":"B","86":"A","87":"A","88":"B","89":"A","90":"A","91":"C","92":"C","93":"C",
+        "94":"C","95":"C"
+      };
+
+      const VAC = {
+        A: [
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", end: "2026-11-02", txt: "17 oct. – 2 nov. 2026" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", end: "2027-01-04", txt: "19 déc. 2026 – 4 janv. 2027" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-13", end: "2027-03-01", txt: "13 fév. – 1er mars 2027" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-10", end: "2027-04-26", txt: "10 avr. – 26 avr. 2027" }
+        ],
+        B: [
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", end: "2026-11-02", txt: "17 oct. – 2 nov. 2026" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", end: "2027-01-04", txt: "19 déc. 2026 – 4 janv. 2027" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-20", end: "2027-03-08", txt: "20 fév. – 8 mars 2027" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-17", end: "2027-05-03", txt: "17 avr. – 3 mai 2027" }
+        ],
+        C: [
+          { yr: "2026–2027", name: "Toussaint", start: "2026-10-17", end: "2026-11-02", txt: "17 oct. – 2 nov. 2026" },
+          { yr: "2026–2027", name: "Noël", start: "2026-12-19", end: "2027-01-04", txt: "19 déc. 2026 – 4 janv. 2027" },
+          { yr: "2026–2027", name: "Hiver", start: "2027-02-06", end: "2027-02-22", txt: "6 fév. – 22 fév. 2027" },
+          { yr: "2026–2027", name: "Printemps", start: "2027-04-03", end: "2027-04-19", txt: "3 avr. – 19 avr. 2027" }
+        ]
+      };
+
+      const TYPE_STYLE = {
+        garde: "bg-blue-100 text-blue-950 border-l-4 border-blue-600",
+        ecole: "bg-orange-100 text-orange-950 border-l-4 border-orange-500",
+        sortie: "bg-emerald-100 text-emerald-950 border-l-4 border-emerald-600",
+        sante: "bg-red-100 text-red-950 border-l-4 border-red-600",
+        activite: "bg-purple-100 text-purple-950 border-l-4 border-purple-600"
+      };
+
+      // --- ÉTAT GLOBAL ---
+      let codeCommun = (localStorage.getItem("zarma_code_commun") || "PARENTS").toUpperCase();
+      let currentDept = localStorage.getItem("zarma_dept") || "40";
+      let view = "month";
+      let cursor = new Date();
+      let zone = DEPT_MAP[currentDept] || "A";
+
+      // --- MENU GAUCHE & CODE PARENT ---
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      document.getElementById("btn-open-menu").addEventListener("click", () => drawerBackdrop.classList.remove("hidden"));
+      document.getElementById("btn-close-menu").addEventListener("click", () => drawerBackdrop.classList.add("hidden"));
+      drawerBackdrop.addEventListener("click", (e) => {
+        if (e.target === drawerBackdrop) drawerBackdrop.classList.add("hidden");
+      });
+      document.querySelectorAll(".nav-link").forEach((a) => {
+        a.addEventListener("click", () => drawerBackdrop.classList.add("hidden"));
+      });
+
+      const codeModal = document.getElementById("code-modal");
+      const modalCodeInput = document.getElementById("modal-code-input");
+      document.getElementById("btn-open-code").addEventListener("click", () => {
+        modalCodeInput.value = codeCommun;
+        document.getElementById("code-feedback").textContent = "";
+        codeModal.classList.remove("hidden");
+        codeModal.classList.add("flex");
+      });
+      document.getElementById("btn-close-code").addEventListener("click", () => {
+        codeModal.classList.add("hidden");
+        codeModal.classList.remove("flex");
+      });
+      document.getElementById("btn-save-code").addEventListener("click", () => {
+        const val = modalCodeInput.value.trim().toUpperCase();
+        if (!val) return;
+        codeCommun = val;
+        localStorage.setItem("zarma_code_commun", codeCommun);
+        updateCodeLabels();
+        renderPlanning();
+        document.getElementById("code-feedback").textContent = `Code "${codeCommun}" activé pour le planning commun.`;
+      });
+
+      function updateCodeLabels() {
+        document.getElementById("header-code-label").textContent = `Code : ${codeCommun}`;
+        document.getElementById("hero-code-display").textContent = codeCommun;
+      }
+
+      // --- SÉLECTEURS DÉPARTEMENT DANS CHAQUE BLOC ---
+      const deptSelects = document.querySelectorAll(".dept-select");
+      deptSelects.forEach((sel) => {
+        DEPTS.forEach(([code, name]) => {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = `${code} — ${name}`;
+          sel.appendChild(opt);
+        });
+        sel.value = currentDept;
+        sel.addEventListener("change", () => {
+          currentDept = sel.value;
+          localStorage.setItem("zarma_dept", currentDept);
+          syncDepartments();
+        });
+      });
+
+      function syncDepartments() {
+        deptSelects.forEach((s) => (s.value = currentDept));
+        const found = DEPTS.find(([c]) => c === currentDept);
+        const label = found ? `${found[0]} — ${found[1]}` : currentDept;
+        const z = DEPT_MAP[currentDept];
+        if (z) {
+          zone = z;
+          renderVac();
+        }
+        document.getElementById("info-dept-planning").textContent = z ? `Zone ${z}` : "";
+        document.getElementById("admin-dept-box").innerHTML =
+          `<strong>Département ${label} :</strong> retrouve ta CAF, Ameli, France Services, ton CCAS local et le barreau d'avocats du secteur.`;
+        document.getElementById("soins-dept-box").innerHTML =
+          `<strong>Département ${label} :</strong> coordonnées et structures de soins / prévention à vérifier selon ta commune sur ameli.fr ou santé.fr.`;
+        renderEntraide();
+      }
+
+      // --- OUTILS DATES & SEMAINES ---
+      function norm(s) {
+        return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+      function parseLocal(s) {
+        const [y, m, d] = s.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+      function toStr(dt) {
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      }
+      function isoWeek(dt) {
+        const utc = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
+        const day = utc.getUTCDay() || 7;
+        utc.setUTCDate(utc.getUTCDate() + 4 - day);
+        const yStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+        return Math.ceil((((utc - yStart) / 86400000) + 1) / 7);
+      }
+      function weekBadge(dateStr, rythme, autreTxt) {
+        const w = isoWeek(parseLocal(dateStr));
+        const w2 = String(w).padStart(2, "0");
+        const parite = w % 2 === 0 ? "paire" : "impaire";
+        if (rythme === "autre") return `S${w2} • ${autreTxt ? "Autre : " + autreTxt : "Autre"}`;
+        if (rythme === "impair") return `S${w2} • impaire`;
+        if (rythme === "pair") return `S${w2} • paire`;
+        return `S${w2} • ${parite}`;
+      }
+
+      const nowW = String(isoWeek(new Date())).padStart(2, "0");
+      document.getElementById("hero-week-display").textContent = `S${nowW} (${Number(nowW) % 2 === 0 ? "paire" : "impaire"})`;
+
+      function storeKey() { return `zarma_planning_${codeCommun}`; }
+      function getEvents() { return JSON.parse(localStorage.getItem(storeKey()) || "[]"); }
+      function saveEvents(arr) { localStorage.setItem(storeKey(), JSON.stringify(arr)); }
+
+      function gcalUrl(ev) {
+        const d = ev.date.replace(/-/g, "");
+        const s = (ev.start || "09:00").replace(":", "") + "00";
+        const e = (ev.end || "11:00").replace(":", "") + "00";
+        const p = new URLSearchParams({
+          action: "TEMPLATE",
+          text: ev.title,
+          dates: `${d}T${s}/${d}T${e}`,
+          details: `Code foyer ${codeCommun} — Z.A.R.M.A`,
+          location: ev.place || ""
+        });
+        return `https://calendar.google.com/calendar/render?${p.toString()}`;
+      }
+
+      function mailModifUrl(ev) {
+        const subj = `Modif planning Z.A.R.M.A (${codeCommun}) : ${ev.title}`;
+        const body = `Créneau : ${ev.title}\nDate : ${ev.date}\nHoraire : ${ev.start || "09:00"} - ${ev.end || "11:00"}\nCode foyer : ${codeCommun}`;
+        return `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      }
+
+      function renderPlanning() {
+        const q = norm(document.getElementById("planning-search").value.trim());
+        const evs = getEvents().sort((a, b) => `${a.date} ${a.start || ""}`.localeCompare(`${b.date} ${b.start || ""}`));
+        const filtered = evs.filter((ev) => {
+          if (!q) return true;
+          const wb = weekBadge(ev.date, ev.rythme, ev.autreTxt);
+          return norm(`${ev.title} ${ev.place || ""} ${ev.date} ${ev.rythme || ""} ${ev.autreTxt || ""} ${wb}`).includes(q);
+        });
+
+        const daysHead = document.getElementById("p-days-head");
+        const calGrid = document.getElementById("p-cal-grid");
+        const yearGrid = document.getElementById("p-year-grid");
+        const detailList = document.getElementById("p-detail-list");
+        const navTitle = document.getElementById("planning-nav-title");
+
+        document.querySelectorAll(".p-view-btn").forEach((b) => {
+          const active = b.dataset.view === view;
+          b.className = `p-view-btn px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+            active ? "border-ciel-500 bg-ciel-500 text-white" : "border-ciel-200 bg-ciel-50 text-ciel-800"
+          }`;
+        });
+
+        const showGrid = view === "month" || view === "week";
+        const showDetail = view === "day" || view === "list";
+        daysHead.style.display = showGrid ? "grid" : "none";
+        calGrid.style.display = showGrid ? "grid" : "none";
+        yearGrid.style.display = view === "year" ? "grid" : "none";
+        detailList.style.display = showDetail ? "block" : "none";
+
+        if (view === "month") {
+          const y = cursor.getFullYear();
+          const m = cursor.getMonth();
+          navTitle.textContent = cursor.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+          calGrid.innerHTML = "";
+          const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+          const total = new Date(y, m + 1, 0).getDate();
+
+          for (let i = 0; i < offset; i++) {
+            const c = document.createElement("div");
+            c.className = "min-h-[72px] bg-white/70 rounded-lg border border-ciel-200 p-1";
+            calGrid.appendChild(c);
+          }
+          for (let d = 1; d <= total; d++) {
+            const dStr = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            const w2 = String(isoWeek(parseLocal(dStr))).padStart(2, "0");
+            const c = document.createElement("div");
+            c.className = "min-h-[72px] bg-white hover:border-ciel-500 rounded-lg border border-ciel-200 p-1 cursor-pointer text-xs";
+            c.innerHTML = `<div class="flex justify-between font-bold text-[11px] mb-1"><span>${d}</span><span class="text-ciel-600">S${w2}</span></div>`;
+            filtered.filter((e) => e.date === dStr).forEach((e) => {
+              const mDiv = document.createElement("div");
+              mDiv.className = `text-[10px] font-semibold px-1 py-0.5 rounded mb-0.5 truncate ${TYPE_STYLE[e.type] || TYPE_STYLE.garde}`;
+              mDiv.textContent = `${e.start || ""} ${e.title}`;
+              c.appendChild(mDiv);
+            });
+            c.addEventListener("click", () => {
+              cursor = parseLocal(dStr);
+              view = "day";
+              renderPlanning();
+            });
+            calGrid.appendChild(c);
+          }
+        }
+
+        if (view === "week") {
+          const s = new Date(cursor);
+          s.setDate(s.getDate() - ((s.getDay() + 6) % 7));
+          const e = new Date(s);
+          e.setDate(s.getDate() + 6);
+          navTitle.textContent = `Semaine S${String(isoWeek(s)).padStart(2, "0")} (${s.toLocaleDateString("fr-FR")} – ${e.toLocaleDateString("fr-FR")})`;
+          calGrid.innerHTML = "";
+          for (let i = 0; i < 7; i++) {
+            const curD = new Date(s);
+            curD.setDate(s.getDate() + i);
+            const dStr = toStr(curD);
+            const c = document.createElement("div");
+            c.className = "min-h-[84px] bg-white hover:border-ciel-500 rounded-lg border border-ciel-200 p-1.5 cursor-pointer text-xs";
+            c.innerHTML = `<div class="font-bold text-[11px] mb-1">${curD.getDate()}/${curD.getMonth() + 1}</div>`;
+            filtered.filter((ev) => ev.date === dStr).forEach((ev) => {
+              const mDiv = document.createElement("div");
+              mDiv.className = `text-[10px] font-semibold px-1 py-0.5 rounded mb-0.5 truncate ${TYPE_STYLE[ev.type] || TYPE_STYLE.garde}`;
+              mDiv.textContent = `${ev.start || ""} ${ev.title}`;
+              c.appendChild(mDiv);
+            });
+            c.addEventListener("click", () => {
+              cursor = parseLocal(dStr);
+              view = "day";
+              renderPlanning();
+            });
+            calGrid.appendChild(c);
+          }
+        }
+
+        if (view === "year") {
+          const y = cursor.getFullYear();
+          navTitle.textContent = `Année ${y}`;
+          yearGrid.innerHTML = "";
+          for (let m = 0; m < 12; m++) {
+            const mName = new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "long" });
+            const nb = filtered.filter((e) => e.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
+            const box = document.createElement("div");
+            box.className = "bg-white hover:border-ciel-500 border border-ciel-200 rounded-xl p-3 cursor-pointer";
+            box.innerHTML = `<div class="font-bold capitalize text-ciel-800 text-sm">${mName}</div><div class="text-xs text-slate-600">${nb} créneau(x)</div>`;
+            box.addEventListener("click", () => {
+              cursor = new Date(y, m, 1);
+              view = "month";
+              renderPlanning();
+            });
+            yearGrid.appendChild(box);
+          }
+        }
+
+        if (showDetail) {
+          let rows = filtered;
+          if (view === "day") {
+            const dStr = toStr(cursor);
+            navTitle.textContent = `${cursor.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} • ${weekBadge(dStr, "auto", "")}`;
+            rows = filtered.filter((e) => e.date === dStr);
+          } else {
+            navTitle.textContent = `Liste (${filtered.length} créneau(x))`;
+          }
+
+          detailList.innerHTML = "";
+          if (!rows.length) {
+            detailList.innerHTML = `<li class="bg-white border border-ciel-200 rounded-xl p-3 text-xs text-slate-500">Aucun créneau enregistré.</li>`;
+            return;
+          }
+          rows.forEach((ev) => {
+            const li = document.createElement("li");
+            li.className = `rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm ${TYPE_STYLE[ev.type] || TYPE_STYLE.garde}`;
+            li.innerHTML = `
+              <div>
+                <strong>${ev.date}</strong> • <strong>${ev.start || "09:00"}–${ev.end || "11:00"}</strong>
+                <span class="ml-1 px-2 py-0.5 rounded-full bg-white/80 text-[11px] font-bold">${weekBadge(ev.date, ev.rythme, ev.autreTxt)}</span>
+                <div class="font-bold mt-0.5">${ev.title} ${ev.place ? `<span class="font-normal">(${ev.place})</span>` : ""}</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <a href="${gcalUrl(ev)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white text-ciel-800 font-bold text-xs border border-ciel-200">+ Google Agenda</a>
+                <a href="${mailModifUrl(ev)}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs border border-amber-300">Mail modif</a>
+                <button type="button" class="del-ev px-2.5 py-1 rounded-lg bg-white/80 text-red-700 font-bold text-xs border border-red-300 cursor-pointer">Suppr.</button>
+              </div>
+            `;
+            li.querySelector(".del-ev").addEventListener("click", () => {
+              saveEvents(getEvents().filter((x) => x.id !== ev.id));
+              renderPlanning();
+            });
+            detailList.appendChild(li);
+          });
+        }
+      }
+
+      document.querySelectorAll(".p-view-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          view = b.dataset.view;
+          renderPlanning();
+        });
+      });
+      document.getElementById("btn-p-prev").addEventListener("click", () => {
+        if (view === "day") cursor.setDate(cursor.getDate() - 1);
+        else if (view === "week") cursor.setDate(cursor.getDate() - 7);
+        else if (view === "month") cursor.setMonth(cursor.getMonth() - 1);
+        else if (view === "year") cursor.setFullYear(cursor.getFullYear() - 1);
+        renderPlanning();
+      });
+      document.getElementById("btn-p-next").addEventListener("click", () => {
+        if (view === "day") cursor.setDate(cursor.getDate() + 1);
+        else if (view === "week") cursor.setDate(cursor.getDate() + 7);
+        else if (view === "month") cursor.setMonth(cursor.getMonth() + 1);
+        else if (view === "year") cursor.setFullYear(cursor.getFullYear() + 1);
+        renderPlanning();
+      });
+      document.getElementById("btn-p-today").addEventListener("click", () => {
+        cursor = new Date();
+        renderPlanning();
+      });
+      document.getElementById("planning-search").addEventListener("input", renderPlanning);
+
+      const pfRythme = document.getElementById("pf-rythme");
+      const pfAutre = document.getElementById("pf-autre");
+      pfRythme.addEventListener("change", () => {
+        pfAutre.classList.toggle("hidden", pfRythme.value !== "autre");
+      });
+
+      document.getElementById("p-add-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = document.getElementById("pf-date").value;
+        const start = document.getElementById("pf-start").value;
+        const end = document.getElementById("pf-end").value;
+        const title = document.getElementById("pf-title").value.trim();
+        const place = document.getElementById("pf-place").value.trim();
+        const type = document.getElementById("pf-type").value;
+        const rythme = pfRythme.value;
+        const autreTxt = rythme === "autre" ? pfAutre.value.trim() : "";
+        if (!date || !title) return;
+        const list = getEvents();
+        list.push({ id: String(Date.now()), date, start, end, title, place, type, rythme, autreTxt });
+        saveEvents(list);
+        e.target.reset();
+        pfAutre.classList.add("hidden");
+        cursor = parseLocal(date);
+        renderPlanning();
+      });
+
+      // --- VACANCES SCOLAIRES ---
+      function renderVac() {
+        document.querySelectorAll(".z-btn").forEach((b) => {
+          const active = b.dataset.z === zone;
+          b.className = `z-btn py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+            active ? "bg-ciel-500 text-white" : "bg-ciel-50 text-ciel-800"
+          }`;
+        });
+        document.getElementById("zone-depts-text").textContent = `Départements Zone ${zone} : ${ZONE_D[zone] || ""}`;
+        const vacList = document.getElementById("vac-list");
+        vacList.innerHTML = "";
+
+        (VAC[zone] || []).forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "bg-ciel-50 border border-ciel-200 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs";
+          row.innerHTML = `<div><div class="font-bold text-ciel-800">${it.yr} • ${it.name}</div><div class="text-slate-600">${it.txt}</div></div>`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-2.5 py-1 rounded-lg bg-ciel-500 hover:bg-ciel-600 text-white font-bold shrink-0 cursor-pointer";
+          btn.textContent = "Mettre";
+          btn.addEventListener("click", () => {
+            const list = getEvents();
+            const dCur = parseLocal(it.start);
+            const dEnd = parseLocal(it.end);
+            let g = 0;
+            while (dCur <= dEnd && g < 90) {
+              list.push({
+                id: `${Date.now()}_${g++}_${Math.random()}`,
+                date: toStr(dCur),
+                start: "00:00",
+                end: "23:59",
+                title: `Vacances ${it.name} (${it.yr})`,
+                place: `Zone ${zone}`,
+                type: "sortie",
+                rythme: "autre",
+                autreTxt: `Vacances ${it.name}`
+              });
+              dCur.setDate(dCur.getDate() + 1);
+            }
+            saveEvents(list);
+            cursor = parseLocal(it.start);
+            view = "month";
+            renderPlanning();
+          });
+          row.appendChild(btn);
+          vacList.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll(".z-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          zone = b.dataset.z;
+          renderVac();
+        });
+      });
+
+      // --- ENTRAIDE PAR DÉPARTEMENT ---
+      function getEntPosts() {
+        return JSON.parse(localStorage.getItem("zarma_ent_test_v1") || "[]");
+      }
+      function saveEntPosts(arr) {
+        localStorage.setItem("zarma_ent_test_v1", JSON.stringify(arr));
+      }
+
+      document.getElementById("ent-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cat = document.getElementById("ent-cat").value;
+        const ville = document.getElementById("ent-ville").value.trim();
+        const titre = document.getElementById("ent-titre").value.trim();
+        if (!ville || !titre) return;
+        const list = getEntPosts();
+        list.unshift({ id: String(Date.now()), dept: currentDept, cat, ville, titre });
+        saveEntPosts(list);
+        e.target.reset();
+        renderEntraide();
+      });
+
+      function renderEntraide() {
+        const box = document.getElementById("ent-list");
+        const items = getEntPosts().filter((p) => p.dept === currentDept);
+        box.innerHTML = "";
+        if (!items.length) {
+          box.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 bg-white border border-dashed border-emerald-300 rounded-xl p-4 text-center text-xs text-slate-600">Aucune annonce dans le département ${currentDept} pour l'instant. Ajoute-en une ci-dessus pour tester !</div>`;
+          return;
+        }
+        items.forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "bg-white border border-emerald-200 rounded-xl p-4 flex flex-col justify-between gap-2";
+          card.innerHTML = `
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 mb-1.5">${p.cat} • Dép. ${p.dept}</span>
+              <h3 class="font-bold text-sm text-slate-900">${p.titre}</h3>
+              <p class="text-xs text-slate-600 mt-0.5">📍 ${p.ville}</p>
+            </div>
+            <button type="button" class="del-ent self-end text-xs font-bold text-red-600 hover:underline cursor-pointer">Supprimer</button>
+          `;
+          card.querySelector(".del-ent").addEventListener("click", () => {
+            saveEntPosts(getEntPosts().filter((x) => x.id !== p.id));
+            renderEntraide();
+          });
+          box.appendChild(card);
+        });
+      }
+
+      // Init
+      updateCodeLabels();
+      syncDepartments();
+      renderVac();
+      renderPlanning();
+    })();
+  </script>
+</body>
+</html>
