@@ -1017,7 +1017,7 @@
             <div class="event-meta">${v.label}</div>
           </div>
           <button class="btn-outline" style="background:#0ea5e9; color:#fff; border:none;"
-            onclick="addDirectSlot('${v.start}', '09:00', '18:00', '${v.name}', '${zone}', 'planning')">
+            onclick="addDirectSlot('${v.start}', '09:00', '18:00', '${v.name.replace(/'/g, "\\'")}', '${zone} (${v.label.replace(/'/g, "\\'")})', 'planning', '${v.end}')">
             Mettre
           </button>
         `;
@@ -1069,12 +1069,37 @@
       document.getElementById("slotFormBox").scrollIntoView({ behavior: "smooth" });
     }
 
-    function addDirectSlot(date, start, end, title, place, cat) {
-      events.push({ id: Date.now() + Math.random(), date, start, end, title, place, cat });
-      selectedDateStr = date;
-      cursorDate = new Date(date + "T12:00:00");
+    function addDirectSlot(startDate, start, end, title, place, cat, endDate) {
+      const finalEndDate = endDate || startDate;
+      if (finalEndDate < startDate) {
+        alert("La date de fin des vacances est antérieure à la date de début.");
+        return;
+      }
+
+      let cur = new Date(startDate + "T12:00:00");
+      const last = new Date(finalEndDate + "T12:00:00");
+      let daysAdded = 0;
+      const labelWithRange = finalEndDate !== startDate ? `${title} (${startDate} → ${finalEndDate})` : title;
+
+      while (cur <= last) {
+        const dateIso = toIsoDate(cur);
+        events.push({
+          id: Date.now() + Math.random(),
+          date: dateIso,
+          start,
+          end,
+          title: labelWithRange,
+          place,
+          cat
+        });
+        daysAdded++;
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      selectedDateStr = startDate;
+      cursorDate = new Date(startDate + "T12:00:00");
       saveAndRenderEvents();
-      alert("Ajouté dans le calendrier : " + title);
+      alert(`${daysAdded} jour(s) ajouté(s) dans le calendrier : ${labelWithRange}`);
     }
 
     function addSlot() {
