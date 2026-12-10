@@ -248,7 +248,7 @@
       <div class="foyer-box">
         <label for="familyCodeInput">👨‍👩‍👧 Code Foyer (commun aux 2 parents) :</label>
         <div class="foyer-row">
-          <input type="text" id="familyCodeInput" placeholder="Ex. : FAMILLE-40" style="margin-bottom:0;" />
+          <input type="text" id="familyCodeInput" placeholder="Ex. : FAMILLI40" style="margin-bottom:0;" />
           <button type="button" class="btn-outline" style="background:#0284c7; color:#fff; border:none; padding:11px 14px;" onclick="setFamilyCode()">
             Valider
           </button>
@@ -501,6 +501,8 @@
   </div>
 
   <script>
+    const FIREBASE_DB_URL = "https://zarma2-default-rtdb.europe-west1.firebasedatabase.app";
+
     const DEPARTMENTS = [
       ["01","Ain","Zone A","Bourg-en-Bresse"],["02","Aisne","Zone B","Laon"],["03","Allier","Zone A","Moulins"],
       ["04","Alpes-de-Haute-Provence","Zone B","Digne-les-Bains"],["05","Hautes-Alpes","Zone B","Gap"],["06","Alpes-Maritimes","Zone B","Nice"],
@@ -562,12 +564,13 @@
     let currentView = "mois";
     let cursorDate = new Date();
     let selectedDateStr = toIsoDate(new Date());
-    let familyCode = (localStorage.getItem("zarma_family_code") || "PARENTS").toUpperCase();
+    let familyCode = normalizeFamilyCode(localStorage.getItem("zarma_family_code") || "PARENTS");
     let events = [];
     let userAccount = JSON.parse(localStorage.getItem("zarma_account") || "null");
     let alertsActive = JSON.parse(localStorage.getItem("zarma_alerts_active") || "true");
     let generatedCode = "";
     let currentReplyAdId = null;
+    let syncTimer = null;
 
     let ads = JSON.parse(localStorage.getItem("zarma_ads") || JSON.stringify([
       { id: 1, title: "Poussette canne pliante très bon état", city: "Dax", km: 5, desc: "Idéale balades et coffre voiture, propre et prête à servir.", status: "À donner", interested: 2 },
@@ -575,32 +578,81 @@
       { id: 3, title: "Lot vêtements fille 4-5 ans (saison hiver)", city: "Tarnos / Ondres", km: 25, desc: "Manteau, pulls et pantalons propres.", status: "En attente", interested: 4 }
     ]));
 
+    function normalizeFamilyCode(raw) {
+      return (raw || "").trim().toUpperCase().replace(/\s+/g, "");
+    }
+
     function getEventsStorageKey() {
       return "zarma_events_" + encodeURIComponent(familyCode);
     }
 
-    function loadFamilyEvents() {
-      const saved = localStorage.getItem(getEventsStorageKey());
-      if (saved !== null) {
-        events = JSON.parse(saved);
+    function getFirebaseFamilyUrl() {
+      const safeKey = encodeURIComponent(familyCode);
+      return `${FIREBASE_DB_URL}/foyers/${safeKey}/events.json`;
+    }
+
+    async function loadFamilyEvents() {
+      const localKey = getEventsStorageKey();
+      const savedLocal = localStorage.getItem(localKey);
+      if (savedLocal !== null) {
+        events = JSON.parse(savedLocal);
       } else {
         const legacy = localStorage.getItem("zarma_events");
         events = legacy ? JSON.parse(legacy) : [];
       }
+      renderCalendar();
+
+      try {
+        const res = await fetch(getFirebaseFamilyUrl());
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (Array.isArray(remoteData)) {
+            const nextJson = JSON.stringify(remoteData);
+            if (nextJson !== JSON.stringify(events)) {
+              events = remoteData;
+              localStorage.setItem(localKey, nextJson);
+              renderCalendar();
+            }
+          } else if (remoteData === null && events.length > 0) {
+            await saveToFirebase(events);
+          }
+        }
+      } catch (err) {
+        console.warn("Lecture Firebase indisponible, mode local actif :", err);
+      }
     }
 
-    function setFamilyCode() {
-      const raw = document.getElementById("familyCodeInput").value.trim().toUpperCase();
+    async function saveToFirebase(listToSave) {
+      try {
+        await fetch(getFirebaseFamilyUrl(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(listToSave)
+        });
+      } catch (err) {
+        console.warn("Écriture Firebase impossible :", err);
+      }
+    }
+
+    function startFirebaseSync() {
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(() => {
+        loadFamilyEvents();
+      }, 4000);
+    }
+
+    async function setFamilyCode() {
+      const raw = normalizeFamilyCode(document.getElementById("familyCodeInput").value);
       if (!raw) {
         alert("Entrez un code foyer commun pour les deux parents.");
         return;
       }
       familyCode = raw;
       localStorage.setItem("zarma_family_code", familyCode);
-      loadFamilyEvents();
       updateFamilyCodeUI();
-      renderCalendar();
-      alert("Code foyer activé : " + familyCode);
+      await loadFamilyEvents();
+      startFirebaseSync();
+      alert("Code foyer synchronisé : " + familyCode);
     }
 
     function updateFamilyCodeUI() {
@@ -638,9 +690,8 @@
       });
     }
 
-    window.onload = () => {
+    window.onload = async () => {
       populateDepartments();
-      loadFamilyEvents();
       updateFamilyCodeUI();
 
       const todayStr = toIsoDate(new Date());
@@ -650,9 +701,11 @@
 
       updateAccountUI();
       syncDepartment();
-      renderCalendar();
       renderAds();
       updateAlertUI();
+
+      await loadFamilyEvents();
+      startFirebaseSync();
     };
 
     function setView(view) {
@@ -1049,6 +1102,7 @@
     function saveAndRenderEvents() {
       events.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
       localStorage.setItem(getEventsStorageKey(), JSON.stringify(events));
+      saveToFirebase(events);
       renderCalendar();
     }
 
@@ -1195,7 +1249,6 @@
       closeModal("modalReply");
       alert("Message envoyé en masqué sur la boîte mail du donneur !");
     }
-const FIREBASE_DB_URL = "https://zarma2-default-rtdb.europe-west1.firebasedatabase.app";
 
     function renderAds() {
       const userCity = document.getElementById("userCity").value.trim() || "votre commune";
