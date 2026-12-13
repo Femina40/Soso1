@@ -19,8 +19,9 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    
+    // On rend Firebase accessible partout
     window.firebaseAuth = auth;
-
     window.signInWithEmailAndPassword = signInWithEmailAndPassword;
     window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
     window.signOut = signOut;
@@ -337,10 +338,12 @@
   </div>
 
   <script>
+    // --- GESTION DE LA CONNEXION ---
     const authScreen = document.getElementById('authScreen');
     const mainApp = document.getElementById('mainApp');
     const authError = document.getElementById('authError');
 
+    // Fonction pour se connecter
     window.handleLogin = async () => {
       const email = document.getElementById('loginEmail').value;
       const password = document.getElementById('loginPassword').value;
@@ -353,6 +356,7 @@
       }
     };
 
+    // Fonction pour créer un compte
     window.handleSignup = async () => {
       const email = document.getElementById('loginEmail').value;
       const password = document.getElementById('loginPassword').value;
@@ -365,19 +369,26 @@
       }
     };
 
+    // Fonction pour se déconnecter
     window.handleLogout = async () => {
       await window.signOut(window.firebaseAuth);
     };
 
-    window.onAuthStateChanged(window.firebaseAuth, (user) => {
-      if (user) {
-        authScreen.style.display = 'none';
-        mainApp.style.display = 'block';
-      } else {
-        authScreen.style.display = 'flex';
-        mainApp.style.display = 'none';
-      }
-    });
+    // Détecter si l'utilisateur est connecté ou non
+    // Le setTimeout est OBLIGATOIRE pour laisser le temps à Firebase de charger
+    setTimeout(() => {
+      window.onAuthStateChanged(window.firebaseAuth, (user) => {
+        if (user) {
+          // Connecté !
+          authScreen.style.display = 'none';
+          mainApp.style.display = 'block';
+        } else {
+          // Déconnecté
+          authScreen.style.display = 'flex';
+          mainApp.style.display = 'none';
+        }
+      });
+    }, 1000);
   </script>
 </body>
 </html>
