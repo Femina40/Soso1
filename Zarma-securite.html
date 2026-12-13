@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Z.A.R.M.A — Planning & Entraide Parents</title>
-  
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -57,11 +56,9 @@
     .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; }
     .btn-blue { background: var(--c-planning); } .btn-royal { background: var(--c-admin); } .btn-orange { background: var(--c-soins); } .btn-purple { background: var(--c-sorties); } .btn-green { background: var(--c-entraide); }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid #cbd5e1; padding: 8px 11px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    
     #authScreen { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .auth-box { background: #fff; padding: 24px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
     .auth-box h2 { margin-bottom: 20px; color: var(--c-admin); }
-
     .foyer-box { background: #ffffff; border: 1.5px solid #7dd3fc; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .foyer-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
     .foyer-status { font-size: 12px; font-weight: 800; color: #0369a1; margin-top: 6px; }
@@ -162,7 +159,6 @@
         </div>
       </div>
 
-      <!-- 1. BLOC PLANNING -->
       <section id="bloc-planning" class="section-card planning">
         <div class="section-head">
           <span class="dot dot-planning"></span>
@@ -252,7 +248,6 @@
         </div>
       </section>
 
-      <!-- 2. BLOC ADMIN -->
       <section id="bloc-admin" class="section-card admin">
         <div class="section-head">
           <span class="dot dot-admin"></span>
@@ -266,7 +261,6 @@
         <div id="adminResult"></div>
       </section>
 
-      <!-- 3. BLOC SOINS -->
       <section id="bloc-soins" class="section-card soins">
         <div class="section-head">
           <span class="dot dot-soins"></span>
@@ -284,7 +278,6 @@
         <div id="healthResult"></div>
       </section>
 
-      <!-- 4. BLOC SORTIES -->
       <section id="bloc-sorties" class="section-card sorties">
         <div class="section-head">
           <span class="dot dot-sorties"></span>
@@ -302,7 +295,6 @@
         <div id="leisureResult"></div>
       </section>
 
-      <!-- 5. BLOC ENTRAIDE -->
       <section id="bloc-entraide" class="section-card entraide">
         <div class="section-head">
           <span class="dot dot-entraide"></span>
@@ -343,5 +335,4 @@
 
     const DEPARTMENTS = [
       ["01","Ain","Zone A","Bourg-en-Bresse"],["02","Aisne","Zone B","Laon"],["03","Allier","Zone A","Moulins"],
-      ["04","Alpes-de-Haute-Provence","Zone B","Digne-les-Bains"],["05","Hautes-Alpes","Zone B","Gap"],["06","Alpes-Maritimes","Zone B","Nice"],
-      ["07","Ardèche","Zone A","Privas"],["08","Ardennes","Zone B","Charlev
+      ["04","Alpes
