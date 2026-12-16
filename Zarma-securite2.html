@@ -29,7 +29,23 @@
   </script>
 
   <style>
-    :root { --bg: #f4f7fb; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --c-planning: #0ea5e9; --c-admin: #1d4ed8; --c-soins: #f97316; --c-entraide: #16a34a; --c-sorties: #9333ea; }
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --c-planning: #0ea5e9;
+      --c-admin: #1d4ed8;
+      --c-soins: #f97316;
+      --c-entraide: #16a34a;
+      --c-sorties: #9333ea;
+      /* Palette saisonnière */
+      --s-automne: #c25934;
+      --s-hiver: #64748b;
+      --s-printemps: #4d8b5c;
+      --s-ete: #d99b1e;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
     header { position: sticky; top: 0; z-index: 100; background: #ffffff; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); gap: 8px; }
@@ -52,8 +68,10 @@
     .hero-fallback { display: none; padding: 26px 16px; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff; }
     .section-card { background: var(--card); border-radius: 18px; padding: 16px; border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
     .section-card.planning { border-color: #bae6fd; background: #f8fcff; } .section-card.admin { border-color: #bfdbfe; background: #f8faff; } .section-card.soins { border-color: #fed7aa; background: #fffaf5; } .section-card.sorties { border-color: #e9d5ff; background: #fcf8ff; } .section-card.entraide { border-color: #bbf7d0; background: #f7fdf9; }
-    .section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .section-head-left { display: flex; align-items: center; gap: 10px; }
     .section-head h2 { font-size: 19px; font-weight: 800; }
+    .btn-fold { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; color: #334155; cursor: pointer; }
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; text-align: left; }
     input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid #cbd5e1; font-size: 14px; background: #fff; margin-bottom: 10px; }
     .password-wrap { position: relative; display: flex; align-items: center; margin-bottom: 10px; }
@@ -99,7 +117,14 @@
     .day-cell.selected { outline: 2px solid #0284c7; outline-offset: -2px; background: #f0f9ff; }
     .day-num { font-size: 11px; font-weight: 800; }
     .day-pill { font-size: 9px; font-weight: 700; padding: 2px 4px; border-radius: 4px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bg-planning { background: var(--c-planning); } .bg-soins { background: var(--c-soins); } .bg-sorties { background: var(--c-sorties); } .bg-entraide { background: var(--c-entraide); }
+    .bg-planning { background: var(--c-planning); }
+    .bg-soins { background: var(--c-soins); }
+    .bg-sorties { background: var(--c-sorties); }
+    .bg-entraide { background: var(--c-entraide); }
+    .bg-automne { background: var(--s-automne); }
+    .bg-hiver { background: var(--s-hiver); }
+    .bg-printemps { background: var(--s-printemps); }
+    .bg-ete { background: var(--s-ete); color: #1e293b; }
     .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 12px; }
     .week-day-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px; cursor: pointer; min-height: 92px; }
     .week-day-box.today { border: 2px solid #0284c7; background: #f0f9ff; }
@@ -118,7 +143,13 @@
     summary::-webkit-details-marker { display: none; }
     .event-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .event-item { background: #fff; border-radius: 12px; padding: 10px 12px; border-left: 5px solid var(--c-planning); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .event-item.soins { border-left-color: var(--c-soins); } .event-item.sorties { border-left-color: var(--c-sorties); } .event-item.entraide { border-left-color: var(--c-entraide); }
+    .event-item.soins { border-left-color: var(--c-soins); }
+    .event-item.sorties { border-left-color: var(--c-sorties); }
+    .event-item.entraide { border-left-color: var(--c-entraide); }
+    .event-item.automne { border-left-color: var(--s-automne); }
+    .event-item.hiver { border-left-color: var(--s-hiver); }
+    .event-item.printemps { border-left-color: var(--s-printemps); }
+    .event-item.ete { border-left-color: var(--s-ete); }
     .event-meta { font-size: 12px; color: var(--muted); }
     .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 9px; font-weight: 700; cursor: pointer; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -228,134 +259,150 @@
 
       <section id="bloc-planning" class="section-card planning">
         <div class="section-head">
-          <span class="dot dot-planning"></span>
-          <h2>Planning commun</h2>
-        </div>
-
-        <div id="readonlyBanner" class="readonly-banner">
-          👀 Mode lecture seule : seuls les parents peuvent ajouter, modifier ou supprimer dans le planning.
-        </div>
-
-        <div class="foyer-box">
-          <label for="familyCodeInput">👨‍👩‍👧 Code Foyer (commun à la famille) :</label>
-          <div class="foyer-row">
-            <input type="text" id="familyCodeInput" placeholder="Ex. : ZARMA-4829" style="margin-bottom:0;" />
-            <button type="button" class="btn-outline" style="background:#0284c7; color:#fff; border:none; padding:11px 14px;" onclick="setFamilyCode()">Valider</button>
+          <div class="section-head-left">
+            <span class="dot dot-planning"></span>
+            <h2>Planning commun</h2>
           </div>
-          <div id="familyCodeStatus" class="foyer-status">Foyer actif : PARENTS</div>
-          <div class="share-bar">
-            <button type="button" class="btn-wa" onclick="shareFamilyCode('whatsapp')">💬 Envoyer le code sur WhatsApp</button>
-            <button type="button" class="btn-sms" onclick="shareFamilyCode('sms')">✉️ Envoyer le code par SMS</button>
-          </div>
+          <button type="button" id="btnFoldPlanning" class="btn-fold" onclick="togglePlanningBody()">▲ Réduire</button>
         </div>
 
-        <label for="deptSelect">Département :</label>
-        <select id="deptSelect" onchange="syncDepartment()"></select>
-        <div class="view-bar" role="tablist">
-          <button class="view-btn" data-view="jour" onclick="setView('jour')">Jour</button>
-          <button class="view-btn" data-view="semaine" onclick="setView('semaine')">Semaine</button>
-          <button class="view-btn active" data-view="mois" onclick="setView('mois')">Mois</button>
-          <button class="view-btn" data-view="annee" onclick="setView('annee')">Année</button>
-          <button class="view-btn" data-view="liste" onclick="setView('liste')">Liste</button>
-        </div>
-        <div class="cal-nav">
-          <button onclick="shiftPeriod(-1)">◀</button>
-          <div id="calPeriodTitle" class="cal-nav-title">Décembre 2026 • S50</div>
-          <div style="display:flex; gap:4px;">
-            <button onclick="goToday()">Auj.</button>
-            <button onclick="shiftPeriod(1)">▶</button>
+        <div id="planningBody">
+          <div id="readonlyBanner" class="readonly-banner">
+            👀 Mode lecture seule : seuls les parents peuvent ajouter, modifier ou supprimer dans le planning.
           </div>
-        </div>
-        <div id="calendarVisualArea"></div>
 
-        <div id="notifyBox" class="notify-box">
-          <div style="font-size:12px; font-weight:800; color:#166534;">🔔 Prévenir la famille de cette mise à jour :</div>
-          <div id="notifyTextPreview" style="font-size:12px; color:#1e293b; margin-top:4px;"></div>
-          <div class="share-bar">
-            <button type="button" class="btn-wa" onclick="sharePlanningUpdate('whatsapp')">💬 Prévenir sur WhatsApp</button>
-            <button type="button" class="btn-sms" onclick="sharePlanningUpdate('sms')">✉️ Prévenir par SMS</button>
-            <button type="button" class="btn-outline" style="padding:7px 10px; font-size:12px;" onclick="hideNotifyBox()">Fermer</button>
-          </div>
-        </div>
-
-        <div id="parentPlanningTools">
-          <details>
-            <summary><span>📅 Vacances scolaires (<span id="zoneLabel">Zone A</span>)</span><span>▼</span></summary>
-            <div style="margin-top:10px;">
-              <input type="text" id="vacSearch" placeholder="Filtrer : Toussaint, Noël, Hiver, Printemps..." oninput="renderVacations()" />
-              <div id="vacList"></div>
+          <div class="foyer-box">
+            <label for="familyCodeInput">👨‍👩‍👧 Code Foyer (commun à la famille) :</label>
+            <div class="foyer-row">
+              <input type="text" id="familyCodeInput" placeholder="Ex. : ZARMA-4829" style="margin-bottom:0;" />
+              <button type="button" class="btn-outline" style="background:#0284c7; color:#fff; border:none; padding:11px 14px;" onclick="setFamilyCode()">Valider</button>
             </div>
-          </details>
-          <details>
-            <summary><span>🔁 Placer automatiquement Semaines Paires / Impaires</span><span>▼</span></summary>
-            <div style="margin-top:10px;">
+            <div id="familyCodeStatus" class="foyer-status">Foyer actif : PARENTS</div>
+            <div class="share-bar">
+              <button type="button" class="btn-wa" onclick="shareFamilyCode('whatsapp')">💬 Envoyer le code sur WhatsApp</button>
+              <button type="button" class="btn-sms" onclick="shareFamilyCode('sms')">✉️ Envoyer le code par SMS</button>
+            </div>
+          </div>
+
+          <label for="deptSelect">Département :</label>
+          <select id="deptSelect" onchange="syncDepartment()"></select>
+          <div class="view-bar" role="tablist">
+            <button class="view-btn" data-view="jour" onclick="setView('jour')">Jour</button>
+            <button class="view-btn" data-view="semaine" onclick="setView('semaine')">Semaine</button>
+            <button class="view-btn active" data-view="mois" onclick="setView('mois')">Mois</button>
+            <button class="view-btn" data-view="annee" onclick="setView('annee')">Année</button>
+            <button class="view-btn" data-view="liste" onclick="setView('liste')">Liste</button>
+          </div>
+          <div class="cal-nav">
+            <button onclick="shiftPeriod(-1)">◀</button>
+            <div id="calPeriodTitle" class="cal-nav-title">Décembre 2026 • S50</div>
+            <div style="display:flex; gap:4px;">
+              <button onclick="goToday()">Auj.</button>
+              <button onclick="shiftPeriod(1)">▶</button>
+            </div>
+          </div>
+          <div id="calendarVisualArea"></div>
+
+          <div id="notifyBox" class="notify-box">
+            <div style="font-size:12px; font-weight:800; color:#166534;">🔔 Prévenir la famille de cette mise à jour :</div>
+            <div id="notifyTextPreview" style="font-size:12px; color:#1e293b; margin-top:4px;"></div>
+            <div class="share-bar">
+              <button type="button" class="btn-wa" onclick="sharePlanningUpdate('whatsapp')">💬 Prévenir sur WhatsApp</button>
+              <button type="button" class="btn-sms" onclick="sharePlanningUpdate('sms')">✉️ Prévenir par SMS</button>
+              <button type="button" class="btn-outline" style="padding:7px 10px; font-size:12px;" onclick="hideNotifyBox()">Fermer</button>
+            </div>
+          </div>
+
+          <div id="parentPlanningTools">
+            <details>
+              <summary><span>📅 Vacances scolaires (<span id="zoneLabel">Zone A</span>)</span><span>▼</span></summary>
+              <div style="margin-top:10px;">
+                <input type="text" id="vacSearch" placeholder="Filtrer : Toussaint, Noël, Hiver, Printemps..." oninput="renderVacations()" />
+                <div id="vacList"></div>
+              </div>
+            </details>
+            <details>
+              <summary><span>🔁 Placer automatiquement Semaines Paires / Impaires</span><span>▼</span></summary>
+              <div style="margin-top:10px;">
+                <div class="row-2">
+                  <div><label>Date de début</label><input type="date" id="piStart" /></div>
+                  <div><label>Date de fin</label><input type="date" id="piEnd" /></div>
+                </div>
+                <div class="row-2">
+                  <div><label>Semaine PAIRE</label><input type="text" id="piEvenLabel" value="Garde Parent 1" /></div>
+                  <div><label>Semaine IMPAIRE</label><input type="text" id="piOddLabel" value="Garde Parent 2" /></div>
+                </div>
+                <button class="btn btn-blue" onclick="generateEvenOddWeeks()">Placer sur tout le planning</button>
+              </div>
+            </details>
+            <details>
+              <summary><span>🧡 Prévention &amp; bons usages (ajouter en 1 clic)</span><span>▼</span></summary>
+              <div class="chips" style="margin-top:10px;">
+                <button class="chip" onclick="prefillSlot('Rappel vaccins / Carnet de santé', 'Médecin / PMI', 'soins')">💉 Rappel vaccins</button>
+                <button class="chip" onclick="prefillSlot('Bilan dentaire M’T dents', 'Dentiste', 'soins')">🦷 Bilan dentaire</button>
+                <button class="chip" onclick="prefillSlot('Contrôle vue / Orthoptiste', 'Cabinet ophtalmo', 'soins')">👓 Contrôle vue</button>
+                <button class="chip" onclick="prefillSlot('Numéros urgence : 15 SAMU / 112 / 114', 'À garder en tête', 'soins')">🚨 Numéros urgence</button>
+              </div>
+            </details>
+            <div id="slotFormBox" style="background:#fff; padding:12px; border-radius:14px; border:1px solid var(--border); margin-top:8px;">
+              <strong style="display:block; margin-bottom:8px; font-size:15px;">Ajouter un RDV / créneau</strong>
               <div class="row-2">
-                <div><label>Date de début</label><input type="date" id="piStart" /></div>
-                <div><label>Date de fin</label><input type="date" id="piEnd" /></div>
+                <div><label>Date</label><input type="date" id="slotDate" /></div>
+                <div>
+                  <label>Catégorie / Saison (pastille)</label>
+                  <select id="slotCategory">
+                    <option value="planning">🔵 Garde / Famille</option>
+                    <option value="soins">🟠 Soins / Prévention</option>
+                    <option value="sorties">🟣 Sorties / Loisirs</option>
+                    <option value="entraide">🟢 Entraide</option>
+                    <option value="automne">🍂 Automne (rouille)</option>
+                    <option value="hiver">❄️ Hiver (gris-bleu)</option>
+                    <option value="printemps">🌱 Printemps (vert)</option>
+                    <option value="ete">☀️ Été (jaune doré)</option>
+                  </select>
+                </div>
               </div>
               <div class="row-2">
-                <div><label>Semaine PAIRE</label><input type="text" id="piEvenLabel" value="Garde Parent 1" /></div>
-                <div><label>Semaine IMPAIRE</label><input type="text" id="piOddLabel" value="Garde Parent 2" /></div>
+                <div><label>Début</label><input type="time" id="slotStart" value="09:00" /></div>
+                <div><label>Fin</label><input type="time" id="slotEnd" value="11:00" /></div>
               </div>
-              <button class="btn btn-blue" onclick="generateEvenOddWeeks()">Placer sur tout le planning</button>
+              <input type="text" id="slotTitle" placeholder="Titre (ex. : RDV Pédiatre...)" />
+              <input type="text" id="slotPlace" placeholder="Lieu (optionnel)" />
+              <button class="btn btn-blue" onclick="addSlot()">+ Ajouter au planning</button>
             </div>
-          </details>
-          <details>
-            <summary><span>🧡 Prévention &amp; bons usages (ajouter en 1 clic)</span><span>▼</span></summary>
-            <div class="chips" style="margin-top:10px;">
-              <button class="chip" onclick="prefillSlot('Rappel vaccins / Carnet de santé', 'Médecin / PMI', 'soins')">💉 Rappel vaccins</button>
-              <button class="chip" onclick="prefillSlot('Bilan dentaire M’T dents', 'Dentiste', 'soins')">🦷 Bilan dentaire</button>
-              <button class="chip" onclick="prefillSlot('Contrôle vue / Orthoptiste', 'Cabinet ophtalmo', 'soins')">👓 Contrôle vue</button>
-              <button class="chip" onclick="prefillSlot('Numéros urgence : 15 SAMU / 112 / 114', 'À garder en tête', 'soins')">🚨 Numéros urgence</button>
-            </div>
-          </details>
-          <div id="slotFormBox" style="background:#fff; padding:12px; border-radius:14px; border:1px solid var(--border); margin-top:8px;">
-            <strong style="display:block; margin-bottom:8px; font-size:15px;">Ajouter un RDV / créneau</strong>
-            <div class="row-2">
-              <div><label>Date</label><input type="date" id="slotDate" /></div>
-              <div>
-                <label>Catégorie (pastille)</label>
-                <select id="slotCategory">
-                  <option value="planning">🔵 Garde / Famille</option>
-                  <option value="soins">🟠 Soins / Prévention</option>
-                  <option value="sorties">🟣 Sorties / Loisirs</option>
-                  <option value="entraide">🟢 Entraide</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-2">
-              <div><label>Début</label><input type="time" id="slotStart" value="09:00" /></div>
-              <div><label>Fin</label><input type="time" id="slotEnd" value="11:00" /></div>
-            </div>
-            <input type="text" id="slotTitle" placeholder="Titre (ex. : RDV Pédiatre...)" />
-            <input type="text" id="slotPlace" placeholder="Lieu (optionnel)" />
-            <button class="btn btn-blue" onclick="addSlot()">+ Ajouter au planning</button>
           </div>
-        </div>
 
-        <div style="margin-top:14px;">
-          <input type="text" id="planFilter" placeholder="Filtrer les RDV..." oninput="renderCalendar()" />
-          <div id="eventList" class="event-list"></div>
+          <div style="margin-top:14px;">
+            <input type="text" id="planFilter" placeholder="Filtrer les RDV..." oninput="renderCalendar()" />
+            <div id="eventList" class="event-list"></div>
+          </div>
         </div>
       </section>
 
       <section id="bloc-admin" class="section-card admin">
         <div class="section-head">
-          <span class="dot dot-admin"></span>
-          <h2>Administratif &amp; Droit</h2>
+          <div class="section-head-left">
+            <span class="dot dot-admin"></span>
+            <h2>Administratif &amp; Droit</h2>
+          </div>
         </div>
         <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Accès directs et officiels localisés sur votre département (<strong class="deptDisplay">40 — Landes</strong>).</p>
         <div class="row-2">
           <button class="btn btn-royal" onclick="showAdminInfo('franceservices')">🏛️ France Services</button>
           <button class="btn btn-royal" onclick="showAdminInfo('ccas')">🤝 CCAS (Mairie)</button>
         </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-royal" onclick="showAdminInfo('barreaux')">⚖️ Barreaux d'avocats (<span class="deptDisplay">40 — Landes</span>)</button>
+        </div>
         <div id="adminResult"></div>
       </section>
 
       <section id="bloc-soins" class="section-card soins">
         <div class="section-head">
-          <span class="dot dot-soins"></span>
-          <h2>Soins &amp; Santé</h2>
+          <div class="section-head-left">
+            <span class="dot dot-soins"></span>
+            <h2>Soins &amp; Santé</h2>
+          </div>
         </div>
         <label>Rechercher un praticien dans le département (<span class="deptDisplay">40 — Landes</span>) :</label>
         <input type="text" id="healthQuery" placeholder="Ex. : pédiatre..." />
@@ -371,8 +418,10 @@
 
       <section id="bloc-sorties" class="section-card sorties">
         <div class="section-head">
-          <span class="dot dot-sorties"></span>
-          <h2>Sorties &amp; Loisirs</h2>
+          <div class="section-head-left">
+            <span class="dot dot-sorties"></span>
+            <h2>Sorties &amp; Loisirs</h2>
+          </div>
         </div>
         <label>Trouver une sortie (<span class="deptDisplay">40 — Landes</span>) :</label>
         <input type="text" id="leisureQuery" placeholder="Piscine, patinoire..." />
@@ -388,8 +437,14 @@
 
       <section id="bloc-entraide" class="section-card entraide">
         <div class="section-head">
-          <span class="dot dot-entraide"></span>
-          <h2>Entraide &amp; Budget</h2>
+          <div class="section-head-left">
+            <span class="dot dot-entraide"></span>
+            <h2>Entraide &amp; Budget</h2>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <button type="button" class="btn btn-green" onclick="showEpiceriesSolidaires()">🛒 Épiceries solidaires (<span class="deptDisplay">40 — Landes</span>)</button>
+          <div id="epiceriesResult"></div>
         </div>
         <details>
           <summary><span>🔔 Alertes dons près de chez moi (<span id="alertStateBadge">Activées</span>)</span><span>▼</span></summary>
@@ -533,22 +588,22 @@
 
     const VACATIONS = {
       "Zone A": [
-        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
-        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027" },
-        { name: "2026–2027 • Hiver", start: "2027-02-13", end: "2027-03-01", label: "13 fév. – 1er mars 2027" },
-        { name: "2026–2027 • Printemps", start: "2027-04-10", end: "2027-04-26", label: "10 avr. – 26 avr. 2027" }
+        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026", cat: "automne" },
+        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027", cat: "hiver" },
+        { name: "2026–2027 • Hiver", start: "2027-02-13", end: "2027-03-01", label: "13 fév. – 1er mars 2027", cat: "hiver" },
+        { name: "2026–2027 • Printemps", start: "2027-04-10", end: "2027-04-26", label: "10 avr. – 26 avr. 2027", cat: "printemps" }
       ],
       "Zone B": [
-        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
-        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027" },
-        { name: "2026–2027 • Hiver", start: "2027-02-20", end: "2027-03-08", label: "20 fév. – 8 mars 2027" },
-        { name: "2026–2027 • Printemps", start: "2027-04-17", end: "2027-05-03", label: "17 avr. – 3 mai 2027" }
+        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026", cat: "automne" },
+        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027", cat: "hiver" },
+        { name: "2026–2027 • Hiver", start: "2027-02-20", end: "2027-03-08", label: "20 fév. – 8 mars 2027", cat: "hiver" },
+        { name: "2026–2027 • Printemps", start: "2027-04-17", end: "2027-05-03", label: "17 avr. – 3 mai 2027", cat: "printemps" }
       ],
       "Zone C": [
-        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026" },
-        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027" },
-        { name: "2026–2027 • Hiver", start: "2027-02-06", end: "2027-02-22", label: "6 fév. – 22 fév. 2027" },
-        { name: "2026–2027 • Printemps", start: "2027-04-03", end: "2027-04-19", label: "3 avr. – 19 avr. 2027" }
+        { name: "2026–2027 • Toussaint", start: "2026-10-17", end: "2026-11-02", label: "17 oct. – 2 nov. 2026", cat: "automne" },
+        { name: "2026–2027 • Noël", start: "2026-12-19", end: "2027-01-04", label: "19 déc. 2026 – 4 janv. 2027", cat: "hiver" },
+        { name: "2026–2027 • Hiver", start: "2027-02-06", end: "2027-02-22", label: "6 fév. – 22 fév. 2027", cat: "hiver" },
+        { name: "2026–2027 • Printemps", start: "2027-04-03", end: "2027-04-19", label: "3 avr. – 19 avr. 2027", cat: "printemps" }
       ]
     };
 
@@ -564,12 +619,21 @@
     let currentReplyAdId = null;
     let lastPlanningMessage = "";
     let syncTimer = null;
+    let planningFolded = false;
 
     let ads = JSON.parse(localStorage.getItem("zarma_ads") || JSON.stringify([
       { id: 1, title: "Poussette canne pliante très bon état", city: "Dax", km: 5, desc: "Idéale balades et coffre voiture, propre et prête à servir.", status: "À donner", interested: 2 },
       { id: 2, title: "Vélo enfant 3 ans avec petites roues", city: "Saint-Paul-lès-Dax", km: 2, desc: "Bien entretenu, pneus gonflés.", status: "À donner", interested: 1 },
       { id: 3, title: "Lot vêtements fille 4-5 ans (saison hiver)", city: "Tarnos / Ondres", km: 25, desc: "Manteau, pulls et pantalons propres.", status: "En attente", interested: 4 }
     ]));
+
+    function togglePlanningBody() {
+      planningFolded = !planningFolded;
+      const body = document.getElementById("planningBody");
+      const btn = document.getElementById("btnFoldPlanning");
+      if (body) body.style.display = planningFolded ? "none" : "block";
+      if (btn) btn.textContent = planningFolded ? "▼ Déplier" : "▲ Réduire";
+    }
 
     function isParentRole() {
       return (userAccount?.role || "parent") === "parent";
@@ -1207,7 +1271,7 @@
             <div class="event-meta">${v.label}</div>
           </div>
           <button class="btn-outline" style="background:#0ea5e9; color:#fff; border:none;"
-            onclick="addDirectSlot('${v.start}', '09:00', '18:00', '${v.name.replace(/'/g, "\\'")}', '${zone} (${v.label.replace(/'/g, "\\'")})', 'planning', '${v.end}')">
+            onclick="addDirectSlot('${v.start}', '09:00', '18:00', '${v.name.replace(/'/g, "\\'")}', '${zone} (${v.label.replace(/'/g, "\\'")})', '${v.cat || "planning"}', '${v.end}')">
             Mettre
           </button>
         `;
@@ -1365,6 +1429,18 @@
             </div>
           </div>
         `;
+      } else if (type === "barreaux") {
+        const mapUrl = `https://www.google.com/maps/search/Ordre+des+avocats+Barreau+${encodeURIComponent(dept)}`;
+        box.innerHTML = `
+          <div class="result-card">
+            <strong>⚖️ Barreaux d'avocats — ${dept}</strong>
+            <p style="font-size:13px; margin:6px 0;">Consultez l'ordre des avocats du département pour les permanences juridiques, affaires familiales, aide juridictionnelle ou consultations gratuites.</p>
+            <div class="row-2">
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-royal" style="text-align:center; text-decoration:none;">📍 Barreaux sur la carte</a>
+              <a href="https://www.cnb.avocat.fr/fr/annuaire-des-barreaux" target="_blank" rel="noopener" class="btn-outline" style="text-align:center; text-decoration:none;">Annuaire CNB</a>
+            </div>
+          </div>
+        `;
       } else {
         const mapUrl = `https://www.google.com/maps/search/CCAS+Mairie+${encodeURIComponent(city + " " + dept)}`;
         box.innerHTML = `
@@ -1378,6 +1454,24 @@
           </div>
         `;
       }
+    }
+
+    function showEpiceriesSolidaires() {
+      const sel = document.getElementById("deptSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const dept = `${opt.value} ${opt.dataset.name}`;
+      const mapUrl = `https://www.google.com/maps/search/Epicerie+solidaire+${encodeURIComponent(dept)}`;
+
+      document.getElementById("epiceriesResult").innerHTML = `
+        <div class="result-card">
+          <strong>🛒 Épiceries solidaires — ${dept}</strong>
+          <p style="font-size:13px; margin:6px 0;">Repérez les épiceries solidaires et points d'aide alimentaire du département (souvent accessibles via orientation CCAS, assistante sociale ou associations locales).</p>
+          <div class="row-2">
+            <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-green" style="text-align:center; text-decoration:none;">📍 Voir sur la carte</a>
+            <a href="https://www.andes-france.com/" target="_blank" rel="noopener" class="btn-outline" style="text-align:center; text-decoration:none;">Réseau ANDES</a>
+          </div>
+        </div>
+      `;
     }
 
     function searchHealth(preset) {
